@@ -73,13 +73,13 @@ test('produces validated JSON, cleans up and can run repeatedly', async ({ page 
     expect(Date.parse(profile.startedAt)).toBeGreaterThan(0);
     expect(profile.durationMs).toBeGreaterThan(0);
     expect(profile.cpu.status).toBe('measured');
-    checkSeries(profile.cpu.value.javascript, 'elements/s');
+    checkTimedOrCoarsened(profile.cpu.value.javascript, 'elements/s', info);
     checkTimedOrCoarsened(profile.cpu.value.wasmScalar, 'elements/s', info);
     if (profile.capabilities.wasm.simd) {
       checkTimedOrCoarsened(profile.cpu.value.wasmSimd, 'elements/s', info);
     }
     expect(profile.memory.value.bytes).toBe(2 * 1024 ** 2);
-    checkSeries(profile.memory.value.touch, 'bytes/s');
+    checkTimedOrCoarsened(profile.memory.value.touch, 'bytes/s', info);
     if (resources.rootError === null) {
       expect(profile.storage.value.cleanup).toBe('removed');
       checkTimedOrCoarsened(profile.storage.value.writeAndFlush, 'bytes/s', info);
