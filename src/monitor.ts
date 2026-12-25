@@ -9,6 +9,7 @@ interface NativeObserver {
 }
 type ObserverConstructor = new (callback: (records: { state: Pressure }[]) => void) => NativeObserver;
 
+/** Schedule observations until the caller stops monitoring or aborts the signal. */
 export function monitorDevice(callback: (update: MonitorUpdate) => void, options: MonitorOptions = {}): () => void {
   if (options.signal?.aborted) return () => {};
   const interval = bounded(options.intervalMs, 2000, 250, 60000);
@@ -53,9 +54,10 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
     void Promise.resolve().then(() => {
       if (active) return perf.measureUserAgentSpecificMemory?.();
     }).then(result => {
-      if (active && result && Number.isFinite(result.bytes) && result.bytes >= 0) {
-        pageMemory = { status: 'estimated', value: result.bytes };
-      }
+      if (!active) return;
+      pageMemory = result && Number.isFinite(result.bytes) && result.bytes >= 0
+        ? { status: 'estimated', value: result.bytes }
+        : unavailable('failed');
     }, error => {
       if (active) pageMemory = unavailable(failure(error));
     }).finally(() => { inFlight = false; });

@@ -5,6 +5,7 @@ import { monitorDevice as startMonitoring } from './monitor.js';
 import { cpuProbe, memoryProbe, storageProbe } from './workers.js';
 import type { Capabilities, DeviceProfile, MonitorOptions, MonitorUpdate, Observation, ProfileOptions, ProfileStage } from './types.js';
 
+/** Subscribe to periodic observations and return an idempotent stop function. */
 export const monitorDevice: (callback: (update: MonitorUpdate) => void, options?: MonitorOptions) => () => void =
   startMonitoring;
 export type {
@@ -13,6 +14,7 @@ export type {
   StorageResult, UnavailableReason,
 } from './types.js';
 
+/** Read browser capabilities without starting a benchmark. */
 export async function detectDevice(): Promise<Capabilities> {
   const budget = deadline(1200);
   try {
@@ -24,6 +26,7 @@ export async function detectDevice(): Promise<Capabilities> {
 
 let profileTail = Promise.resolve();
 
+/** Serialize benchmark stages and retain completed observations on cancellation. */
 export async function profileDevice(options: ProfileOptions = {}): Promise<DeviceProfile> {
   const startedAt = new Date().toISOString();
   const start = performance.now();
@@ -48,7 +51,7 @@ export async function profileDevice(options: ProfileOptions = {}): Promise<Devic
   const held = new Promise<void>(resolve => { release = resolve; });
   profileTail = preceding.then(() => held);
   try {
-    progress('detect');
+    if (!signal.aborted) progress('detect');
     const { capabilities, adapter } = await inspect(signal);
     await abortable(preceding, signal).catch(() => {});
     const cpu = await stage('cpu', () => cpuProbe(maxTemporaryBytes, capabilities.wasm, signal));

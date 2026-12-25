@@ -1,6 +1,34 @@
+import { chromium } from '@playwright/test';
+import { strict as assert } from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+
+/** Load the installed bundle in a fresh browser origin with only the README import mapped. */
+async function checkBrowser(project, name) {
+  const bundle = await readFile(join(project, 'node_modules', name, 'dist/index.js'));
+  const browser = await chromium.launch({ args: ['--disable-webgpu'] });
+  try {
+    const page = await browser.newPage();
+    await page.route('http://localhost/**', route => route.request().url().endsWith('/index.js')
+      ? route.fulfill({ contentType: 'text/javascript', body: bundle })
+      : route.fulfill({ contentType: 'text/html', body:
+        `<script type="importmap">{"imports":{"${name}":"/index.js"}}</script>` }));
+    await page.goto('http://localhost/');
+    const profile = await page.evaluate(async () => {
+      const { profileDevice } = await import('@hydra-mesh/device-profiler');
+      return JSON.parse(JSON.stringify(await profileDevice()));
+    });
+    assert.equal(profile.status, 'complete');
+    assert.equal(profile.cpu.status, 'measured');
+    assert.equal(profile.memory.status, 'measured');
+    assert.equal(profile.capabilities.storage.origin.status, 'estimated');
+    assert.equal(profile.gpu.status, 'unavailable');
+    assert.equal(profile.storage.value.cleanup, 'removed');
+  } finally {
+    await browser.close();
+  }
+}
 
 const npmCli = process.env.npm_execpath;
 if (!npmCli) throw new Error('Run using npm run test:package');
@@ -27,6 +55,7 @@ monitorDevice(() => {})();
     await writeFile(join(project, 'package.json'), '{"private":true,"type":"module"}\n');
     npm(['install', '--no-audit', '--no-fund', artifact], project);
     if (language === 'javascript') {
+      await checkBrowser(project, pkg.name);
       await writeFile(join(project, 'consumer.mjs'), code);
       execFileSync(process.execPath, ['consumer.mjs'], { cwd: project, stdio: 'inherit' });
     } else {

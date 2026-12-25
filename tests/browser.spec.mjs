@@ -19,8 +19,8 @@ function checkSeries(observation, unit) {
   expect(median).toBeLessThanOrEqual(max);
 }
 
-function checkTimedOrCoarsened(observation, unit, info) {
-  if (observation.status === 'unavailable' && ['firefox', 'webkit'].includes(info.project.name)) {
+function checkTimedOrCoarsened(observation, unit) {
+  if (observation.status === 'unavailable') {
     expect(observation.reason).toBe('timer-resolution');
     return;
   }
@@ -73,23 +73,30 @@ test('produces validated JSON, cleans up and can run repeatedly', async ({ page 
     expect(Date.parse(profile.startedAt)).toBeGreaterThan(0);
     expect(profile.durationMs).toBeGreaterThan(0);
     expect(profile.cpu.status).toBe('measured');
-    checkTimedOrCoarsened(profile.cpu.value.javascript, 'elements/s', info);
-    checkTimedOrCoarsened(profile.cpu.value.wasmScalar, 'elements/s', info);
+    checkTimedOrCoarsened(profile.cpu.value.javascript, 'elements/s');
+    checkTimedOrCoarsened(profile.cpu.value.wasmScalar, 'elements/s');
     if (profile.capabilities.wasm.simd) {
-      checkTimedOrCoarsened(profile.cpu.value.wasmSimd, 'elements/s', info);
+      checkTimedOrCoarsened(profile.cpu.value.wasmSimd, 'elements/s');
     }
     expect(profile.memory.value.bytes).toBe(2 * 1024 ** 2);
-    checkTimedOrCoarsened(profile.memory.value.touch, 'bytes/s', info);
+    checkTimedOrCoarsened(profile.memory.value.touch, 'bytes/s');
     if (resources.rootError === null) {
       expect(profile.storage.value.cleanup).toBe('removed');
-      checkTimedOrCoarsened(profile.storage.value.writeAndFlush, 'bytes/s', info);
-      const read = profile.storage.value.warmRead;
-      if (read.status === 'unavailable') expect(read.reason).toBe('timer-resolution');
-      else checkSeries(read, 'bytes/s');
+      checkTimedOrCoarsened(profile.storage.value.writeAndFlush, 'bytes/s');
+      checkTimedOrCoarsened(profile.storage.value.warmRead, 'bytes/s');
     } else {
       expect(info.project.name).toBe('webkit');
       expect(profile.storage.status).toBe('unavailable');
       expect(['restricted', 'failed']).toContain(profile.storage.reason);
+    }
+  }
+  // A single short batch can miss every clock tick even on Chromium.
+  // Keep a positive measurement requirement across the two native runs.
+  if (info.project.name.startsWith('chromium')) {
+    for (const [stage, key] of [['cpu', 'javascript'], ['cpu', 'wasmScalar'], ['cpu', 'wasmSimd'],
+      ['memory', 'touch'], ['storage', 'writeAndFlush']]) {
+      if (key === 'wasmSimd' && !capabilities.wasm.simd) continue;
+      expect([first, second].map(p => p[stage].value[key].status), key).toContain('measured');
     }
   }
   if (isSoftware(info)) {
@@ -98,7 +105,8 @@ test('produces validated JSON, cleans up and can run repeatedly', async ({ page 
     checkSeries(first.gpu.value.queueCopy, 'bytes/s');
     checkSeries(first.gpu.value.fp32, 'elements/s');
   } else if (info.project.name === 'chromium-cpu') {
-    expect(first.gpu.status).toBe('unavailable');
+    expect(['unsupported', 'no-adapter']).toContain(first.gpu.reason);
+    expect(first.gpu).toEqual(first.capabilities.webgpu);
   }
   expect(second.gpu).toEqual({ status: 'unavailable', reason: 'disabled' });
   expect(resources.files).toEqual([]);
@@ -318,4 +326,39 @@ test('native monitoring gracefully handles unsupported or restricted pressure', 
   expect(update.eventLoopDelayMs.status).toBe('measured');
   expect(update.pageMemoryBytes).toEqual({ status: 'unavailable', reason: 'disabled' });
   expect(['unavailable', 'reported']).toContain(update.cpuPressure.status);
+});
+
+test('worker clocks preserve usable samples and explain missing rates', async ({ page }) => {
+  await page.goto('/tests/');
+  const profiles = await page.evaluate(async url => {
+    const { profileDevice } = await import(url);
+    const create = URL.createObjectURL.bind(URL);
+    // Keep real work and validation. Only replace the worker clock.
+    async function run(times, step = 0) {
+      const clock = `const ticks = ${JSON.stringify(times)};
+        let now = 20;
+        performance.now = () => ticks.shift() ?? (now += ${step});\n`;
+      URL.createObjectURL = blob => create(new Blob([clock, blob], { type: blob.type }));
+      return JSON.parse(JSON.stringify(await profileDevice({ gpu: false, storage: false, timeBudgetMs: 12000 })));
+    }
+    // CPU setup, warmup, then three timed batches lasting 0, 2 and 4 ms.
+    const mixed = await run([0, 0, 0, 5, 5, 5, 5, 7, 7, 11], 5);
+    const frozen = await run([]);
+    return { mixed, frozen };
+  }, moduleURL);
+  const missing = { status: 'unavailable', reason: 'timer-resolution' };
+  const { mixed, frozen } = profiles;
+  expect(mixed.status).toBe('complete');
+  const js = mixed.cpu.value.javascript;
+  checkSeries(js, 'elements/s');
+  expect(js.value.samples).toEqual([32768000, 16384000]);
+  expect(js.value.median).toBe(24576000);
+  checkSeries(mixed.cpu.value.wasmScalar, 'elements/s');
+  if (mixed.capabilities.wasm.simd) checkSeries(mixed.cpu.value.wasmSimd, 'elements/s');
+  checkSeries(mixed.memory.value.touch, 'bytes/s');
+  expect(frozen.status).toBe('complete');
+  expect(frozen.cpu.value.javascript).toEqual(missing);
+  expect(frozen.cpu.value.wasmScalar).toEqual(missing);
+  if (frozen.capabilities.wasm.simd) expect(frozen.cpu.value.wasmSimd).toEqual(missing);
+  expect(frozen.memory.value.touch).toEqual(missing);
 });

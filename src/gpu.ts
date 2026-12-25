@@ -13,6 +13,7 @@ fn main(@builtin(global_invocation_id) id: vec3<u32>) {
 }
 `;
 
+/** Measures copy and compute rates and releases the dedicated device on every exit. */
 export async function gpuProbe(adapter: GPUAdapter, cap: number, signal: AbortSignal) {
   const size = Math.floor(Math.min(cap / 3, 1024 * 1024, adapter.limits.maxStorageBufferBindingSize,
     adapter.limits.maxBufferSize) / 256) * 256;
@@ -34,9 +35,13 @@ export async function gpuProbe(adapter: GPUAdapter, cap: number, signal: AbortSi
     buffers.push(created);
     return created;
   };
-  const submit = (encode: (encoder: GPUCommandEncoder) => void) => {
+  // Cancellation or loss can occur after a wait settles but before its continuation.
+  const assertReady = () => {
     assertActive(signal);
     if (lost) throw 'device-lost';
+  };
+  const submit = (encode: (encoder: GPUCommandEncoder) => void) => {
+    assertReady();
     const encoder = device.createCommandEncoder();
     encode(encoder);
     device.queue.submit([encoder.finish()]);
@@ -52,6 +57,7 @@ export async function gpuProbe(adapter: GPUAdapter, cap: number, signal: AbortSi
     const pipeline = await wait(device.createComputePipelineAsync({
       layout: 'auto', compute: { module: device.createShaderModule({ code: shader }), entryPoint: 'main' },
     }));
+    assertReady();
     const bindGroup = device.createBindGroup({
       layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: dst } }],
     });
@@ -64,8 +70,10 @@ export async function gpuProbe(adapter: GPUAdapter, cap: number, signal: AbortSi
         encoder.copyBufferToBuffer(dst, 0, readback, 0, 4);
         encoder.copyBufferToBuffer(dst, offset, readback, 4, 4);
       });
+      assertReady();
       await wait(readback.mapAsync(GPUMapMode.READ));
       try {
+        assertReady();
         const words = new Float32Array(readback.getMappedRange());
         if (words[0] !== first || words[1] !== last) throw new Error('GPU validation failed');
       } finally {

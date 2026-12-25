@@ -97,11 +97,25 @@ const stop = monitorDevice(update => {
 | `gpu` | End-to-end queue copy in bytes/s and FP32 update rate in elements/s. Includes submission and queue completion, with device/pipeline setup timed separately. Adapter fallback metadata or a recognizable software renderer produces `acceleration: 'software'`. Other adapters produce `'unknown'`. |
 | `storage` | Batched writes with flush and immediate warm reads of a temporary 256 KiB quick or 1 MiB extended OPFS file, subject to the cap. This measures origin storage behavior, which can include browser and OS caching. |
 
+**Read the individual observation.** A completed CPU stage can have a missing SIMD rate. For example, after the JavaScript quick start:
+
+```js
+if (profile.cpu.status === 'measured') {
+  const rate = profile.cpu.value.wasmSimd;
+  if (rate.status === 'measured') console.log(rate.value.median, rate.value.unit);
+  if (rate.status === 'unavailable') console.log(rate.reason);
+}
+const origin = profile.capabilities.storage.origin;
+if (origin.status === 'estimated') console.log(origin.value.usageBytes);
+```
+
+Zero estimated usage is valid. An unavailable observation has no value. A missing WebGPU API gives `unsupported`, a null adapter gives `no-adapter`, and skipping GPU work gives `disabled`. CPU, memory and storage can still complete. When every sample falls below timer resolution the rate is unavailable with reason `timer-resolution`.
+
 Speed observations include raw positive samples, units, median, minimum, and maximum. Missing samples can reflect timer coarsening. Results characterize these specific workloads. Browser APIs do not expose trustworthy system-wide CPU utilization, free RAM, VRAM capacity, or physical disk bandwidth.
 
 ## Browser coverage and constraints
 
-The [test suite](tests/) exercises Playwright Chromium with WebGPU disabled and with SwiftShader, Firefox, and WebKit. [Implementation notes](docs/IMPLEMENTATION-NOTES.md) describe the verified coverage and setup. SwiftShader is a CPU software renderer. Playwright WebKit coverage is distinct from shipping Safari and does not establish physical GPU coverage.
+The [test plan and repeated cancellation measurements](tests/README.md) cover recovery and physical verification. The [test suite](tests/) exercises Playwright Chromium with WebGPU disabled and with SwiftShader, Firefox, and WebKit. [Implementation notes](docs/IMPLEMENTATION-NOTES.md) describe the verified coverage and setup. SwiftShader is a CPU software renderer. Playwright WebKit coverage is distinct from shipping Safari and does not establish physical GPU coverage.
 
 Use HTTPS or loopback for WebGPU and OPFS. Origin policy, private browsing, or browser settings may limit availability. Worker-based probes require `worker-src blob:` under a restrictive Content Security Policy. WASM execution can require `'wasm-unsafe-eval'`. Other measurements still resolve when an API is restricted. Cleanup normally completes before the profile resolves, with retries for transient OPFS lock release. Browser shutdown can interrupt cleanup.
 

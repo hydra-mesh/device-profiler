@@ -25,7 +25,8 @@ jobs:
       - if: runner.os == 'Linux'
         run: npm test
       - if: runner.os != 'Linux'
-        run: |
-          npm run test:unit
-          npm run test:browser -- --project chromium-cpu --project firefox --project webkit
-          npm run test:package
+        run: npm run test:unit
+      - if: runner.os != 'Linux'
+        run: npm run test:browser -- --project chromium-cpu --project firefox --project webkit
+      - if: runner.os != 'Linux'
+        run: npm run test:package

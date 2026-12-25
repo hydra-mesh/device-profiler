@@ -72,3 +72,80 @@ test('a concurrent queued profile can time out while the active profile continue
     else delete navigator.gpu;
   }
 });
+
+/** Temporarily replace one browser property and restore its original descriptor. */
+function override(t, object, key, descriptor) {
+  const previous = Object.getOwnPropertyDescriptor(object, key);
+  Object.defineProperty(object, key, { configurable: true, ...descriptor });
+  t.after(() => {
+    if (previous) Object.defineProperty(object, key, previous);
+    else delete object[key];
+  });
+}
+
+test('a denied storage getter leaves CPU reports and memory estimates accessible', async t => {
+  override(t, navigator, 'hardwareConcurrency', { value: 4 });
+  override(t, navigator, 'deviceMemory', { value: 0.5 });
+  override(t, navigator, 'storage', { get() { throw new DOMException('Denied', 'SecurityError'); } });
+  const result = await profiler.profileDevice();
+  const { logicalProcessors, approximateDeviceMemoryBytes, storage } = result.capabilities;
+  assert.equal(result.status, 'complete');
+  assert.deepEqual(logicalProcessors, { status: 'reported', value: 4 });
+  assert.deepEqual(approximateDeviceMemoryBytes, { status: 'estimated', value: 2 ** 29 });
+  assert.deepEqual(storage.origin, { status: 'unavailable', reason: 'restricted' });
+  assert.deepEqual(result.storage, storage.origin);
+});
+
+test('missing estimates remain unavailable and genuine zero usage survives JSON', async t => {
+  override(t, navigator, 'deviceMemory', { value: NaN });
+  let usage;
+  override(t, navigator, 'storage', { value: { estimate: async () => ({ usage, quota: 1024 }) } });
+  const missing = await profiler.detectDevice();
+  assert.deepEqual(missing.approximateDeviceMemoryBytes, { status: 'unavailable', reason: 'unsupported' });
+  assert.deepEqual(missing.storage.origin, { status: 'unavailable', reason: 'restricted' });
+  usage = 0;
+  const valid = JSON.parse(JSON.stringify(await profiler.detectDevice()));
+  assert.deepEqual(valid.storage.origin, { status: 'estimated', value: { usageBytes: 0, quotaBytes: 1024 } });
+});
+
+test('missing, denied or incomplete adapters never start WebGPU work', async t => {
+  let devices = 0;
+  const incomplete = {
+    features: new Set(), limits: { maxBufferSize: Infinity },
+    requestDevice() { devices++; throw new Error('Unexpected request'); },
+  };
+  let gpu;
+  override(t, navigator, 'gpu', { get: () => gpu });
+  for (const [api, reason] of [
+    [undefined, 'unsupported'],
+    [{ requestAdapter: async () => null }, 'no-adapter'],
+    [{ requestAdapter: async () => { throw new DOMException('Denied', 'NotAllowedError'); } }, 'restricted'],
+    [{ requestAdapter: async () => incomplete }, 'failed'],
+  ]) {
+    gpu = api;
+    const profile = await profiler.profileDevice();
+    assert.equal(profile.status, 'complete');
+    assert.deepEqual(profile.capabilities.webgpu, { status: 'unavailable', reason });
+    assert.deepEqual(profile.gpu, profile.capabilities.webgpu);
+  }
+  assert.equal(devices, 0);
+});
+
+test('a missing page-memory sample replaces the previous estimate', async t => {
+  const samples = [{ bytes: 0 }, {}];
+  let now = 0;
+  override(t, performance, 'now', { value: () => now });
+  override(t, performance, 'measureUserAgentSpecificMemory', { value: async () => samples.shift() });
+  const updates = [];
+  const done = Promise.withResolvers();
+  const stop = profiler.monitorDevice(update => {
+    updates.push(update);
+    now += 30000;
+    if (updates.length === 3) done.resolve();
+  }, { intervalMs: 250, pageMemory: true });
+  await done.promise;
+  stop();
+  assert.equal(updates[0].eventLoopDelayMs.status, 'measured');
+  assert.deepEqual(updates[1].pageMemoryBytes, { status: 'estimated', value: 0 });
+  assert.deepEqual(updates[2].pageMemoryBytes, { status: 'unavailable', reason: 'failed' });
+});

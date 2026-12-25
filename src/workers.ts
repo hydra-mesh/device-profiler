@@ -1,5 +1,5 @@
 import workerSource from 'profiler-worker-source';
-import { abortable, assertActive, deadline, failure, KiB, measured, unavailable } from './common.js';
+import { abortable, assertActive, deadline, KiB, measured, unavailable } from './common.js';
 import type { CpuResult, MemoryResult, StorageResult, UnavailableReason } from './types.js';
 import type { Job, WorkerStorageResult } from './worker.js';
 import { browserNavigator } from './capabilities.js';
@@ -23,6 +23,7 @@ function run<T>(job: Job, signal: AbortSignal): Promise<T> {
     }
     try {
       worker = new Worker(url);
+      assertActive(signal);
       worker.onmessage = (event: MessageEvent<{ result?: T; reason?: UnavailableReason }>) => {
         close();
         if (event.data.reason) reject(event.data.reason);
@@ -85,25 +86,14 @@ export async function storageProbe(bytes: number, signal: AbortSignal) {
   const name = `device-profiler-${suffix}.tmp`;
   // A pending create can outlive cancellation. Its late completion still owns removal.
   const creation = root.getFileHandle(name, { create: true });
+  const file = await abortable(creation, signal, () => { void remove(root, name); });
   let result: WorkerStorageResult;
-  let removed = false;
+  let removed: boolean;
   try {
-    const file = await abortable(creation, signal, () => { void remove(root, name); });
-    try {
-      result = await run<WorkerStorageResult>({ kind: 'storage', bytes, file }, signal);
-    } finally {
-      removed = await remove(root, name);
-    }
-  } catch (error) {
-    const reason = failure(error);
-    const operation = unavailable<never>(reason);
-    if (!removed && !signal.aborted) {
-      removed = await remove(root, name);
-    }
-    if (!removed && !signal.aborted) {
-      return measured({ fileBytes: bytes, cleanup: 'failed' as const, writeAndFlush: operation, warmRead: operation });
-    }
-    return unavailable<StorageResult>(reason);
+    result = await run<WorkerStorageResult>({ kind: 'storage', bytes, file }, signal);
+  } finally {
+    // Cleanup only owns a successfully opened file. Let probe errors reach attempt().
+    removed = await remove(root, name);
   }
   return measured({ ...result, cleanup: removed ? 'removed' as const : 'failed' as const });
 }
