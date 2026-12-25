@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@localmode/bench": "0.13.1",
+    "@localmode/core": "2.8.0",
+    "tinybench": "6.2.6",
+    "webgpu-bench-core": "0.10.0",
+    "webgpu-memory": "1.5.3"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules
+dist/
+.generated/
+site/
+test-results/
+playwright-report/
+*.tgz

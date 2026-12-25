@@ -1,0 +1,4650 @@
+{
+  "platform": "linux",
+  "release": "6.18.64",
+  "arch": "x64",
+  "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "refs": {
+    "device": [
+      "webtyp/device",
+      "40631a5b25837bce1a975c1bdda95e1d9c0f02ec"
+    ],
+    "webai-compute-benchmark": [
+      "GoogleChrome/webai-compute-benchmark",
+      "ec74159f633bf5faff9d2e07003e4637fea4ac87"
+    ],
+    "matmul-bench": [
+      "concept-collection/matmul-bench",
+      "e8b285839ac49738ef0cca6b49b17e9a05c51e20"
+    ],
+    "webgpu-memory-benchmark": [
+      "rjfwhite/webgpu-memory-benchmark",
+      "de155f38af22815ab1502179b3df3ef591f93f41"
+    ]
+  },
+  "pooledSource": "https://pooled.run/room/gpuspeed.js",
+  "pooledSha256": "3ea111e0303b998ac31859310e202ac352518988a5ad23090419d6eaf1d861ef",
+  "bundleBytes": {
+    "@localmode/core": 81272,
+    "@localmode/bench": 10337,
+    "webgpu-bench-core": 111664,
+    "webgpu-memory": 22686,
+    "tinybench": 18656,
+    "wasm-feature-detect": 440,
+    "candidate-matmul": 386,
+    "candidate-gpu-memory-benchmark": 10243,
+    "device.wasm": 3195691,
+    "wasm_exec.js": 16992,
+    "microkernels.wasm": 282655,
+    "microkernels.mjs": 56214,
+    "pooled-gpuspeed.mjs": 1756
+  },
+  "browsers": {
+    "chromium-cpu": {
+      "version": "161.0.8219.4",
+      "identity": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+        "isolated": false,
+        "hardwareConcurrency": 5
+      },
+      "detect": [
+        {
+          "wallMs": 7.5,
+          "result": {
+            "secureContext": true,
+            "crossOriginIsolated": false,
+            "workerApi": true,
+            "logicalProcessors": {
+              "status": "reported",
+              "value": 5
+            },
+            "approximateDeviceMemoryBytes": {
+              "status": "estimated",
+              "value": 17179869184
+            },
+            "wasm": {
+              "available": true,
+              "simd": true,
+              "threads": false
+            },
+            "webgpu": {
+              "status": "unavailable",
+              "reason": "no-adapter"
+            },
+            "storage": {
+              "estimateApi": true,
+              "opfsApi": true,
+              "origin": {
+                "status": "estimated",
+                "value": {
+                  "usageBytes": 0,
+                  "quotaBytes": 10737418240
+                }
+              }
+            },
+            "monitoring": {
+              "computePressureApi": true,
+              "pageMemoryApi": false
+            }
+          }
+        },
+        {
+          "wallMs": 0.6000000000931323,
+          "result": {
+            "secureContext": true,
+            "crossOriginIsolated": false,
+            "workerApi": true,
+            "logicalProcessors": {
+              "status": "reported",
+              "value": 5
+            },
+            "approximateDeviceMemoryBytes": {
+              "status": "estimated",
+              "value": 17179869184
+            },
+            "wasm": {
+              "available": true,
+              "simd": true,
+              "threads": false
+            },
+            "webgpu": {
+              "status": "unavailable",
+              "reason": "no-adapter"
+            },
+            "storage": {
+              "estimateApi": true,
+              "opfsApi": true,
+              "origin": {
+                "status": "estimated",
+                "value": {
+                  "usageBytes": 0,
+                  "quotaBytes": 10737418240
+                }
+              }
+            },
+            "monitoring": {
+              "computePressureApi": true,
+              "pageMemoryApi": false
+            }
+          }
+        },
+        {
+          "wallMs": 0.8999999999068677,
+          "result": {
+            "secureContext": true,
+            "crossOriginIsolated": false,
+            "workerApi": true,
+            "logicalProcessors": {
+              "status": "reported",
+              "value": 5
+            },
+            "approximateDeviceMemoryBytes": {
+              "status": "estimated",
+              "value": 17179869184
+            },
+            "wasm": {
+              "available": true,
+              "simd": true,
+              "threads": false
+            },
+            "webgpu": {
+              "status": "unavailable",
+              "reason": "no-adapter"
+            },
+            "storage": {
+              "estimateApi": true,
+              "opfsApi": true,
+              "origin": {
+                "status": "estimated",
+                "value": {
+                  "usageBytes": 0,
+                  "quotaBytes": 10737418240
+                }
+              }
+            },
+            "monitoring": {
+              "computePressureApi": true,
+              "pageMemoryApi": false
+            }
+          }
+        }
+      ],
+      "wasmFeatureDetect": [
+        {
+          "wallMs": 0.39999999990686774,
+          "result": {
+            "simd": true,
+            "threads": false
+          }
+        },
+        {
+          "wallMs": 0.10000000009313226,
+          "result": {
+            "simd": true,
+            "threads": false
+          }
+        },
+        {
+          "wallMs": 0.09999999997671694,
+          "result": {
+            "simd": true,
+            "threads": false
+          }
+        }
+      ],
+      "localModeCore": [
+        {
+          "wallMs": 28.79999999993015,
+          "result": {
+            "browser": {
+              "name": "Chrome",
+              "version": "161.0.8219.4",
+              "engine": "Blink"
+            },
+            "device": {
+              "type": "desktop",
+              "os": "Linux",
+              "osVersion": "unknown"
+            },
+            "hardware": {
+              "cores": 5,
+              "memory": 16,
+              "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+            },
+            "features": {
+              "webgpu": false,
+              "webnn": false,
+              "wasm": true,
+              "simd": true,
+              "threads": false,
+              "indexeddb": true,
+              "opfs": true,
+              "webworkers": true,
+              "sharedarraybuffer": false,
+              "crossOriginisolated": false,
+              "serviceworker": true,
+              "broadcastchannel": true,
+              "weblocks": true,
+              "chromeAI": true,
+              "chromeAISummarizer": true,
+              "chromeAITranslator": true
+            },
+            "storage": {
+              "quotaBytes": 10737418240,
+              "usedBytes": 0,
+              "availableBytes": 10737418240,
+              "isPersisted": false
+            }
+          }
+        },
+        {
+          "wallMs": 12.400000000023283,
+          "result": {
+            "browser": {
+              "name": "Chrome",
+              "version": "161.0.8219.4",
+              "engine": "Blink"
+            },
+            "device": {
+              "type": "desktop",
+              "os": "Linux",
+              "osVersion": "unknown"
+            },
+            "hardware": {
+              "cores": 5,
+              "memory": 16,
+              "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+            },
+            "features": {
+              "webgpu": false,
+              "webnn": false,
+              "wasm": true,
+              "simd": true,
+              "threads": false,
+              "indexeddb": true,
+              "opfs": true,
+              "webworkers": true,
+              "sharedarraybuffer": false,
+              "crossOriginisolated": false,
+              "serviceworker": true,
+              "broadcastchannel": true,
+              "weblocks": true,
+              "chromeAI": true,
+              "chromeAISummarizer": true,
+              "chromeAITranslator": true
+            },
+            "storage": {
+              "quotaBytes": 10737418240,
+              "usedBytes": 0,
+              "availableBytes": 10737418240,
+              "isPersisted": false
+            }
+          }
+        },
+        {
+          "wallMs": 10.300000000046566,
+          "result": {
+            "browser": {
+              "name": "Chrome",
+              "version": "161.0.8219.4",
+              "engine": "Blink"
+            },
+            "device": {
+              "type": "desktop",
+              "os": "Linux",
+              "osVersion": "unknown"
+            },
+            "hardware": {
+              "cores": 5,
+              "memory": 16,
+              "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+            },
+            "features": {
+              "webgpu": false,
+              "webnn": false,
+              "wasm": true,
+              "simd": true,
+              "threads": false,
+              "indexeddb": true,
+              "opfs": true,
+              "webworkers": true,
+              "sharedarraybuffer": false,
+              "crossOriginisolated": false,
+              "serviceworker": true,
+              "broadcastchannel": true,
+              "weblocks": true,
+              "chromeAI": true,
+              "chromeAISummarizer": true,
+              "chromeAITranslator": true
+            },
+            "storage": {
+              "quotaBytes": 10737418240,
+              "usedBytes": 0,
+              "availableBytes": 10737418240,
+              "isPersisted": false
+            }
+          }
+        }
+      ],
+      "localModeBench": [
+        {
+          "wallMs": 23.599999999976717,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": false,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 434.22625766747115,
+              "n": 96,
+              "iterations": 4,
+              "durationMs": 16.300000000046566,
+              "checksum": 2.1780202388763428
+            }
+          }
+        },
+        {
+          "wallMs": 19.900000000023283,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": false,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 620.867368421898,
+              "n": 96,
+              "iterations": 6,
+              "durationMs": 17.099999999976717,
+              "checksum": 2.1780202388763428
+            }
+          }
+        },
+        {
+          "wallMs": 19.5,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": false,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 707.7888,
+              "n": 96,
+              "iterations": 7,
+              "durationMs": 17.5,
+              "checksum": 2.1780202388763428
+            }
+          }
+        }
+      ],
+      "tinybench": [
+        {
+          "wallMs": 39.199999999953434,
+          "result": {
+            "state": "completed",
+            "iterations": 5982,
+            "elementsPerSecond": 1361237333.3333335,
+            "checksum": 2600836372
+          }
+        },
+        {
+          "wallMs": 30.699999999953434,
+          "result": {
+            "state": "completed",
+            "iterations": 4506,
+            "elementsPerSecond": 1025365333.3267016,
+            "checksum": 3996667657
+          }
+        },
+        {
+          "wallMs": 29.5,
+          "result": {
+            "state": "completed",
+            "iterations": 4288,
+            "elementsPerSecond": 975758222.2159116,
+            "checksum": 416467418
+          }
+        }
+      ],
+      "matmulBench": [
+        {
+          "wallMs": 16.5,
+          "result": {
+            "ms": 12.79999999993015,
+            "sample": 28.842105263157894
+          }
+        },
+        {
+          "wallMs": 7,
+          "result": {
+            "ms": 4.599999999976717,
+            "sample": 28.842105263157894
+          }
+        },
+        {
+          "wallMs": 6.5,
+          "result": {
+            "ms": 3.699999999953434,
+            "sample": 28.842105263157894
+          }
+        }
+      ],
+      "matmulWorkerScaling": [
+        {
+          "wallMs": 103.5,
+          "result": {
+            "serial": {
+              "wallMs": 29.600000000093132,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 29.5,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 1.0033898305116316
+          }
+        },
+        {
+          "wallMs": 91.79999999993015,
+          "result": {
+            "serial": {
+              "wallMs": 30.099999999976717,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 30.099999999976717,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 1
+          }
+        },
+        {
+          "wallMs": 119.5,
+          "result": {
+            "serial": {
+              "wallMs": 46,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 34.59999999997672,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 1.329479768787022
+          }
+        }
+      ],
+      "webAiMicrokernels": [
+        {
+          "wallMs": 31.699999999953434,
+          "result": {
+            "macVectorMs": 0.7,
+            "validationFailed": false
+          }
+        },
+        {
+          "wallMs": 21.400000000023283,
+          "result": {
+            "macVectorMs": 0.7,
+            "validationFailed": false
+          }
+        },
+        {
+          "wallMs": 29,
+          "result": {
+            "macVectorMs": 1.2,
+            "validationFailed": false
+          }
+        }
+      ],
+      "webtyp": [
+        {
+          "wallMs": 189.59999999997672,
+          "result": {
+            "checksum": 372232192,
+            "detectMs": 5.100000000093132,
+            "profile": {
+              "Secure": true,
+              "Quota": 10737418240,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 16,
+              "AvailableMemoryGB": 0,
+              "Cores": 5,
+              "SIMD": true,
+              "WebGPU": false
+            },
+            "ratesPerSecond": [
+              67000,
+              73250,
+              61583.33333333333
+            ]
+          }
+        },
+        {
+          "wallMs": 113.30000000004657,
+          "result": {
+            "checksum": 3160920064,
+            "detectMs": 3.900000000023283,
+            "profile": {
+              "Secure": true,
+              "Quota": 10737418240,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 16,
+              "AvailableMemoryGB": 0,
+              "Cores": 5,
+              "SIMD": true,
+              "WebGPU": false
+            },
+            "ratesPerSecond": [
+              57833.333333333336,
+              63636.363636486094,
+              26500
+            ]
+          }
+        },
+        {
+          "wallMs": 142.19999999995343,
+          "result": {
+            "checksum": 2998550528,
+            "detectMs": 1.7000000000698492,
+            "profile": {
+              "Secure": true,
+              "Quota": 10737418240,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 16,
+              "AvailableMemoryGB": 0,
+              "Cores": 5,
+              "SIMD": true,
+              "WebGPU": false
+            },
+            "ratesPerSecond": [
+              52750,
+              58750,
+              55250
+            ]
+          }
+        }
+      ],
+      "profile": [
+        {
+          "wallMs": 222.80000000004657,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:14:27.609Z",
+            "durationMs": 222.30000000004657,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "estimated",
+                "value": 17179869184
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "no-adapter"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 10737418240
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": true,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      860160000.2002716
+                    ],
+                    "min": 860160000.2002716,
+                    "max": 860160000.2002716,
+                    "median": 860160000.2002716
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      328704000,
+                      1643519999.9043345,
+                      1011396923.0406947
+                    ],
+                    "min": 328704000,
+                    "max": 1643519999.9043345,
+                    "median": 1011396923.0406947
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      728177777.7903365,
+                      3932160000,
+                      4915199999.713898
+                    ],
+                    "min": 728177777.7903365,
+                    "max": 4915199999.713898,
+                    "median": 3932160000
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      6213783703.676912,
+                      4862961159.40388,
+                      4596497534.290556
+                    ],
+                    "min": 4596497534.290556,
+                    "max": 6213783703.676912,
+                    "median": 4862961159.40388
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "no-adapter"
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      103307980.29532953,
+                      100824615.38438967,
+                      146653986.01350844
+                    ],
+                    "min": 100824615.38438967,
+                    "max": 146653986.01350844,
+                    "median": 103307980.29532953
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      236966327.6826807,
+                      241051954.02266595,
+                      188085381.16552654
+                    ],
+                    "min": 188085381.16552654,
+                    "max": 241051954.02266595,
+                    "median": 236966327.6826807
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        },
+        {
+          "wallMs": 257.5,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:14:27.831Z",
+            "durationMs": 257.5,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "estimated",
+                "value": 17179869184
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "no-adapter"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 10737418240
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": true,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      399359999.9767542,
+                      798720000.1859665,
+                      1597440000.371933
+                    ],
+                    "min": 399359999.9767542,
+                    "max": 1597440000.371933,
+                    "median": 798720000.1859665
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      204799999.99925494,
+                      1456355555.5178795,
+                      1638400000.1430511
+                    ],
+                    "min": 204799999.99925494,
+                    "max": 1638400000.1430511,
+                    "median": 1456355555.5178795
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      1512369230.782774,
+                      1310720000,
+                      5617371428.010901
+                    ],
+                    "min": 1310720000,
+                    "max": 5617371428.010901,
+                    "median": 1512369230.782774
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      5162220307.692307,
+                      4092003902.404168,
+                      4596497534.290556
+                    ],
+                    "min": 4092003902.404168,
+                    "max": 5162220307.692307,
+                    "median": 4596497534.290556
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "no-adapter"
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      60090315.18620633,
+                      108660725.38899429,
+                      94042690.58276327
+                    ],
+                    "min": 60090315.18620633,
+                    "max": 108660725.38899429,
+                    "median": 94042690.58276327
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      209715200,
+                      114598469.94542809,
+                      210769045.22588405
+                    ],
+                    "min": 114598469.94542809,
+                    "max": 210769045.22588405,
+                    "median": 209715200
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        },
+        {
+          "wallMs": 266.0999999999767,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:14:28.089Z",
+            "durationMs": 266.0999999999767,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "estimated",
+                "value": 17179869184
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "no-adapter"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 10737418240
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": true,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      1269760000.295639,
+                      1269760000.295639,
+                      634880000.1478195
+                    ],
+                    "min": 634880000.1478195,
+                    "max": 1269760000.295639,
+                    "median": 1269760000.295639
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      266239999.99916232,
+                      1407268571.4051676,
+                      1791069090.9470015
+                    ],
+                    "min": 266239999.99916232,
+                    "max": 1791069090.9470015,
+                    "median": 1407268571.4051676
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      1787345454.5832863,
+                      312076190.4738838,
+                      2184533333.5593896
+                    ],
+                    "min": 312076190.4738838,
+                    "max": 2184533333.5593896,
+                    "median": 1787345454.5832863
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      5008124179.139285,
+                      6710886400,
+                      4194304000
+                    ],
+                    "min": 4194304000,
+                    "max": 6710886400,
+                    "median": 5008124179.139285
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "no-adapter"
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      131072000,
+                      101311690.82148394,
+                      65331838.00627792
+                    ],
+                    "min": 65331838.00627792,
+                    "max": 131072000,
+                    "median": 101311690.82148394
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      224294331.54996434,
+                      90589719.22259887,
+                      349525333.3333333
+                    ],
+                    "min": 90589719.22259887,
+                    "max": 349525333.3333333,
+                    "median": 224294331.54996434
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        }
+      ],
+      "gpuSuite": {
+        "error": "Error: No suitable WebGPU adapter was found."
+      },
+      "pooledCopy": [
+        {
+          "wallMs": 2.300000000046566,
+          "result": {
+            "available": false
+          }
+        },
+        {
+          "wallMs": 1.6999999999534339,
+          "result": {
+            "available": false
+          }
+        },
+        {
+          "wallMs": 0.5,
+          "result": {
+            "available": false
+          }
+        }
+      ],
+      "memoryStressCandidateBounded": {
+        "available": false
+      },
+      "gpuMemory": {
+        "available": false
+      }
+    },
+    "firefox": {
+      "version": "162.0.1",
+      "identity": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0",
+        "isolated": false,
+        "hardwareConcurrency": 5
+      },
+      "detect": [
+        {
+          "wallMs": 29,
+          "result": {
+            "secureContext": true,
+            "crossOriginIsolated": false,
+            "workerApi": true,
+            "logicalProcessors": {
+              "status": "reported",
+              "value": 5
+            },
+            "approximateDeviceMemoryBytes": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "wasm": {
+              "available": true,
+              "simd": true,
+              "threads": false
+            },
+            "webgpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "estimateApi": true,
+              "opfsApi": true,
+              "origin": {
+                "status": "estimated",
+                "value": {
+                  "usageBytes": 0,
+                  "quotaBytes": 3377019289
+                }
+              }
+            },
+            "monitoring": {
+              "computePressureApi": false,
+              "pageMemoryApi": false
+            }
+          }
+        },
+        {
+          "wallMs": 0,
+          "result": {
+            "secureContext": true,
+            "crossOriginIsolated": false,
+            "workerApi": true,
+            "logicalProcessors": {
+              "status": "reported",
+              "value": 5
+            },
+            "approximateDeviceMemoryBytes": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "wasm": {
+              "available": true,
+              "simd": true,
+              "threads": false
+            },
+            "webgpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "estimateApi": true,
+              "opfsApi": true,
+              "origin": {
+                "status": "estimated",
+                "value": {
+                  "usageBytes": 0,
+                  "quotaBytes": 3377019289
+                }
+              }
+            },
+            "monitoring": {
+              "computePressureApi": false,
+              "pageMemoryApi": false
+            }
+          }
+        },
+        {
+          "wallMs": 1,
+          "result": {
+            "secureContext": true,
+            "crossOriginIsolated": false,
+            "workerApi": true,
+            "logicalProcessors": {
+              "status": "reported",
+              "value": 5
+            },
+            "approximateDeviceMemoryBytes": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "wasm": {
+              "available": true,
+              "simd": true,
+              "threads": false
+            },
+            "webgpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "estimateApi": true,
+              "opfsApi": true,
+              "origin": {
+                "status": "estimated",
+                "value": {
+                  "usageBytes": 0,
+                  "quotaBytes": 3377019289
+                }
+              }
+            },
+            "monitoring": {
+              "computePressureApi": false,
+              "pageMemoryApi": false
+            }
+          }
+        }
+      ],
+      "wasmFeatureDetect": [
+        {
+          "wallMs": 1,
+          "result": {
+            "simd": true,
+            "threads": false
+          }
+        },
+        {
+          "wallMs": 0,
+          "result": {
+            "simd": true,
+            "threads": false
+          }
+        },
+        {
+          "wallMs": 0,
+          "result": {
+            "simd": true,
+            "threads": false
+          }
+        }
+      ],
+      "localModeCore": [
+        {
+          "wallMs": 11,
+          "result": {
+            "browser": {
+              "name": "Firefox",
+              "version": "162.0",
+              "engine": "Gecko"
+            },
+            "device": {
+              "type": "desktop",
+              "os": "Linux",
+              "osVersion": "unknown"
+            },
+            "hardware": {
+              "cores": 5
+            },
+            "features": {
+              "webgpu": false,
+              "webnn": false,
+              "wasm": true,
+              "simd": true,
+              "threads": false,
+              "indexeddb": true,
+              "opfs": true,
+              "webworkers": true,
+              "sharedarraybuffer": false,
+              "crossOriginisolated": false,
+              "serviceworker": true,
+              "broadcastchannel": true,
+              "weblocks": true,
+              "chromeAI": false,
+              "chromeAISummarizer": false,
+              "chromeAITranslator": false
+            },
+            "storage": {
+              "quotaBytes": 3377019289,
+              "usedBytes": 0,
+              "availableBytes": 3377019289,
+              "isPersisted": false
+            }
+          }
+        },
+        {
+          "wallMs": 3,
+          "result": {
+            "browser": {
+              "name": "Firefox",
+              "version": "162.0",
+              "engine": "Gecko"
+            },
+            "device": {
+              "type": "desktop",
+              "os": "Linux",
+              "osVersion": "unknown"
+            },
+            "hardware": {
+              "cores": 5
+            },
+            "features": {
+              "webgpu": false,
+              "webnn": false,
+              "wasm": true,
+              "simd": true,
+              "threads": false,
+              "indexeddb": true,
+              "opfs": true,
+              "webworkers": true,
+              "sharedarraybuffer": false,
+              "crossOriginisolated": false,
+              "serviceworker": true,
+              "broadcastchannel": true,
+              "weblocks": true,
+              "chromeAI": false,
+              "chromeAISummarizer": false,
+              "chromeAITranslator": false
+            },
+            "storage": {
+              "quotaBytes": 3377019289,
+              "usedBytes": 0,
+              "availableBytes": 3377019289,
+              "isPersisted": false
+            }
+          }
+        },
+        {
+          "wallMs": 3,
+          "result": {
+            "browser": {
+              "name": "Firefox",
+              "version": "162.0",
+              "engine": "Gecko"
+            },
+            "device": {
+              "type": "desktop",
+              "os": "Linux",
+              "osVersion": "unknown"
+            },
+            "hardware": {
+              "cores": 5
+            },
+            "features": {
+              "webgpu": false,
+              "webnn": false,
+              "wasm": true,
+              "simd": true,
+              "threads": false,
+              "indexeddb": true,
+              "opfs": true,
+              "webworkers": true,
+              "sharedarraybuffer": false,
+              "crossOriginisolated": false,
+              "serviceworker": true,
+              "broadcastchannel": true,
+              "weblocks": true,
+              "chromeAI": false,
+              "chromeAISummarizer": false,
+              "chromeAITranslator": false
+            },
+            "storage": {
+              "quotaBytes": 3377019289,
+              "usedBytes": 0,
+              "availableBytes": 3377019289,
+              "isPersisted": false
+            }
+          }
+        }
+      ],
+      "localModeBench": [
+        {
+          "wallMs": 20,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": true,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 520.4329411764705,
+              "n": 96,
+              "iterations": 5,
+              "durationMs": 17,
+              "checksum": 2.1780202388763428
+            }
+          }
+        },
+        {
+          "wallMs": 20,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": true,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 589.824,
+              "n": 96,
+              "iterations": 6,
+              "durationMs": 18,
+              "checksum": 2.1780202388763428
+            }
+          }
+        },
+        {
+          "wallMs": 24,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": true,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 589.824,
+              "n": 96,
+              "iterations": 6,
+              "durationMs": 18,
+              "checksum": 2.1780202388763428
+            }
+          }
+        }
+      ],
+      "tinybench": [
+        {
+          "wallMs": 36,
+          "result": {
+            "state": "completed",
+            "iterations": 1965,
+            "elementsPerSecond": 447146666.66666675,
+            "checksum": 3081919583
+          }
+        },
+        {
+          "wallMs": 29,
+          "result": {
+            "state": "completed",
+            "iterations": 1318,
+            "elementsPerSecond": 299918222.2222222,
+            "checksum": 2965488514
+          }
+        },
+        {
+          "wallMs": 30,
+          "result": {
+            "state": "completed",
+            "iterations": 1424,
+            "elementsPerSecond": 324039111.1111111,
+            "checksum": 1590590670
+          }
+        }
+      ],
+      "matmulBench": [
+        {
+          "wallMs": 9,
+          "result": {
+            "ms": 7,
+            "sample": 28.842105263157894
+          }
+        },
+        {
+          "wallMs": 24,
+          "result": {
+            "ms": 22,
+            "sample": 28.842105263157894
+          }
+        },
+        {
+          "wallMs": 9,
+          "result": {
+            "ms": 8,
+            "sample": 28.842105263157894
+          }
+        }
+      ],
+      "matmulWorkerScaling": [
+        {
+          "wallMs": 207,
+          "result": {
+            "serial": {
+              "wallMs": 71,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 58,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 1.2241379310344827
+          }
+        },
+        {
+          "wallMs": 447,
+          "result": {
+            "serial": {
+              "wallMs": 27,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 23,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 1.173913043478261
+          }
+        },
+        {
+          "wallMs": 95,
+          "result": {
+            "serial": {
+              "wallMs": 27,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 20,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 1.35
+          }
+        }
+      ],
+      "webAiMicrokernels": [
+        {
+          "wallMs": 30,
+          "result": {
+            "macVectorMs": 2,
+            "validationFailed": false
+          }
+        },
+        {
+          "wallMs": 30,
+          "result": {
+            "macVectorMs": 2,
+            "validationFailed": false
+          }
+        },
+        {
+          "wallMs": 25,
+          "result": {
+            "macVectorMs": 1,
+            "validationFailed": false
+          }
+        }
+      ],
+      "webtyp": [
+        {
+          "wallMs": 124,
+          "result": {
+            "checksum": 2574909440,
+            "detectMs": 2,
+            "profile": {
+              "Secure": true,
+              "Quota": 3377019289,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 0,
+              "AvailableMemoryGB": 0,
+              "Cores": 5,
+              "SIMD": true,
+              "WebGPU": false
+            },
+            "ratesPerSecond": [
+              46500,
+              46166.666666666664,
+              59083.33333333333
+            ]
+          }
+        },
+        {
+          "wallMs": 144,
+          "result": {
+            "checksum": 3754237952,
+            "detectMs": 4,
+            "profile": {
+              "Secure": true,
+              "Quota": 3377019289,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 0,
+              "AvailableMemoryGB": 0,
+              "Cores": 5,
+              "SIMD": true,
+              "WebGPU": false
+            },
+            "ratesPerSecond": [
+              59500,
+              67916.66666666667,
+              51833.333333333336
+            ]
+          }
+        },
+        {
+          "wallMs": 127,
+          "result": {
+            "checksum": 2936209408,
+            "detectMs": 6,
+            "profile": {
+              "Secure": true,
+              "Quota": 3377019289,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 0,
+              "AvailableMemoryGB": 0,
+              "Cores": 5,
+              "SIMD": true,
+              "WebGPU": false
+            },
+            "ratesPerSecond": [
+              56500,
+              57000,
+              56750
+            ]
+          }
+        }
+      ],
+      "profile": [
+        {
+          "wallMs": 282,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:14:32.892Z",
+            "durationMs": 282,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 3377019289
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": false,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      196608000,
+                      196608000
+                    ],
+                    "min": 196608000,
+                    "max": 196608000,
+                    "median": 196608000
+                  }
+                },
+                "wasmScalar": {
+                  "status": "unavailable",
+                  "reason": "timer-resolution"
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      983040000,
+                      3932160000
+                    ],
+                    "min": 983040000,
+                    "max": 3932160000,
+                    "median": 2457600000
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      10485760000,
+                      10485760000,
+                      6990506666.666667
+                    ],
+                    "min": 6990506666.666667,
+                    "max": 10485760000,
+                    "median": 10485760000
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      56679783.783783786,
+                      161319384.6153846,
+                      123361882.35294117
+                    ],
+                    "min": 56679783.783783786,
+                    "max": 161319384.6153846,
+                    "median": 123361882.35294117
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      1398101333.3333333,
+                      2097152000,
+                      1048576000
+                    ],
+                    "min": 1048576000,
+                    "max": 2097152000,
+                    "median": 1398101333.3333333
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        },
+        {
+          "wallMs": 214,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:14:33.174Z",
+            "durationMs": 214,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 491520,
+                    "quotaBytes": 3377019289
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": false,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      196608000,
+                      393216000
+                    ],
+                    "min": 196608000,
+                    "max": 393216000,
+                    "median": 294912000
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      393216000,
+                      393216000
+                    ],
+                    "min": 393216000,
+                    "max": 393216000,
+                    "median": 393216000
+                  }
+                },
+                "wasmSimd": {
+                  "status": "unavailable",
+                  "reason": "timer-resolution"
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      6710886400,
+                      16777216000,
+                      4194304000
+                    ],
+                    "min": 4194304000,
+                    "max": 16777216000,
+                    "median": 6710886400
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      149796571.42857143,
+                      52428800,
+                      139810133.33333334
+                    ],
+                    "min": 52428800,
+                    "max": 149796571.42857143,
+                    "median": 139810133.33333334
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      4194304000,
+                      322638769.2307692,
+                      2097152000
+                    ],
+                    "min": 322638769.2307692,
+                    "max": 4194304000,
+                    "median": 2097152000
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        },
+        {
+          "wallMs": 185,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:14:33.388Z",
+            "durationMs": 185,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 491520,
+                    "quotaBytes": 3377019289
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": false,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      393216000,
+                      393216000,
+                      393216000
+                    ],
+                    "min": 393216000,
+                    "max": 393216000,
+                    "median": 393216000
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      262144000,
+                      1310720000,
+                      1310720000
+                    ],
+                    "min": 262144000,
+                    "max": 1310720000,
+                    "median": 1310720000
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      393216000
+                    ],
+                    "min": 393216000,
+                    "max": 393216000,
+                    "median": 393216000
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      11184810666.666666,
+                      11184810666.666666,
+                      11184810666.666666
+                    ],
+                    "min": 11184810666.666666,
+                    "max": 11184810666.666666,
+                    "median": 11184810666.666666
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      123361882.35294117,
+                      174762666.66666666,
+                      161319384.6153846
+                    ],
+                    "min": 123361882.35294117,
+                    "max": 174762666.66666666,
+                    "median": 161319384.6153846
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      2097152000,
+                      4194304000,
+                      2097152000
+                    ],
+                    "min": 2097152000,
+                    "max": 4194304000,
+                    "median": 2097152000
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        }
+      ],
+      "gpuSuite": {
+        "error": "Error: WebGPU is not available in this browser (navigator.gpu is undefined)."
+      },
+      "pooledCopy": [
+        {
+          "wallMs": 0,
+          "result": {
+            "available": false
+          }
+        },
+        {
+          "wallMs": 0,
+          "result": {
+            "available": false
+          }
+        },
+        {
+          "wallMs": 0,
+          "result": {
+            "available": false
+          }
+        }
+      ],
+      "memoryStressCandidateBounded": {
+        "available": false
+      },
+      "gpuMemory": {
+        "available": false
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "identity": {
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+        "isolated": false,
+        "hardwareConcurrency": 4
+      },
+      "detect": [
+        {
+          "wallMs": 3,
+          "result": {
+            "secureContext": true,
+            "crossOriginIsolated": false,
+            "workerApi": true,
+            "logicalProcessors": {
+              "status": "reported",
+              "value": 4
+            },
+            "approximateDeviceMemoryBytes": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "wasm": {
+              "available": true,
+              "simd": true,
+              "threads": false
+            },
+            "webgpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "estimateApi": true,
+              "opfsApi": true,
+              "origin": {
+                "status": "estimated",
+                "value": {
+                  "usageBytes": 0,
+                  "quotaBytes": 1048576000
+                }
+              }
+            },
+            "monitoring": {
+              "computePressureApi": false,
+              "pageMemoryApi": false
+            }
+          }
+        },
+        {
+          "wallMs": 1,
+          "result": {
+            "secureContext": true,
+            "crossOriginIsolated": false,
+            "workerApi": true,
+            "logicalProcessors": {
+              "status": "reported",
+              "value": 4
+            },
+            "approximateDeviceMemoryBytes": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "wasm": {
+              "available": true,
+              "simd": true,
+              "threads": false
+            },
+            "webgpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "estimateApi": true,
+              "opfsApi": true,
+              "origin": {
+                "status": "estimated",
+                "value": {
+                  "usageBytes": 0,
+                  "quotaBytes": 1048576000
+                }
+              }
+            },
+            "monitoring": {
+              "computePressureApi": false,
+              "pageMemoryApi": false
+            }
+          }
+        },
+        {
+          "wallMs": 0,
+          "result": {
+            "secureContext": true,
+            "crossOriginIsolated": false,
+            "workerApi": true,
+            "logicalProcessors": {
+              "status": "reported",
+              "value": 4
+            },
+            "approximateDeviceMemoryBytes": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "wasm": {
+              "available": true,
+              "simd": true,
+              "threads": false
+            },
+            "webgpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "estimateApi": true,
+              "opfsApi": true,
+              "origin": {
+                "status": "estimated",
+                "value": {
+                  "usageBytes": 0,
+                  "quotaBytes": 1048576000
+                }
+              }
+            },
+            "monitoring": {
+              "computePressureApi": false,
+              "pageMemoryApi": false
+            }
+          }
+        }
+      ],
+      "wasmFeatureDetect": [
+        {
+          "wallMs": 3,
+          "result": {
+            "simd": true,
+            "threads": false
+          }
+        },
+        {
+          "wallMs": 1,
+          "result": {
+            "simd": true,
+            "threads": false
+          }
+        },
+        {
+          "wallMs": 0,
+          "result": {
+            "simd": true,
+            "threads": false
+          }
+        }
+      ],
+      "localModeCore": [
+        {
+          "wallMs": 162,
+          "result": {
+            "browser": {
+              "name": "Safari",
+              "version": "27.2",
+              "engine": "WebKit"
+            },
+            "device": {
+              "type": "desktop",
+              "os": "macOS",
+              "osVersion": "10.15.7"
+            },
+            "hardware": {
+              "cores": 4,
+              "gpu": "Apple GPU"
+            },
+            "features": {
+              "webgpu": false,
+              "webnn": false,
+              "wasm": true,
+              "simd": true,
+              "threads": false,
+              "indexeddb": true,
+              "opfs": true,
+              "webworkers": true,
+              "sharedarraybuffer": false,
+              "crossOriginisolated": false,
+              "serviceworker": true,
+              "broadcastchannel": true,
+              "weblocks": true,
+              "chromeAI": false,
+              "chromeAISummarizer": false,
+              "chromeAITranslator": false
+            },
+            "storage": {
+              "quotaBytes": 1048576000,
+              "usedBytes": 0,
+              "availableBytes": 1048576000,
+              "isPersisted": false
+            }
+          }
+        },
+        {
+          "wallMs": 8,
+          "result": {
+            "browser": {
+              "name": "Safari",
+              "version": "27.2",
+              "engine": "WebKit"
+            },
+            "device": {
+              "type": "desktop",
+              "os": "macOS",
+              "osVersion": "10.15.7"
+            },
+            "hardware": {
+              "cores": 4,
+              "gpu": "Apple GPU"
+            },
+            "features": {
+              "webgpu": false,
+              "webnn": false,
+              "wasm": true,
+              "simd": true,
+              "threads": false,
+              "indexeddb": true,
+              "opfs": true,
+              "webworkers": true,
+              "sharedarraybuffer": false,
+              "crossOriginisolated": false,
+              "serviceworker": true,
+              "broadcastchannel": true,
+              "weblocks": true,
+              "chromeAI": false,
+              "chromeAISummarizer": false,
+              "chromeAITranslator": false
+            },
+            "storage": {
+              "quotaBytes": 1048576000,
+              "usedBytes": 0,
+              "availableBytes": 1048576000,
+              "isPersisted": false
+            }
+          }
+        },
+        {
+          "wallMs": 4,
+          "result": {
+            "browser": {
+              "name": "Safari",
+              "version": "27.2",
+              "engine": "WebKit"
+            },
+            "device": {
+              "type": "desktop",
+              "os": "macOS",
+              "osVersion": "10.15.7"
+            },
+            "hardware": {
+              "cores": 4,
+              "gpu": "Apple GPU"
+            },
+            "features": {
+              "webgpu": false,
+              "webnn": false,
+              "wasm": true,
+              "simd": true,
+              "threads": false,
+              "indexeddb": true,
+              "opfs": true,
+              "webworkers": true,
+              "sharedarraybuffer": false,
+              "crossOriginisolated": false,
+              "serviceworker": true,
+              "broadcastchannel": true,
+              "weblocks": true,
+              "chromeAI": false,
+              "chromeAISummarizer": false,
+              "chromeAITranslator": false
+            },
+            "storage": {
+              "quotaBytes": 1048576000,
+              "usedBytes": 0,
+              "availableBytes": 1048576000,
+              "isPersisted": false
+            }
+          }
+        }
+      ],
+      "localModeBench": [
+        {
+          "wallMs": 26,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": true,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 774.144,
+              "n": 96,
+              "iterations": 7,
+              "durationMs": 16,
+              "checksum": 2.1780202388763428
+            }
+          }
+        },
+        {
+          "wallMs": 20,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": true,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 1216.512,
+              "n": 96,
+              "iterations": 11,
+              "durationMs": 16,
+              "checksum": 2.1780202388763428
+            }
+          }
+        },
+        {
+          "wallMs": 17,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": true,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 995.328,
+              "n": 96,
+              "iterations": 9,
+              "durationMs": 16,
+              "checksum": 2.1780202388763428
+            }
+          }
+        }
+      ],
+      "tinybench": [
+        {
+          "wallMs": 34,
+          "result": {
+            "state": "completed",
+            "iterations": 4944,
+            "elementsPerSecond": 1125034666.6666667,
+            "checksum": 2454016566
+          }
+        },
+        {
+          "wallMs": 26,
+          "result": {
+            "state": "completed",
+            "iterations": 3383,
+            "elementsPerSecond": 769820444.4444444,
+            "checksum": 700087691
+          }
+        },
+        {
+          "wallMs": 26,
+          "result": {
+            "state": "completed",
+            "iterations": 5183,
+            "elementsPerSecond": 1179420444.4444444,
+            "checksum": 3662737609
+          }
+        }
+      ],
+      "matmulBench": [
+        {
+          "wallMs": 10,
+          "result": {
+            "ms": 7,
+            "sample": 28.842105263157894
+          }
+        },
+        {
+          "wallMs": 5,
+          "result": {
+            "ms": 3,
+            "sample": 28.842105263157894
+          }
+        },
+        {
+          "wallMs": 3,
+          "result": {
+            "ms": 2,
+            "sample": 28.842105263157894
+          }
+        }
+      ],
+      "matmulWorkerScaling": [
+        {
+          "wallMs": 91,
+          "result": {
+            "serial": {
+              "wallMs": 20,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 10,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 2
+          }
+        },
+        {
+          "wallMs": 51,
+          "result": {
+            "serial": {
+              "wallMs": 16,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 9,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 1.7777777777777777
+          }
+        },
+        {
+          "wallMs": 80,
+          "result": {
+            "serial": {
+              "wallMs": 16,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 26,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 0.6153846153846154
+          }
+        }
+      ],
+      "webAiMicrokernels": [
+        {
+          "wallMs": 49,
+          "result": {
+            "macVectorMs": 1,
+            "validationFailed": false
+          }
+        },
+        {
+          "wallMs": 31,
+          "result": {
+            "macVectorMs": 2,
+            "validationFailed": false
+          }
+        },
+        {
+          "wallMs": 36,
+          "result": {
+            "macVectorMs": 1,
+            "validationFailed": false
+          }
+        }
+      ],
+      "webtyp": [
+        {
+          "wallMs": 174,
+          "result": {
+            "checksum": 3209740288,
+            "detectMs": 9,
+            "profile": {
+              "Secure": true,
+              "Quota": 1048576000,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 0,
+              "AvailableMemoryGB": 0,
+              "Cores": 4,
+              "SIMD": true,
+              "WebGPU": false
+            },
+            "ratesPerSecond": [
+              45833.333333333336,
+              63583.33333333333,
+              42000
+            ]
+          }
+        },
+        {
+          "wallMs": 165,
+          "result": {
+            "checksum": 2982019072,
+            "detectMs": 13,
+            "profile": {
+              "Secure": true,
+              "Quota": 1048576000,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 0,
+              "AvailableMemoryGB": 0,
+              "Cores": 4,
+              "SIMD": true,
+              "WebGPU": false
+            },
+            "ratesPerSecond": [
+              29250,
+              57500,
+              49000
+            ]
+          }
+        },
+        {
+          "wallMs": 162,
+          "result": {
+            "checksum": 3237253120,
+            "detectMs": 7,
+            "profile": {
+              "Secure": true,
+              "Quota": 1048576000,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 0,
+              "AvailableMemoryGB": 0,
+              "Cores": 4,
+              "SIMD": true,
+              "WebGPU": false
+            },
+            "ratesPerSecond": [
+              50833.333333333336,
+              48833.333333333336,
+              45833.333333333336
+            ]
+          }
+        }
+      ],
+      "profile": [
+        {
+          "wallMs": 84,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:14:36.339Z",
+            "durationMs": 82,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 4
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 1048576000
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": false,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      131072000,
+                      131072000
+                    ],
+                    "min": 131072000,
+                    "max": 131072000,
+                    "median": 131072000
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      983040000,
+                      1966080000,
+                      1310720000
+                    ],
+                    "min": 983040000,
+                    "max": 1966080000,
+                    "median": 1310720000
+                  }
+                },
+                "wasmSimd": {
+                  "status": "unavailable",
+                  "reason": "timer-resolution"
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      8388608000,
+                      5592405333.333333,
+                      16777216000
+                    ],
+                    "min": 5592405333.333333,
+                    "max": 16777216000,
+                    "median": 8388608000
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "status": "unavailable",
+              "reason": "failed"
+            }
+          }
+        },
+        {
+          "wallMs": 51,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:14:36.421Z",
+            "durationMs": 51,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 4
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 1048576000
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": false,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      131072000,
+                      65536000
+                    ],
+                    "min": 65536000,
+                    "max": 131072000,
+                    "median": 98304000
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      393216000,
+                      393216000
+                    ],
+                    "min": 393216000,
+                    "max": 393216000,
+                    "median": 393216000
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      1966080000,
+                      3932160000,
+                      3932160000
+                    ],
+                    "min": 1966080000,
+                    "max": 3932160000,
+                    "median": 3932160000
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      5592405333.333333,
+                      11184810666.666666,
+                      11184810666.666666
+                    ],
+                    "min": 5592405333.333333,
+                    "max": 11184810666.666666,
+                    "median": 11184810666.666666
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "status": "unavailable",
+              "reason": "failed"
+            }
+          }
+        },
+        {
+          "wallMs": 73,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:14:36.473Z",
+            "durationMs": 73,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 4
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 1048576000
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": false,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      196608000,
+                      196608000,
+                      98304000
+                    ],
+                    "min": 98304000,
+                    "max": 196608000,
+                    "median": 196608000
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      1310720000,
+                      1310720000,
+                      786432000
+                    ],
+                    "min": 786432000,
+                    "max": 1310720000,
+                    "median": 1310720000
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      1966080000,
+                      1966080000,
+                      1310720000
+                    ],
+                    "min": 1310720000,
+                    "max": 1966080000,
+                    "median": 1966080000
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      5592405333.333333,
+                      11184810666.666666,
+                      11184810666.666666
+                    ],
+                    "min": 5592405333.333333,
+                    "max": 11184810666.666666,
+                    "median": 11184810666.666666
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "status": "unavailable",
+              "reason": "failed"
+            }
+          }
+        }
+      ],
+      "gpuSuite": {
+        "error": "Error: WebGPU is not available in this browser (navigator.gpu is undefined)."
+      },
+      "pooledCopy": [
+        {
+          "wallMs": 0,
+          "result": {
+            "available": false
+          }
+        },
+        {
+          "wallMs": 0,
+          "result": {
+            "available": false
+          }
+        },
+        {
+          "wallMs": 0,
+          "result": {
+            "available": false
+          }
+        }
+      ],
+      "memoryStressCandidateBounded": {
+        "available": false
+      },
+      "gpuMemory": {
+        "available": false
+      }
+    },
+    "chromium-swiftshader": {
+      "version": "161.0.8219.4",
+      "identity": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36",
+        "isolated": false,
+        "hardwareConcurrency": 5
+      },
+      "detect": [
+        {
+          "wallMs": 338,
+          "result": {
+            "secureContext": true,
+            "crossOriginIsolated": false,
+            "workerApi": true,
+            "logicalProcessors": {
+              "status": "reported",
+              "value": 5
+            },
+            "approximateDeviceMemoryBytes": {
+              "status": "estimated",
+              "value": 17179869184
+            },
+            "wasm": {
+              "available": true,
+              "simd": true,
+              "threads": false
+            },
+            "webgpu": {
+              "status": "reported",
+              "value": {
+                "acceleration": "software",
+                "fallback": true,
+                "shaderF16": false,
+                "timestampQuery": true,
+                "maxBufferBytes": 1073741824,
+                "maxStorageBindingBytes": 1073741824
+              }
+            },
+            "storage": {
+              "estimateApi": true,
+              "opfsApi": true,
+              "origin": {
+                "status": "estimated",
+                "value": {
+                  "usageBytes": 0,
+                  "quotaBytes": 10737418240
+                }
+              }
+            },
+            "monitoring": {
+              "computePressureApi": true,
+              "pageMemoryApi": false
+            }
+          }
+        },
+        {
+          "wallMs": 1.2000000000698492,
+          "result": {
+            "secureContext": true,
+            "crossOriginIsolated": false,
+            "workerApi": true,
+            "logicalProcessors": {
+              "status": "reported",
+              "value": 5
+            },
+            "approximateDeviceMemoryBytes": {
+              "status": "estimated",
+              "value": 17179869184
+            },
+            "wasm": {
+              "available": true,
+              "simd": true,
+              "threads": false
+            },
+            "webgpu": {
+              "status": "reported",
+              "value": {
+                "acceleration": "software",
+                "fallback": true,
+                "shaderF16": false,
+                "timestampQuery": true,
+                "maxBufferBytes": 1073741824,
+                "maxStorageBindingBytes": 1073741824
+              }
+            },
+            "storage": {
+              "estimateApi": true,
+              "opfsApi": true,
+              "origin": {
+                "status": "estimated",
+                "value": {
+                  "usageBytes": 0,
+                  "quotaBytes": 10737418240
+                }
+              }
+            },
+            "monitoring": {
+              "computePressureApi": true,
+              "pageMemoryApi": false
+            }
+          }
+        },
+        {
+          "wallMs": 3.199999999953434,
+          "result": {
+            "secureContext": true,
+            "crossOriginIsolated": false,
+            "workerApi": true,
+            "logicalProcessors": {
+              "status": "reported",
+              "value": 5
+            },
+            "approximateDeviceMemoryBytes": {
+              "status": "estimated",
+              "value": 17179869184
+            },
+            "wasm": {
+              "available": true,
+              "simd": true,
+              "threads": false
+            },
+            "webgpu": {
+              "status": "reported",
+              "value": {
+                "acceleration": "software",
+                "fallback": true,
+                "shaderF16": false,
+                "timestampQuery": true,
+                "maxBufferBytes": 1073741824,
+                "maxStorageBindingBytes": 1073741824
+              }
+            },
+            "storage": {
+              "estimateApi": true,
+              "opfsApi": true,
+              "origin": {
+                "status": "estimated",
+                "value": {
+                  "usageBytes": 0,
+                  "quotaBytes": 10737418240
+                }
+              }
+            },
+            "monitoring": {
+              "computePressureApi": true,
+              "pageMemoryApi": false
+            }
+          }
+        }
+      ],
+      "wasmFeatureDetect": [
+        {
+          "wallMs": 0.5,
+          "result": {
+            "simd": true,
+            "threads": false
+          }
+        },
+        {
+          "wallMs": 0.09999999997671694,
+          "result": {
+            "simd": true,
+            "threads": false
+          }
+        },
+        {
+          "wallMs": 0.09999999997671694,
+          "result": {
+            "simd": true,
+            "threads": false
+          }
+        }
+      ],
+      "localModeCore": [
+        {
+          "wallMs": 22.800000000046566,
+          "result": {
+            "browser": {
+              "name": "Chrome",
+              "version": "161.0.0.0",
+              "engine": "Blink"
+            },
+            "device": {
+              "type": "desktop",
+              "os": "Linux",
+              "osVersion": "unknown"
+            },
+            "hardware": {
+              "cores": 5,
+              "memory": 16,
+              "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+            },
+            "features": {
+              "webgpu": true,
+              "webnn": false,
+              "wasm": true,
+              "simd": true,
+              "threads": false,
+              "indexeddb": true,
+              "opfs": true,
+              "webworkers": true,
+              "sharedarraybuffer": false,
+              "crossOriginisolated": false,
+              "serviceworker": true,
+              "broadcastchannel": true,
+              "weblocks": true,
+              "chromeAI": true,
+              "chromeAISummarizer": true,
+              "chromeAITranslator": true
+            },
+            "storage": {
+              "quotaBytes": 10737418240,
+              "usedBytes": 0,
+              "availableBytes": 10737418240,
+              "isPersisted": false
+            }
+          }
+        },
+        {
+          "wallMs": 11.599999999976717,
+          "result": {
+            "browser": {
+              "name": "Chrome",
+              "version": "161.0.0.0",
+              "engine": "Blink"
+            },
+            "device": {
+              "type": "desktop",
+              "os": "Linux",
+              "osVersion": "unknown"
+            },
+            "hardware": {
+              "cores": 5,
+              "memory": 16,
+              "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+            },
+            "features": {
+              "webgpu": true,
+              "webnn": false,
+              "wasm": true,
+              "simd": true,
+              "threads": false,
+              "indexeddb": true,
+              "opfs": true,
+              "webworkers": true,
+              "sharedarraybuffer": false,
+              "crossOriginisolated": false,
+              "serviceworker": true,
+              "broadcastchannel": true,
+              "weblocks": true,
+              "chromeAI": true,
+              "chromeAISummarizer": true,
+              "chromeAITranslator": true
+            },
+            "storage": {
+              "quotaBytes": 10737418240,
+              "usedBytes": 0,
+              "availableBytes": 10737418240,
+              "isPersisted": false
+            }
+          }
+        },
+        {
+          "wallMs": 13.800000000046566,
+          "result": {
+            "browser": {
+              "name": "Chrome",
+              "version": "161.0.0.0",
+              "engine": "Blink"
+            },
+            "device": {
+              "type": "desktop",
+              "os": "Linux",
+              "osVersion": "unknown"
+            },
+            "hardware": {
+              "cores": 5,
+              "memory": 16,
+              "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+            },
+            "features": {
+              "webgpu": true,
+              "webnn": false,
+              "wasm": true,
+              "simd": true,
+              "threads": false,
+              "indexeddb": true,
+              "opfs": true,
+              "webworkers": true,
+              "sharedarraybuffer": false,
+              "crossOriginisolated": false,
+              "serviceworker": true,
+              "broadcastchannel": true,
+              "weblocks": true,
+              "chromeAI": true,
+              "chromeAISummarizer": true,
+              "chromeAITranslator": true
+            },
+            "storage": {
+              "quotaBytes": 10737418240,
+              "usedBytes": 0,
+              "availableBytes": 10737418240,
+              "isPersisted": false
+            }
+          }
+        }
+      ],
+      "localModeBench": [
+        {
+          "wallMs": 26.79999999993015,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": false,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 486.1186813199251,
+              "n": 96,
+              "iterations": 5,
+              "durationMs": 18.199999999953434,
+              "checksum": 2.1780202388763428
+            }
+          }
+        },
+        {
+          "wallMs": 20,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": false,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 703.7672727282037,
+              "n": 96,
+              "iterations": 7,
+              "durationMs": 17.599999999976717,
+              "checksum": 2.1780202388763428
+            }
+          }
+        },
+        {
+          "wallMs": 19.70000000006985,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": false,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 703.7672727235487,
+              "n": 96,
+              "iterations": 7,
+              "durationMs": 17.600000000093132,
+              "checksum": 2.1780202388763428
+            }
+          }
+        }
+      ],
+      "tinybench": [
+        {
+          "wallMs": 35.5,
+          "result": {
+            "state": "completed",
+            "iterations": 6155,
+            "elementsPerSecond": 1400604444.4353862,
+            "checksum": 2538443040
+          }
+        },
+        {
+          "wallMs": 29.199999999953434,
+          "result": {
+            "state": "completed",
+            "iterations": 3909,
+            "elementsPerSecond": 889514666.6609141,
+            "checksum": 707128259
+          }
+        },
+        {
+          "wallMs": 28.20000000006985,
+          "result": {
+            "state": "completed",
+            "iterations": 4431,
+            "elementsPerSecond": 1002727955.8152936,
+            "checksum": 2305722843
+          }
+        }
+      ],
+      "matmulBench": [
+        {
+          "wallMs": 19.099999999976717,
+          "result": {
+            "ms": 13.20000000006985,
+            "sample": 28.842105263157894
+          }
+        },
+        {
+          "wallMs": 6.300000000046566,
+          "result": {
+            "ms": 4.300000000046566,
+            "sample": 28.842105263157894
+          }
+        },
+        {
+          "wallMs": 7.299999999930151,
+          "result": {
+            "ms": 4.899999999906868,
+            "sample": 28.842105263157894
+          }
+        }
+      ],
+      "matmulWorkerScaling": [
+        {
+          "wallMs": 111.29999999993015,
+          "result": {
+            "serial": {
+              "wallMs": 26.199999999953434,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 29,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 0.9034482758604633
+          }
+        },
+        {
+          "wallMs": 86,
+          "result": {
+            "serial": {
+              "wallMs": 22.20000000006985,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 33.699999999953434,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 0.658753709201796
+          }
+        },
+        {
+          "wallMs": 78.70000000006985,
+          "result": {
+            "serial": {
+              "wallMs": 26.199999999953434,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 17.70000000006985,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 1.4802259886920928
+          }
+        }
+      ],
+      "webAiMicrokernels": [
+        {
+          "wallMs": 32.39999999990687,
+          "result": {
+            "macVectorMs": 0.4,
+            "validationFailed": false
+          }
+        },
+        {
+          "wallMs": 22.300000000046566,
+          "result": {
+            "macVectorMs": 0.8,
+            "validationFailed": false
+          }
+        },
+        {
+          "wallMs": 22.599999999976717,
+          "result": {
+            "macVectorMs": 0.7,
+            "validationFailed": false
+          }
+        }
+      ],
+      "webtyp": [
+        {
+          "wallMs": 149.90000000002328,
+          "result": {
+            "checksum": 1164193792,
+            "detectMs": 3.599999999976717,
+            "profile": {
+              "Secure": true,
+              "Quota": 10737418240,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 16,
+              "AvailableMemoryGB": 0,
+              "Cores": 5,
+              "SIMD": true,
+              "WebGPU": true
+            },
+            "ratesPerSecond": [
+              65333.33333333333,
+              22000,
+              57000
+            ]
+          }
+        },
+        {
+          "wallMs": 85.20000000006985,
+          "result": {
+            "checksum": 3710504960,
+            "detectMs": 5,
+            "profile": {
+              "Secure": true,
+              "Quota": 10737418240,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 16,
+              "AvailableMemoryGB": 0,
+              "Cores": 5,
+              "SIMD": true,
+              "WebGPU": true
+            },
+            "ratesPerSecond": [
+              66916.66666666667,
+              70826.44628112802,
+              44462.809917013146
+            ]
+          }
+        },
+        {
+          "wallMs": 99.69999999995343,
+          "result": {
+            "checksum": 2621493248,
+            "detectMs": 2.199999999953434,
+            "profile": {
+              "Secure": true,
+              "Quota": 10737418240,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 16,
+              "AvailableMemoryGB": 0,
+              "Cores": 5,
+              "SIMD": true,
+              "WebGPU": true
+            },
+            "ratesPerSecond": [
+              68750,
+              56250,
+              72833.33333333333
+            ]
+          }
+        }
+      ],
+      "profile": [
+        {
+          "wallMs": 338,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:14:39.005Z",
+            "durationMs": 337.19999999995343,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "estimated",
+                "value": 17179869184
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "reported",
+                "value": {
+                  "acceleration": "software",
+                  "fallback": true,
+                  "shaderF16": false,
+                  "timestampQuery": true,
+                  "maxBufferBytes": 1073741824,
+                  "maxStorageBindingBytes": 1073741824
+                }
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 10737418240
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": true,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      1064959999.0081787,
+                      1064960000.2479553
+                    ],
+                    "min": 1064959999.0081787,
+                    "max": 1064960000.2479553,
+                    "median": 1064959999.628067
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      249856000,
+                      356937142.82152605,
+                      2498560000.5817413
+                    ],
+                    "min": 249856000,
+                    "max": 2498560000.5817413,
+                    "median": 356937142.82152605
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      1228800000.0178814,
+                      2621440000,
+                      5617371428.010901
+                    ],
+                    "min": 1228800000.0178814,
+                    "max": 5617371428.010901,
+                    "median": 2621440000
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      3495253333.34181,
+                      3856831264.3884597,
+                      5500726557.293066
+                    ],
+                    "min": 3495253333.34181,
+                    "max": 5500726557.293066,
+                    "median": 3856831264.3884597
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 12.400000000023283,
+                "copyBytes": 1048576,
+                "computeElements": 65536,
+                "queueCopy": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      1484709380.5248551,
+                      4194304000,
+                      3647220869.583678
+                    ],
+                    "min": 1484709380.5248551,
+                    "max": 4194304000,
+                    "median": 3647220869.583678
+                  }
+                },
+                "fp32": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      23616576.576626115,
+                      19275294.11751506,
+                      20164923.076923076
+                    ],
+                    "min": 19275294.11751506,
+                    "max": 23616576.576626115,
+                    "median": 20164923.076923076
+                  }
+                }
+              }
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      125577964.07220645,
+                      235635056.17915884,
+                      130257888.19894613
+                    ],
+                    "min": 125577964.07220645,
+                    "max": 235635056.17915884,
+                    "median": 130257888.19894613
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      198782180.09500608,
+                      158875151.5150114,
+                      220752842.10526314
+                    ],
+                    "min": 158875151.5150114,
+                    "max": 220752842.10526314,
+                    "median": 198782180.09500608
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        },
+        {
+          "wallMs": 325.0999999999767,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:14:39.343Z",
+            "durationMs": 325.0999999999767,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "estimated",
+                "value": 17179869184
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "reported",
+                "value": {
+                  "acceleration": "software",
+                  "fallback": true,
+                  "shaderF16": false,
+                  "timestampQuery": true,
+                  "maxBufferBytes": 1073741824,
+                  "maxStorageBindingBytes": 1073741824
+                }
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 10737418240
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": true,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      942080000.2193451
+                    ],
+                    "min": 942080000.2193451,
+                    "max": 942080000.2193451,
+                    "median": 942080000.2193451
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      357469090.91665727,
+                      1966080000.4577637,
+                      983039999.9427795
+                    ],
+                    "min": 357469090.91665727,
+                    "max": 1966080000.4577637,
+                    "median": 983039999.9427795
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      1310720000,
+                      4369066667.683919,
+                      6553599997.711182
+                    ],
+                    "min": 1310720000,
+                    "max": 6553599997.711182,
+                    "median": 4369066667.683919
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      4534382702.759769,
+                      3994575238.084166,
+                      3569620425.523073
+                    ],
+                    "min": 3569620425.523073,
+                    "max": 4534382702.759769,
+                    "median": 3994575238.084166
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 21.800000000046566,
+                "copyBytes": 1048576,
+                "computeElements": 65536,
+                "queueCopy": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      3495253333.384196,
+                      5242880000.076294,
+                      4660337777.807919
+                    ],
+                    "min": 3495253333.384196,
+                    "max": 5242880000.076294,
+                    "median": 4660337777.807919
+                  }
+                },
+                "fp32": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      17832925.170124516,
+                      18331748.251688555,
+                      10043831.417633481
+                    ],
+                    "min": 10043831.417633481,
+                    "max": 18331748.251688555,
+                    "median": 17832925.170124516
+                  }
+                }
+              }
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      115864751.3806193,
+                      171897704.9170486,
+                      99391090.04750304
+                    ],
+                    "min": 99391090.04750304,
+                    "max": 171897704.9170486,
+                    "median": 115864751.3806193
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      205603137.2546673,
+                      251155928.1444129,
+                      277768476.82162035
+                    ],
+                    "min": 205603137.2546673,
+                    "max": 277768476.82162035,
+                    "median": 251155928.1444129
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        },
+        {
+          "wallMs": 294.5,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:14:39.668Z",
+            "durationMs": 294.4000000000233,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "estimated",
+                "value": 17179869184
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "reported",
+                "value": {
+                  "acceleration": "software",
+                  "fallback": true,
+                  "shaderF16": false,
+                  "timestampQuery": true,
+                  "maxBufferBytes": 1073741824,
+                  "maxStorageBindingBytes": 1073741824
+                }
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 10737418240
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": true,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      81920000.00715256
+                    ],
+                    "min": 81920000.00715256,
+                    "max": 81920000.00715256,
+                    "median": 81920000.00715256
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      234057142.8532503,
+                      1638400000.0635784,
+                      1404342857.2362783
+                    ],
+                    "min": 234057142.8532503,
+                    "max": 1638400000.0635784,
+                    "median": 1404342857.2362783
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      1228800000.0178814,
+                      4915199999.713898,
+                      2457600000.035763
+                    ],
+                    "min": 1228800000.0178814,
+                    "max": 4915199999.713898,
+                    "median": 2457600000.035763
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      4194304000,
+                      5592405333.333333,
+                      4194304000
+                    ],
+                    "min": 4194304000,
+                    "max": 5592405333.333333,
+                    "median": 4194304000
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 11.199999999953434,
+                "copyBytes": 1048576,
+                "computeElements": 65536,
+                "queueCopy": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      6452775384.673169,
+                      6213783703.810871,
+                      6710886400
+                    ],
+                    "min": 6213783703.810871,
+                    "max": 6710886400,
+                    "median": 6452775384.673169
+                  }
+                },
+                "fp32": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      25700392.156980075,
+                      23831272.727272727,
+                      16082453.987684118
+                    ],
+                    "min": 16082453.987684118,
+                    "max": 25700392.156980075,
+                    "median": 23831272.727272727
+                  }
+                }
+              }
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      124830476.19013019,
+                      107546256.41025642,
+                      115864751.3806193
+                    ],
+                    "min": 107546256.41025642,
+                    "max": 124830476.19013019,
+                    "median": 115864751.3806193
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      251155928.1444129,
+                      289262344.82758623,
+                      238312727.27304253
+                    ],
+                    "min": 238312727.27304253,
+                    "max": 289262344.82758623,
+                    "median": 251155928.1444129
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        }
+      ],
+      "gpuSuite": [
+        {
+          "wallMs": 177.90000000002328,
+          "result": [
+            {
+              "id": "f16-fma-scalar",
+              "status": "skipped",
+              "timingMethod": "cpu-wallclock",
+              "timesMs": [],
+              "message": "Device/browser does not support the \"shader-f16\" WebGPU feature."
+            },
+            {
+              "id": "read-linear",
+              "status": "ok",
+              "medianMs": 0.407255,
+              "timingMethod": "gpu-timestamp",
+              "bestMetric": 691326248.0550647,
+              "timesMs": [
+                0.432169,
+                0.407255,
+                0.37919
+              ]
+            },
+            {
+              "id": "f32-fma-scalar",
+              "status": "ok",
+              "medianMs": 1.224519,
+              "timingMethod": "cpu-wallclock",
+              "bestMetric": 13701066296.235502,
+              "timesMs": [
+                1.224519
+              ],
+              "message": "Device stayed thermally throttled through every cooldown; best run may understate it."
+            },
+            {
+              "id": "i32-mad-scalar",
+              "status": "ok",
+              "medianMs": 1.271001,
+              "timingMethod": "gpu-timestamp",
+              "bestMetric": 13200002202.988037,
+              "timesMs": [
+                1.271001
+              ],
+              "message": "Device stayed thermally throttled through every cooldown; best run may understate it."
+            }
+          ]
+        },
+        {
+          "wallMs": 219.90000000002328,
+          "result": [
+            {
+              "id": "f16-fma-scalar",
+              "status": "skipped",
+              "timingMethod": "cpu-wallclock",
+              "timesMs": [],
+              "message": "Device/browser does not support the \"shader-f16\" WebGPU feature."
+            },
+            {
+              "id": "read-linear",
+              "status": "ok",
+              "medianMs": 0.381715,
+              "timingMethod": "gpu-timestamp",
+              "bestMetric": 755368962.1687351,
+              "timesMs": [
+                0.775999,
+                0.347041,
+                0.381715
+              ]
+            },
+            {
+              "id": "f32-fma-scalar",
+              "status": "ok",
+              "medianMs": 1.6617350000000002,
+              "timingMethod": "gpu-timestamp",
+              "bestMetric": 21688767542.634937,
+              "timesMs": [
+                2.549926,
+                0.773544
+              ],
+              "message": "Device stayed thermally throttled through every cooldown; best run may understate it."
+            },
+            {
+              "id": "i32-mad-scalar",
+              "status": "ok",
+              "medianMs": 2.849999999976717,
+              "timingMethod": "cpu-wallclock",
+              "bestMetric": 6579300392.186899,
+              "timesMs": [
+                3.75,
+                2.849999999976717,
+                2.5499999999883585
+              ]
+            }
+          ]
+        },
+        {
+          "wallMs": 172,
+          "result": [
+            {
+              "id": "f16-fma-scalar",
+              "status": "skipped",
+              "timingMethod": "cpu-wallclock",
+              "timesMs": [],
+              "message": "Device/browser does not support the \"shader-f16\" WebGPU feature."
+            },
+            {
+              "id": "read-linear",
+              "status": "ok",
+              "medianMs": 0.237855,
+              "timingMethod": "gpu-timestamp",
+              "bestMetric": 1141622826.8822074,
+              "timesMs": [
+                0.229624,
+                0.237855,
+                0.239964
+              ]
+            },
+            {
+              "id": "f32-fma-scalar",
+              "status": "ok",
+              "medianMs": 0.838285,
+              "timingMethod": "gpu-timestamp",
+              "bestMetric": 21508148300.087177,
+              "timesMs": [
+                0.78004,
+                0.857026,
+                0.838285
+              ]
+            },
+            {
+              "id": "i32-mad-scalar",
+              "status": "ok",
+              "medianMs": 1.808996,
+              "timingMethod": "cpu-wallclock",
+              "bestMetric": 9274324542.453382,
+              "timesMs": [
+                1.808996
+              ],
+              "message": "Device stayed thermally throttled through every cooldown; best run may understate it."
+            }
+          ]
+        }
+      ],
+      "pooledCopy": [
+        {
+          "wallMs": 45.10000000009313,
+          "result": {
+            "reportedGBps": 17
+          }
+        },
+        {
+          "wallMs": 33.59999999997672,
+          "result": {
+            "reportedGBps": 19
+          }
+        },
+        {
+          "wallMs": 36.5,
+          "result": {
+            "reportedGBps": 18
+          }
+        }
+      ],
+      "memoryStressCandidateBounded": [
+        {
+          "wallMs": 7.099999999976717,
+          "result": {
+            "allocatedBytes": 65536,
+            "releasedBytes": 0
+          }
+        },
+        {
+          "wallMs": 3.700000000069849,
+          "result": {
+            "allocatedBytes": 65536,
+            "releasedBytes": 0
+          }
+        },
+        {
+          "wallMs": 4,
+          "result": {
+            "allocatedBytes": 65536,
+            "releasedBytes": 0
+          }
+        }
+      ],
+      "gpuMemory": {
+        "untrackedMs": 0.19999999995343387,
+        "baseline": 0,
+        "allocated": 4096,
+        "released": 0,
+        "trackedMs": 0.5999999999767169,
+        "afterDeviceDestroyed": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Device Profiler</title>
+  <link rel="stylesheet" href="./example.css">
+  <script type="module" src="./example.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Device Profiler</h1>
+    <p>Inspect this browser and run short local benchmarks. Results stay on this device.</p>
+    <div class="controls">
+      <button id="detect">Detect capabilities</button>
+      <button id="run">Run benchmark</button>
+      <button id="cancel" disabled>Cancel</button>
+      <button id="monitor" aria-pressed="false">Start monitoring</button>
+      <button id="export" disabled>Export JSON</button>
+    </div>
+    <label><input id="extended" type="checkbox"> Extended memory test (up to 16 MiB)</label>
+    <p id="status" role="status">Ready</p>
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <pre id="result" tabindex="0">Run detection or a benchmark to see results here.</pre>
+    </section>
+    <section id="live" hidden aria-labelledby="live-title">
+      <h2 id="live-title">Live observations</h2>
+      <pre id="update" tabindex="0">Waiting for the first observation.</pre>
+    </section>
+    <footer><a id="version" href="https://github.com/hydra-mesh/device-profiler">Source on GitHub</a></footer>
+  </main>
+</body>
+</html>

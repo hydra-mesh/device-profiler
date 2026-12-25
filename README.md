@@ -1,65 +1,106 @@
 # Device Profiler
 
-A small, browser-first TypeScript library for discovering a device's capabilities, measuring practical performance, and observing resource pressure. Built for [Hydra Mesh](https://github.com/hydra-mesh), but independent of Hydra, any inference engine, and any distributed scheduler.
+Device Profiler is a browser-first TypeScript/JavaScript library for local capability detection, bounded performance measurements, and runtime resource observations. It has no production dependencies or required service. It never uploads measurements. Each profile is JSON-serializable.
 
-**Status:** proposed public API; implementation and package publication are still pending.
+## Install from GitHub
 
-## Proposed usage
+Use Node.js 24 and npm for the Git-based build. Pin a commit for reproducible consumer installs.
 
-```ts
-import {
-  detectDevice,
-  profileDevice,
-  monitorDevice,
-} from '@hydra-mesh/device-profiler';
-
-// Fast detection; no heavy benchmarks.
-const capabilities = await detectDevice();
-
-// A bounded, local benchmark with capability detection included.
-const profile = await profileDevice();
-
-// Optional: observe changes during execution.
-const stop = monitorDevice(update => {
-  console.log(update);
-});
-
-// Stop observing when no longer needed.
-stop();
+```sh
+npm install 'git+https://github.com/hydra-mesh/device-profiler.git#main'
 ```
 
-The package name and signatures are proposals, not an already published API.
+npm builds the package from the checked-out source during `prepare`. If your package manager blocks dependency build scripts, allow this package's build or build it from a checkout with `npm ci`, run `npm pack`, and install the resulting tarball. The browser only needs the built ES module. The package is intended for use in a browser and can be imported in Node.js or during SSR. Browser-only probes return unavailable in those contexts.
 
-| Function | What it returns or does |
+## Quick start
+
+**TypeScript**
+
+```ts
+import { profileDevice, type DeviceProfile } from '@hydra-mesh/device-profiler';
+
+const profile: DeviceProfile = await profileDevice();
+if (profile.cpu.status === 'measured') {
+  console.log(profile.cpu.value.wasmSimd);
+}
+```
+
+**JavaScript**
+
+```js
+import { profileDevice } from '@hydra-mesh/device-profiler';
+
+const profile = await profileDevice();
+console.log(profile);
+```
+
+For direct browser use without a bundler, copy the installed package's `dist/index.js` to your static assets and import it by relative URL from a module script. The module embeds its own worker and WASM kernel bytes.
+
+## Browser example
+
+The [GitHub Pages demo](https://hydra-mesh.github.io/device-profiler/) uses the public API from the same package build as npm consumers. Open it in your browser on Windows, Linux, or macOS and choose **Run benchmark**. **Export JSON** saves a local file with the version and revision. Keep the tab visible and compare a few runs with the same browser build, benchmark version, working-set size, and power settings. For a hardware WebGPU check, refer to your browser's GPU diagnostics alongside the exported profile.
+
+To run the example from a checkout:
+
+```sh
+npm ci
+npm run build:example
+npm run serve:example
+```
+
+Open [the local demo](http://127.0.0.1:3000/) in that computer's browser. The Pages and local demos use a regular secure context. Shared-memory WASM threads require cross-origin isolation, which Pages does not currently supply. The example's main measurements run either way.
+
+## Public API
+
+| Function | Behavior |
 | --- | --- |
-| `detectDevice()` | Hardware and runtime capabilities exposed by the browser. |
-| `profileDevice(options?)` | Capabilities plus measured CPU, GPU, memory and storage performance. |
-| `monitorDevice(onUpdate, options?)` | Optional low-overhead runtime observations; returns a function to stop monitoring. |
+| `await detectDevice()` | Queries available capabilities and origin quota. It issues no benchmark work and creates no GPU device or files. |
+| `await profileDevice(options?)` | Adds bounded measurements to capabilities. Completed stages survive cancellation and timeouts. Profiles called in the same JavaScript realm serialize benchmark work. |
+| `monitorDevice(callback, options?)` | Delivers periodic observations and returns an idempotent stop function. The first update arrives after one interval. Call stop or abort the supplied signal when monitoring ends. |
 
-Use `profileDevice()` alone for most applications. It should work without requiring WebGPU, a native application, a server, or configuration. Options are for explicit limits, cancellation and deeper diagnostics, not mandatory setup.
+### Profile options
 
-## Device profile
+| Option | Default | Behavior |
+| --- | --- | --- |
+| `signal` | — | AbortSignal. Returns a partial profile with status `cancelled`. |
+| `mode` | `'quick'` | `'extended'` raises the default time and memory budgets, memory working set, and temporary OPFS file size. |
+| `timeBudgetMs` | 2,500 quick, 4,500 extended | Clamped to 1–15,000 ms. Includes detection and any wait behind another profile. Native work cancellation and best-effort file cleanup may complete after the deadline. |
+| `maxTemporaryBytes` | 4 MiB quick, 16 MiB extended | Clamped to 0–32 MiB. Applies to explicit working allocations per stage. Browser and driver overhead are implementation-dependent. |
+| `gpu`, `storage` | `true` | Set either to `false` to skip that performance probe. Capability detection still checks the corresponding APIs. |
+| `onProgress(stage)` | — | Receives `detect`, `cpu`, `memory`, `gpu`, or `storage` as enabled stages start. |
 
-Return a typed, JSON-serializable profile with:
+### Monitor options
 
-- Browser/runtime capabilities, including CPU/WASM, threads, SIMD, WebGPU and storage.
-- CPU/GPU compute and memory-transfer performance where measurable.
-- Conservative, explicitly scoped memory observations and browser storage quota/I/O measurements.
-- Measurement timestamp, test version, units, measurement status and source (reported, measured, estimated or unavailable).
+`intervalMs` defaults to 2,000 ms and is clamped to 250–60,000 ms. `signal` stops monitoring. `pageMemory: true` opts into browser page-memory estimates at most once every 30 seconds when available. `onError(error)` receives exceptions thrown by the callback and monitoring stops. Updates include visibility, timer delay, Compute Pressure CPU state, and optional page-memory estimates. Hidden-tab measurements are marked unavailable.
 
-Unknown or unsupported values are explicit. Do not silently substitute zero or pretend the browser can read total/free system RAM, VRAM, CPU utilization or physical SSD capacity.
+```js
+import { monitorDevice } from '@hydra-mesh/device-profiler';
 
-## Browser benchmark demo
+const stop = monitorDevice(update => {
+  console.log(update.cpuPressure, update.eventLoopDelayMs);
+});
 
-**Required deliverable:** publish a no-install, HTTPS benchmark page using GitHub Pages at the expected project URL `https://hydra-mesh.github.io/device-profiler/`. The page must exercise the same packaged library that consumers import, not an independent benchmark implementation. Deployment is pending implementation; the URL is not yet a verified live page. Once deployed, link the working demo and its verified status here.
+// Call stop() when your app no longer needs observations.
+```
 
-## Guarantees and non-goals
+## Reading a profile
 
-- Everything runs locally; no telemetry, accounts, remote benchmark service or implicit uploads.
-- A quick profile must be bounded, cancellable, release temporary allocations, and avoid intentional OOM or device loss. Deeper memory tests are opt-in and still capped.
-- Missing WebGPU or limited browser APIs are normal; return a partial profile rather than fail the entire operation.
-- Keep underlying benchmark implementations and runtime-specific feature detection private. Consumers should not need to know which upstream packages are used.
-- Do not select or load an LLM, distribute work, manage WebRTC rooms or assign workloads. A separate application or scheduler consumes profiles and decides what to do.
-- No persistent storage or fingerprint-based tracking by default. Applications can cache or share profiles as needed.
+`schemaVersion` identifies the result structure. `benchmarkVersion` identifies the workloads and timing methodology. Each result records its provenance with `status: 'reported'`, `'estimated'`, `'measured'`, or `'unavailable'`. An unavailable result carries a reason. A profile status of `complete` means the pipeline reached the end and can contain unavailable stages.
 
-See [implementation notes](docs/IMPLEMENTATION-NOTES.md) for suggested libraries to test, their intended roles, and the evaluation methodology. These are hypotheses, not selected dependencies. Once the candidates have been tested and chosen, rewrite this README and the implementation notes to describe the actual supported API, selected implementations, versions, and measured limitations; remove obsolete alternatives from the active documentation. Retain the comparative results separately as historical evidence.
+| Field | Scope |
+| --- | --- |
+| `capabilities` | Browser-visible logical processors, rounded device memory where exposed, WASM validation/SIMD/threads, WebGPU adapter features and limits, origin quota estimates, and exposed monitoring/storage APIs. A WebGPU adapter alone establishes capability. The benchmark separately checks device creation, execution, and readback. |
+| `cpu` | Single-worker integer affine updates in JavaScript, scalar WASM, and WASM SIMD, in elements/s for the same working set. Threads capability is reported separately. |
+| `memory` | A verified write-and-touch test for a 2 MiB quick or up to 32 MiB extended working set, subject to the supplied cap. It measures the tested buffer only. |
+| `gpu` | End-to-end queue copy in bytes/s and FP32 update rate in elements/s. Includes submission and queue completion, with device/pipeline setup timed separately. Adapter fallback metadata or a recognizable software renderer produces `acceleration: 'software'`. Other adapters produce `'unknown'`. |
+| `storage` | Batched writes with flush and immediate warm reads of a temporary 256 KiB quick or 1 MiB extended OPFS file, subject to the cap. This measures origin storage behavior, which can include browser and OS caching. |
+
+Speed observations include raw positive samples, units, median, minimum, and maximum. Missing samples can reflect timer coarsening. Results characterize these specific workloads. Browser APIs do not expose trustworthy system-wide CPU utilization, free RAM, VRAM capacity, or physical disk bandwidth.
+
+## Browser coverage and constraints
+
+The [test suite](tests/) exercises Playwright Chromium with WebGPU disabled and with SwiftShader, Firefox, and WebKit. [Implementation notes](docs/IMPLEMENTATION-NOTES.md) describe the verified coverage and setup. SwiftShader is a CPU software renderer. Playwright WebKit coverage is distinct from shipping Safari and does not establish physical GPU coverage.
+
+Use HTTPS or loopback for WebGPU and OPFS. Origin policy, private browsing, or browser settings may limit availability. Worker-based probes require `worker-src blob:` under a restrictive Content Security Policy. WASM execution can require `'wasm-unsafe-eval'`. Other measurements still resolve when an API is restricted. Cleanup normally completes before the profile resolves, with retries for transient OPFS lock release. Browser shutdown can interrupt cleanup.
+
+See the [research report](docs/RESEARCH.md) for alternatives, benchmark comparisons, and reproduction commands.

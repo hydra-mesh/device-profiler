@@ -1,0 +1,73 @@
+import { inspect } from './capabilities.js';
+import { abortable, attempt, bounded, deadline, KiB, MiB, unavailable } from './common.js';
+import { gpuProbe } from './gpu.js';
+import { monitorDevice as startMonitoring } from './monitor.js';
+import { cpuProbe, memoryProbe, storageProbe } from './workers.js';
+import type { Capabilities, DeviceProfile, MonitorOptions, MonitorUpdate, Observation, ProfileOptions, ProfileStage } from './types.js';
+
+export const monitorDevice: (callback: (update: MonitorUpdate) => void, options?: MonitorOptions) => () => void =
+  startMonitoring;
+export type {
+  Capabilities, CpuResult, DeviceProfile, GpuAdapter, GpuResult, MemoryResult,
+  MonitorOptions, MonitorUpdate, Observation, ProfileOptions, ProfileStage, SampleSeries,
+  StorageResult, UnavailableReason,
+} from './types.js';
+
+export async function detectDevice(): Promise<Capabilities> {
+  const budget = deadline(1200);
+  try {
+    return (await inspect(budget.signal)).capabilities;
+  } finally {
+    budget.close();
+  }
+}
+
+let profileTail = Promise.resolve();
+
+export async function profileDevice(options: ProfileOptions = {}): Promise<DeviceProfile> {
+  const startedAt = new Date().toISOString();
+  const start = performance.now();
+  const mode = options.mode === 'extended' ? 'extended' : 'quick';
+  const timeBudgetMs = bounded(options.timeBudgetMs, mode === 'extended' ? 4500 : 2500, 1, 15000);
+  const maxTemporaryBytes = bounded(options.maxTemporaryBytes, mode === 'extended' ? 16 * MiB : 4 * MiB, 0, 32 * MiB);
+  const budget = deadline(timeBudgetMs, options.signal);
+  const { signal } = budget;
+  const progress = (stage: ProfileStage) => {
+    try { options.onProgress?.(stage); } catch { /* User callbacks must not interrupt cleanup. */ }
+  };
+  async function stage<T>(name: ProfileStage, work: () => Promise<Observation<T>>) {
+    return attempt(signal, () => {
+      if (globalThis.document?.visibilityState === 'hidden') return Promise.resolve(unavailable('background'));
+      progress(name);
+      return attempt(signal, work);
+    });
+  }
+
+  const preceding = profileTail;
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  profileTail = preceding.then(() => held);
+  try {
+    progress('detect');
+    const { capabilities, adapter } = await inspect(signal);
+    await abortable(preceding, signal).catch(() => {});
+    const cpu = await stage('cpu', () => cpuProbe(maxTemporaryBytes, capabilities.wasm, signal));
+    const bytes = Math.floor(Math.min(maxTemporaryBytes, mode === 'extended' ? 32 * MiB : 2 * MiB) / 64) * 64;
+    const memory = await stage('memory', () => memoryProbe(bytes, signal));
+    const gpu = options.gpu === false ? unavailable('disabled') : await stage('gpu', async () => {
+      if (!adapter) return unavailable(capabilities.webgpu.status === 'unavailable' ? capabilities.webgpu.reason : 'no-adapter');
+      return gpuProbe(adapter, maxTemporaryBytes, signal);
+    });
+    const storage = options.storage === false ? unavailable('disabled') : await stage('storage', () =>
+      storageProbe(Math.floor(Math.min(maxTemporaryBytes / 2, MiB, 256 * KiB * (mode === 'extended' ? 4 : 1))), signal));
+
+    return {
+      schemaVersion: 1, benchmarkVersion: 1, startedAt, durationMs: performance.now() - start,
+      status: signal.aborted ? signal.reason as 'cancelled' | 'deadline' : 'complete',
+      mode, timeBudgetMs, maxTemporaryBytes, capabilities, cpu, memory, gpu, storage,
+    };
+  } finally {
+    release();
+    budget.close();
+  }
+}

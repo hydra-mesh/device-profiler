@@ -1,0 +1,47 @@
+{
+  "name": "@hydra-mesh/device-profiler",
+  "version": "0.1.0",
+  "description": "Local, bounded browser device profiling and resource monitoring",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "sideEffects": false,
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hydra-mesh/device-profiler.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hydra-mesh/device-profiler/issues"
+  },
+  "homepage": "https://github.com/hydra-mesh/device-profiler#readme",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "npm run build",
+    "build:example": "node scripts/example.mjs",
+    "serve:example": "node scripts/serve.mjs site 3000",
+    "test": "npm run build && npm run test:unit && npm run test:browser && npm run test:package",
+    "test:unit": "node --test tests/unit.test.mjs",
+    "test:browser": "playwright test",
+    "test:package": "node scripts/check-package.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@webgpu/types": "0.1.74",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "wabt": "1.0.39",
+    "wasm-feature-detect": "1.10.1"
+  }
+}
