@@ -6,8 +6,17 @@ export function browserNavigator(): Navigator | undefined {
   return typeof navigator === 'undefined' ? undefined : navigator;
 }
 
+/** Optional APIs can throw on property access under browser privacy policies. */
+function available(check: () => boolean): boolean {
+  try {
+    return check();
+  } catch {
+    return false;
+  }
+}
+
 export function pressureAvailable(): boolean {
-  return 'PressureObserver' in globalThis;
+  return available(() => typeof Reflect.get(globalThis, 'PressureObserver') === 'function');
 }
 
 export interface PageMemoryPerformance extends Performance {
@@ -15,14 +24,19 @@ export interface PageMemoryPerformance extends Performance {
 }
 
 export function pageMemoryAvailable(): boolean {
-  return typeof performance !== 'undefined' &&
-    typeof (performance as PageMemoryPerformance).measureUserAgentSpecificMemory === 'function';
+  return available(() => typeof performance !== 'undefined' &&
+    typeof (performance as PageMemoryPerformance).measureUserAgentSpecificMemory === 'function');
 }
 
-function numberObservation(value: unknown, status: 'reported' | 'estimated', scale = 1): Observation<number> {
-  return typeof value === 'number' && Number.isFinite(value * scale) && value > 0
-    ? { status, value: value * scale }
-    : unavailable('unsupported');
+function numberObservation(read: () => unknown, status: 'reported' | 'estimated', scale = 1): Observation<number> {
+  try {
+    const value = read();
+    return typeof value === 'number' && Number.isFinite(value * scale) && value > 0
+      ? { status, value: value * scale }
+      : unavailable('unsupported');
+  } catch (error) {
+    return unavailable(failure(error));
+  }
 }
 
 /** Reject partial limits before they can become a buffer size or a null JSON field. */
@@ -70,8 +84,8 @@ async function inspectStorage(nav: Navigator | undefined, signal: AbortSignal): 
 export async function inspect(signal: AbortSignal): Promise<{ capabilities: Capabilities; adapter?: GPUAdapter }> {
   const nav = browserNavigator();
   const crossOriginIsolated = globalThis.crossOriginIsolated === true;
-  const wasm = typeof WebAssembly !== 'undefined' &&
-    WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0]));
+  const wasm = available(() => typeof WebAssembly !== 'undefined' &&
+    WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])));
   let adapter: GPUAdapter | undefined;
 
   const [hasSimd, hasThreads, webgpu, storage] = await Promise.all([
@@ -91,10 +105,10 @@ export async function inspect(signal: AbortSignal): Promise<{ capabilities: Capa
   return { adapter, capabilities: {
     secureContext: globalThis.isSecureContext === true,
     crossOriginIsolated,
-    workerApi: typeof Worker === 'function',
-    logicalProcessors: numberObservation(nav?.hardwareConcurrency, 'reported'),
+    workerApi: available(() => typeof Worker === 'function'),
+    logicalProcessors: numberObservation(() => nav?.hardwareConcurrency, 'reported'),
     approximateDeviceMemoryBytes: numberObservation(
-      (nav as (Navigator & { deviceMemory?: number }) | undefined)?.deviceMemory, 'estimated', KiB ** 3,
+      () => (nav as (Navigator & { deviceMemory?: number }) | undefined)?.deviceMemory, 'estimated', KiB ** 3,
     ),
     wasm: { available: wasm, simd: hasSimd, threads: hasThreads },
     webgpu,

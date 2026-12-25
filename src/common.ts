@@ -22,6 +22,21 @@ export function series(unit: SampleSeries['unit'], values: number[]): Observatio
   });
 }
 
+/** Validate before scheduling work. The native getter also accepts signals from other frames. */
+export function readSignal(options: { signal?: AbortSignal }): AbortSignal | undefined {
+  if (!options || typeof options !== 'object' || Array.isArray(options)) {
+    throw new TypeError('Expected an options object');
+  }
+  const { signal } = options;
+  if (signal !== undefined) {
+    Reflect.get(AbortSignal.prototype, 'aborted', signal);
+    if (typeof signal.addEventListener !== 'function' || typeof signal.removeEventListener !== 'function') {
+      throw new TypeError('Expected an AbortSignal');
+    }
+  }
+  return signal;
+}
+
 export function bounded(value: number | undefined, fallback: number, min: number, max: number): number {
   return typeof value === 'number' && Number.isFinite(value)
     ? Math.max(min, Math.min(max, Math.floor(value)))

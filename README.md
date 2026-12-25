@@ -60,6 +60,12 @@ Open [the local demo](http://127.0.0.1:3000/) in that computer's browser. The Pa
 | `await profileDevice(options?)` | Adds bounded measurements to capabilities. Completed stages survive cancellation and timeouts. Profiles called in the same JavaScript realm serialize benchmark work. |
 | `monitorDevice(callback, options?)` | Delivers periodic observations and returns an idempotent stop function. The first update arrives after one interval. Call stop or abort the supplied signal when monitoring ends. |
 
+### JavaScript input errors
+
+Pass an options object or omit it. Use real AbortSignals, functions for callbacks and booleans for switches. With invalid arguments such as `{ gpu: 'false' }`, `profileDevice` rejects with a `TypeError` and `monitorDevice` throws synchronously before subscribing. Missing or non-finite numeric options use their defaults. Only `mode: 'extended'` selects the larger budgets.
+
+A browser refusing an optional capability can still produce a partial profile. If a worker disappears silently, the profile deadline ends the wait. Closing the tab or losing the entire browser process also destroys the caller. Start a new profile in a new page after recovery. See the [fault and restart tests](tests/README.md#fault-injection-and-browser-restart).
+
 ### Profile options
 
 | Option | Default | Behavior |

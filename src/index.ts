@@ -1,5 +1,5 @@
 import { inspect } from './capabilities.js';
-import { abortable, attempt, bounded, deadline, KiB, MiB, unavailable } from './common.js';
+import { abortable, attempt, bounded, deadline, KiB, MiB, readSignal, unavailable } from './common.js';
 import { gpuProbe } from './gpu.js';
 import { monitorDevice as startMonitoring } from './monitor.js';
 import { cpuProbe, memoryProbe, storageProbe } from './workers.js';
@@ -28,15 +28,23 @@ let profileTail = Promise.resolve();
 
 /** Serialize benchmark stages and retain completed observations on cancellation. */
 export async function profileDevice(options: ProfileOptions = {}): Promise<DeviceProfile> {
+  const parent = readSignal(options);
+  const { gpu: enableGpu = true, storage: enableStorage = true, onProgress } = options;
+  if (typeof enableGpu !== 'boolean' || typeof enableStorage !== 'boolean') {
+    throw new TypeError('Expected boolean gpu and storage options');
+  }
+  if (onProgress !== undefined && typeof onProgress !== 'function') {
+    throw new TypeError('Expected an onProgress callback');
+  }
   const startedAt = new Date().toISOString();
   const start = performance.now();
   const mode = options.mode === 'extended' ? 'extended' : 'quick';
   const timeBudgetMs = bounded(options.timeBudgetMs, mode === 'extended' ? 4500 : 2500, 1, 15000);
   const maxTemporaryBytes = bounded(options.maxTemporaryBytes, mode === 'extended' ? 16 * MiB : 4 * MiB, 0, 32 * MiB);
-  const budget = deadline(timeBudgetMs, options.signal);
+  const budget = deadline(timeBudgetMs, parent);
   const { signal } = budget;
   const progress = (stage: ProfileStage) => {
-    try { options.onProgress?.(stage); } catch { /* User callbacks must not interrupt cleanup. */ }
+    try { onProgress?.(stage); } catch { /* User callbacks must not interrupt cleanup. */ }
   };
   async function stage<T>(name: ProfileStage, work: () => Promise<Observation<T>>) {
     return attempt(signal, () => {
@@ -57,11 +65,11 @@ export async function profileDevice(options: ProfileOptions = {}): Promise<Devic
     const cpu = await stage('cpu', () => cpuProbe(maxTemporaryBytes, capabilities.wasm, signal));
     const bytes = Math.floor(Math.min(maxTemporaryBytes, mode === 'extended' ? 32 * MiB : 2 * MiB) / 64) * 64;
     const memory = await stage('memory', () => memoryProbe(bytes, signal));
-    const gpu = options.gpu === false ? unavailable('disabled') : await stage('gpu', async () => {
+    const gpu = !enableGpu ? unavailable('disabled') : await stage('gpu', async () => {
       if (!adapter) return unavailable(capabilities.webgpu.status === 'unavailable' ? capabilities.webgpu.reason : 'no-adapter');
       return gpuProbe(adapter, maxTemporaryBytes, signal);
     });
-    const storage = options.storage === false ? unavailable('disabled') : await stage('storage', () =>
+    const storage = !enableStorage ? unavailable('disabled') : await stage('storage', () =>
       storageProbe(Math.floor(Math.min(maxTemporaryBytes / 2, MiB, 256 * KiB * (mode === 'extended' ? 4 : 1))), signal));
 
     return {

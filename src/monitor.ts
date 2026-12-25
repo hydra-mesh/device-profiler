@@ -1,4 +1,4 @@
-import { bounded, failure, measured, unavailable } from './common.js';
+import { bounded, failure, measured, readSignal, unavailable } from './common.js';
 import { type PageMemoryPerformance, pageMemoryAvailable } from './capabilities.js';
 import type { MonitorOptions, MonitorUpdate } from './types.js';
 
@@ -11,24 +11,35 @@ type ObserverConstructor = new (callback: (records: { state: Pressure }[]) => vo
 
 /** Schedule observations until the caller stops monitoring or aborts the signal. */
 export function monitorDevice(callback: (update: MonitorUpdate) => void, options: MonitorOptions = {}): () => void {
-  if (options.signal?.aborted) return () => {};
+  if (typeof callback !== 'function') throw new TypeError('Expected a monitor callback');
+  const signal = readSignal(options);
+  const { pageMemory: includeMemory = false, onError } = options;
+  if (typeof includeMemory !== 'boolean') throw new TypeError('Expected a boolean pageMemory option');
+  if (onError !== undefined && typeof onError !== 'function') throw new TypeError('Expected an onError callback');
+  if (signal?.aborted) return () => {};
   const interval = bounded(options.intervalMs, 2000, 250, 60000);
   const document = globalThis.document as Document | undefined;
-  const Observer = (globalThis as typeof globalThis & { PressureObserver?: ObserverConstructor }).PressureObserver;
   const perf = globalThis.performance as PageMemoryPerformance;
   let active = true;
-  let pressure: MonitorUpdate['cpuPressure'] = unavailable(Observer ? 'pending' : 'unsupported');
+  let pressure: MonitorUpdate['cpuPressure'] = unavailable('unsupported');
   let observer: NativeObserver | undefined;
   let pageMemory: MonitorUpdate['pageMemoryBytes'] = unavailable(
-    options.pageMemory ? (pageMemoryAvailable() ? 'pending' : 'unsupported') : 'disabled',
+    includeMemory ? (pageMemoryAvailable() ? 'pending' : 'unsupported') : 'disabled',
   );
   let inFlight = false;
   let nextMemory = 0;
   let timer: ReturnType<typeof setTimeout>;
   const clock = () => perf?.now() ?? Date.now();
 
-  if (Observer) {
-    try {
+  // A faulty observer must not prevent timer and listener cleanup.
+  function disconnect() {
+    try { observer?.disconnect(); } catch { /* Best effort after a native failure. */ }
+  }
+
+  try {
+    const Observer = (globalThis as typeof globalThis & { PressureObserver?: ObserverConstructor }).PressureObserver;
+    if (Observer) {
+      pressure = unavailable('pending');
       observer = new Observer(records => {
         const state = records.at(-1)?.state;
         if (active && (state === 'nominal' || state === 'fair' || state === 'serious' || state === 'critical')) {
@@ -36,19 +47,19 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
         }
       });
       void Promise.resolve(observer.observe('cpu', { sampleInterval: interval })).then(() => {
-        if (!active) observer?.disconnect();
+        if (!active) disconnect();
       }, error => {
         if (active) pressure = unavailable(failure(error));
-        observer?.disconnect();
+        disconnect();
       });
-    } catch (error) {
-      observer?.disconnect();
-      pressure = unavailable(failure(error));
     }
+  } catch (error) {
+    disconnect();
+    pressure = unavailable(failure(error));
   }
 
   function sampleMemory() {
-    if (!options.pageMemory || !pageMemoryAvailable() || inFlight || clock() < nextMemory) return;
+    if (!includeMemory || !pageMemoryAvailable() || inFlight || clock() < nextMemory) return;
     inFlight = true;
     nextMemory = clock() + 30000;
     void Promise.resolve().then(() => {
@@ -67,9 +78,9 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
     if (!active) return;
     active = false;
     clearTimeout(timer);
-    observer?.disconnect();
+    disconnect();
     document?.removeEventListener('visibilitychange', reset);
-    options.signal?.removeEventListener('abort', stop);
+    signal?.removeEventListener('abort', stop);
   }
 
   function schedule() {
@@ -88,7 +99,7 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
         });
       } catch (error) {
         stop();
-        options.onError?.(error);
+        onError?.(error);
       }
       if (active) schedule();
     }, interval);
@@ -100,7 +111,7 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
   }
 
   document?.addEventListener('visibilitychange', reset);
-  options.signal?.addEventListener('abort', stop, { once: true });
+  signal?.addEventListener('abort', stop, { once: true });
   schedule();
   return stop;
 }

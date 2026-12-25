@@ -81,3 +81,44 @@ in a visible tab and export each JSON. Also cancel a run and restart. Expect com
 profiles after restart and explicit reasons for unsupported features. On WebGPU hardware,
 verify both positive rates and compare the adapter against browser GPU diagnostics.
 An unknown acceleration field alone cannot establish hardware execution.
+
+## Fault injection and browser restart
+
+After the installation steps above, run these from the repository root in a POSIX shell.
+
+```sh
+FUZZ_SEED=1701 FUZZ_CASES=1000 npx playwright test resilience
+FUZZ_SEED=1701 FUZZ_CASES=1000 CHROMIUM_PATH=/usr/bin/chromium npx playwright test -c playwright.resilience.config.mjs
+node scripts/browser-restart.mjs
+```
+
+Omit `CHROMIUM_PATH` to skip the separately installed browser. The opt-in config
+also runs Chromium with V8 JIT disabled and Firefox with resistFingerprinting enabled.
+The standard suite runs 80 cases per project. Increase the count or change the seed
+for a longer sweep. Failure output gives the first index per error class. Repeat
+with the same seed and at least that index plus one cases.
+
+- The generator replaces one optional browser property at a time with an unexpected
+  value or a getter throwing SecurityError. It varies budgets and mode, throws in
+  the progress callback and checks bounds, serialization and recovery. Zero temporary
+  bytes keep this loop focused on detection. A real CPU and memory run follows.
+- Separate cases require TypeError for malformed arguments before subscriptions,
+  continued monitoring when pressure access fails, and a deadline after silent
+  worker termination. Closing a tab must close its worker and allow a fresh profile.
+- The standalone restart script kills only the disposable Playwright processes
+  it launches. The external caller must see disconnection during a profile.
+  A new process must complete CPU and memory work. No JavaScript exception can
+  be delivered to an already destroyed page. This test uses fresh browser data
+  and does not check disk persistence across a crash.
+
+On Debian 13, seed 1701 initially exposed six exception classes by API and error
+name in 80 Chromium cases on 10f9bec. Denied logical CPU, device memory, worker,
+page-memory or WASM access and malformed WASM could reject the whole profile.
+Invalid arguments also started seven observer subscriptions in the original
+argument corpus. The repaired checks require zero subscriptions. Browser restart
+was verified on Chromium 161.0.8219.4, Firefox 162.0.1 and Playwright WebKit 27.2.
+
+After repair, all 35 resilience checks passed on Linux with 1,000 generated
+profiles per configuration (7,000 total, seed 1701). The four standard projects
+were joined by JIT-disabled Chromium, Firefox with resistFingerprinting and
+Debian Chromium 156.0.8078.79. These are fault tests, not GPU benchmarks.
