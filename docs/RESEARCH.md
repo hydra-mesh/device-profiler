@@ -23,9 +23,18 @@ The [raw results](../research/results.json) record repeated headless browser exp
 
 ## Comparative observations
 
+Median wall time across three trials, in milliseconds. The columns measure different tasks and include each candidate's harness overhead.
+
+| Browser | Native detection | LocalMode Core | webtyp call and cold WASM startup | Tinybench affine | Full profile |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Chromium CPU-only | 1.7 | 14.5 | 193.3 | 31.3 | 308.8 |
+| Firefox | 2 | 7 | 179 | 32 | 421 |
+| WebKit | 4 | 4 | 179 | 31 | 130 |
+| Chromium SwiftShader | 1.5 | 44.5 | 139.4 | 29.9 | 511 |
+
 - On the same browser build and host, Tinybench and the native affine benchmark produced the same order of magnitude of JS throughput. Short loops and timer granularity still produced large within-browser variation. This is a relative signal for the integer kernel, not a way to infer instruction throughput on the CPU.
-- The two-worker matrix experiment includes message/dispatch overhead and holds the amount of work fixed. It is not a shared-memory WASM test. The browser-specific speedups varied enough that a single worker-scaling multiplier would mislead consumers.
-- Pooled's rounded best-pass read-plus-write metric, the suite's raw shader read bandwidth, and the library's end-to-end logical copy rate must be compared separately. The differing submission timing and byte-count convention alone prevent a direct comparison. The app should measure representative GPU work on the target hardware.
+- The two-worker matrix experiment observed 0.70×–2.36× across runs. It includes message/dispatch overhead and holds the amount of work fixed. It is not a shared-memory WASM test. The browser-specific speedups varied enough that a single worker-scaling multiplier would mislead consumers.
+- On SwiftShader, the library measured median copy rates of 4.09, 4.93, and 4.30 GB/s. Pooled returned 17, 12, and 12 GB/s using its rounded best-pass read-plus-write metric. The reduced shader suite took 250–292 ms per trial and its raw shader read metric times a separate workload. The differing submission timing and byte-count convention alone prevent a direct comparison. The app should measure representative GPU work on the target hardware.
 - The comparative workload trials do not establish correlation with full model inference. A single VM, coarsened clocks, a shared CPU, and software GPU emulation limit external validity. Keep raw samples and availability reason codes alongside medians.
 
 ## Reproduce

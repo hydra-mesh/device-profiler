@@ -38,7 +38,9 @@ For direct browser use without a bundler, copy the installed package's `dist/ind
 
 ## Browser example
 
-The [GitHub Pages demo](https://hydra-mesh.github.io/device-profiler/) uses the public API from the same package build as npm consumers. Open it in your browser on Windows, Linux, or macOS and choose **Run benchmark**. **Export JSON** saves a local file with the version and revision. Keep the tab visible and compare a few runs with the same browser build, benchmark version, working-set size, and power settings. For a hardware WebGPU check, refer to your browser's GPU diagnostics alongside the exported profile.
+The [GitHub Pages demo](https://hydra-mesh.github.io/device-profiler/) uses the public API from the same package build as npm consumers. Open it in your browser on Windows, Linux, or macOS and choose **Run benchmark**. **Export JSON** saves a local file with the version and revision. Keep the tab visible and compare a few runs with the same browser build, benchmark version, working-set size, and power settings. For a hardware WebGPU check, compare the export with the browser's GPU diagnostics, such as `chrome://gpu`, `edge://gpu`, or Firefox's `about:support` Graphics section.
+
+The deployed page completed a benchmark in Chromium, Firefox, and Playwright WebKit. The verified WebGPU run used SwiftShader.
 
 To run the example from a checkout:
 

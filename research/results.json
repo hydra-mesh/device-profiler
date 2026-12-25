@@ -48,7 +48,7 @@
       },
       "detect": [
         {
-          "wallMs": 7.5,
+          "wallMs": 10.800000000046566,
           "result": {
             "secureContext": true,
             "crossOriginIsolated": false,
@@ -88,7 +88,7 @@
           }
         },
         {
-          "wallMs": 0.6000000000931323,
+          "wallMs": 1.5,
           "result": {
             "secureContext": true,
             "crossOriginIsolated": false,
@@ -128,7 +128,7 @@
           }
         },
         {
-          "wallMs": 0.8999999999068677,
+          "wallMs": 1.6999999999534339,
           "result": {
             "secureContext": true,
             "crossOriginIsolated": false,
@@ -170,7 +170,7 @@
       ],
       "wasmFeatureDetect": [
         {
-          "wallMs": 0.39999999990686774,
+          "wallMs": 0.6000000000931323,
           "result": {
             "simd": true,
             "threads": false
@@ -184,7 +184,7 @@
           }
         },
         {
-          "wallMs": 0.09999999997671694,
+          "wallMs": 0.39999999990686774,
           "result": {
             "simd": true,
             "threads": false
@@ -193,7 +193,7 @@
       ],
       "localModeCore": [
         {
-          "wallMs": 28.79999999993015,
+          "wallMs": 21,
           "result": {
             "browser": {
               "name": "Chrome",
@@ -237,7 +237,7 @@
           }
         },
         {
-          "wallMs": 12.400000000023283,
+          "wallMs": 9.800000000046566,
           "result": {
             "browser": {
               "name": "Chrome",
@@ -281,7 +281,7 @@
           }
         },
         {
-          "wallMs": 10.300000000046566,
+          "wallMs": 14.5,
           "result": {
             "browser": {
               "name": "Chrome",
@@ -327,7 +327,7 @@
       ],
       "localModeBench": [
         {
-          "wallMs": 23.599999999976717,
+          "wallMs": 25.800000000046566,
           "result": {
             "wasm": {
               "simd": true,
@@ -355,16 +355,16 @@
               "maxMemoryPages": 65536
             },
             "matmul": {
-              "mflops": 434.22625766747115,
+              "mflops": 106.59469879458268,
               "n": 96,
-              "iterations": 4,
-              "durationMs": 16.300000000046566,
+              "iterations": 1,
+              "durationMs": 16.600000000093132,
               "checksum": 2.1780202388763428
             }
           }
         },
         {
-          "wallMs": 19.900000000023283,
+          "wallMs": 24.299999999813735,
           "result": {
             "wasm": {
               "simd": true,
@@ -392,47 +392,47 @@
               "maxMemoryPages": 65536
             },
             "matmul": {
-              "mflops": 620.867368421898,
+              "mflops": 303.33805714285717,
               "n": 96,
-              "iterations": 6,
-              "durationMs": 17.099999999976717,
-              "checksum": 2.1780202388763428
-            }
-          }
-        },
-        {
-          "wallMs": 19.5,
-          "result": {
-            "wasm": {
-              "simd": true,
-              "relaxedSimd": true,
-              "threads": false,
-              "bulkMemory": true,
-              "exceptions": true,
-              "exceptionsFinal": true,
-              "extendedConst": true,
-              "gc": true,
-              "memory64": true,
-              "multiMemory": true,
-              "multiValue": true,
-              "mutableGlobals": true,
-              "referenceTypes": true,
-              "saturatedFloatToInt": true,
-              "signExtensions": true,
-              "tailCall": true,
-              "typedFunctionReferences": true,
-              "wideArithmetic": false,
-              "jspi": true,
-              "typeReflection": false,
-              "streamingCompilation": true,
-              "jsStringBuiltins": true,
-              "maxMemoryPages": 65536
-            },
-            "matmul": {
-              "mflops": 707.7888,
-              "n": 96,
-              "iterations": 7,
+              "iterations": 3,
               "durationMs": 17.5,
+              "checksum": 2.1780202388763428
+            }
+          }
+        },
+        {
+          "wallMs": 24.9000000001397,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": false,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 87.16610837418429,
+              "n": 96,
+              "iterations": 1,
+              "durationMs": 20.300000000046566,
               "checksum": 2.1780202388763428
             }
           }
@@ -440,147 +440,147 @@
       ],
       "tinybench": [
         {
-          "wallMs": 39.199999999953434,
+          "wallMs": 87.10000000009313,
           "result": {
             "state": "completed",
-            "iterations": 5982,
-            "elementsPerSecond": 1361237333.3333335,
-            "checksum": 2600836372
+            "iterations": 1329,
+            "elementsPerSecond": 299098021.99026626,
+            "checksum": 63118125
           }
         },
         {
-          "wallMs": 30.699999999953434,
+          "wallMs": 31.300000000046566,
           "result": {
             "state": "completed",
-            "iterations": 4506,
-            "elementsPerSecond": 1025365333.3267016,
-            "checksum": 3996667657
+            "iterations": 2248,
+            "elementsPerSecond": 503158907.0961432,
+            "checksum": 2418735829
           }
         },
         {
-          "wallMs": 29.5,
+          "wallMs": 28,
           "result": {
             "state": "completed",
-            "iterations": 4288,
-            "elementsPerSecond": 975758222.2159116,
-            "checksum": 416467418
+            "iterations": 1696,
+            "elementsPerSecond": 385934222.2222223,
+            "checksum": 1419830697
           }
         }
       ],
       "matmulBench": [
         {
-          "wallMs": 16.5,
+          "wallMs": 23.200000000186265,
           "result": {
-            "ms": 12.79999999993015,
+            "ms": 16.699999999953434,
             "sample": 28.842105263157894
           }
         },
         {
-          "wallMs": 7,
+          "wallMs": 14.099999999860302,
           "result": {
-            "ms": 4.599999999976717,
+            "ms": 9.700000000186265,
             "sample": 28.842105263157894
           }
         },
         {
-          "wallMs": 6.5,
+          "wallMs": 19.5999999998603,
           "result": {
-            "ms": 3.699999999953434,
+            "ms": 10.5,
             "sample": 28.842105263157894
           }
         }
       ],
       "matmulWorkerScaling": [
         {
-          "wallMs": 103.5,
+          "wallMs": 69,
           "result": {
             "serial": {
-              "wallMs": 29.600000000093132,
+              "wallMs": 27.100000000093132,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
             "parallel": {
-              "wallMs": 29.5,
+              "wallMs": 12,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
-            "speedup": 1.0033898305116316
+            "speedup": 2.258333333341094
           }
         },
         {
-          "wallMs": 91.79999999993015,
+          "wallMs": 71.60000000009313,
           "result": {
             "serial": {
-              "wallMs": 30.099999999976717,
+              "wallMs": 21.699999999953434,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
             "parallel": {
-              "wallMs": 30.099999999976717,
+              "wallMs": 15.5,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
-            "speedup": 1
+            "speedup": 1.3999999999969956
           }
         },
         {
-          "wallMs": 119.5,
+          "wallMs": 114.29999999981374,
           "result": {
             "serial": {
-              "wallMs": 46,
+              "wallMs": 49.700000000186265,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
             "parallel": {
-              "wallMs": 34.59999999997672,
+              "wallMs": 30.699999999953434,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
-            "speedup": 1.329479768787022
+            "speedup": 1.6188925081518453
           }
         }
       ],
       "webAiMicrokernels": [
         {
-          "wallMs": 31.699999999953434,
+          "wallMs": 46.800000000046566,
           "result": {
-            "macVectorMs": 0.7,
+            "macVectorMs": 1,
             "validationFailed": false
           }
         },
         {
-          "wallMs": 21.400000000023283,
+          "wallMs": 53.699999999953434,
           "result": {
-            "macVectorMs": 0.7,
+            "macVectorMs": 1.5,
             "validationFailed": false
           }
         },
         {
-          "wallMs": 29,
+          "wallMs": 20.5,
           "result": {
-            "macVectorMs": 1.2,
+            "macVectorMs": 0.7,
             "validationFailed": false
           }
         }
       ],
       "webtyp": [
         {
-          "wallMs": 189.59999999997672,
+          "wallMs": 193.30000000004657,
           "result": {
-            "checksum": 372232192,
-            "detectMs": 5.100000000093132,
+            "checksum": 4176785408,
+            "detectMs": 10.300000000046566,
             "profile": {
               "Secure": true,
               "Quota": 10737418240,
@@ -593,17 +593,17 @@
               "WebGPU": false
             },
             "ratesPerSecond": [
-              67000,
-              73250,
-              61583.33333333333
+              41250,
+              31750,
+              37333.333333333336
             ]
           }
         },
         {
-          "wallMs": 113.30000000004657,
+          "wallMs": 121.89999999990687,
           "result": {
-            "checksum": 3160920064,
-            "detectMs": 3.900000000023283,
+            "checksum": 4289847296,
+            "detectMs": 7.5,
             "profile": {
               "Secure": true,
               "Quota": 10737418240,
@@ -616,17 +616,17 @@
               "WebGPU": false
             },
             "ratesPerSecond": [
-              57833.333333333336,
-              63636.363636486094,
-              26500
+              44750,
+              43023.25581348757,
+              39307.69230769231
             ]
           }
         },
         {
-          "wallMs": 142.19999999995343,
+          "wallMs": 290.60000000009313,
           "result": {
-            "checksum": 2998550528,
-            "detectMs": 1.7000000000698492,
+            "checksum": 21123072,
+            "detectMs": 4.199999999953434,
             "profile": {
               "Secure": true,
               "Quota": 10737418240,
@@ -639,21 +639,21 @@
               "WebGPU": false
             },
             "ratesPerSecond": [
-              52750,
-              58750,
-              55250
+              35916.666666666664,
+              43500,
+              36829.2682925435
             ]
           }
         }
       ],
       "profile": [
         {
-          "wallMs": 222.80000000004657,
+          "wallMs": 308.80000000004657,
           "result": {
             "schemaVersion": 1,
             "benchmarkVersion": 1,
-            "startedAt": "2026-12-25T19:14:27.609Z",
-            "durationMs": 222.30000000004657,
+            "startedAt": "2026-12-25T19:16:59.329Z",
+            "durationMs": 306.70000000018626,
             "status": "complete",
             "mode": "quick",
             "timeBudgetMs": 4500,
@@ -705,11 +705,12 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      860160000.2002716
+                      655359999.3896484,
+                      655360000.9155273
                     ],
-                    "min": 860160000.2002716,
-                    "max": 860160000.2002716,
-                    "median": 860160000.2002716
+                    "min": 655359999.3896484,
+                    "max": 655360000.9155273,
+                    "median": 655360000.1525879
                   }
                 },
                 "wasmScalar": {
@@ -717,13 +718,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      328704000,
-                      1643519999.9043345,
-                      1011396923.0406947
+                      1638399999.9642372,
+                      1379705263.1832557,
+                      1519675362.288073
                     ],
-                    "min": 328704000,
-                    "max": 1643519999.9043345,
-                    "median": 1011396923.0406947
+                    "min": 1379705263.1832557,
+                    "max": 1638399999.9642372,
+                    "median": 1519675362.288073
                   }
                 },
                 "wasmSimd": {
@@ -731,13 +732,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      728177777.7903365,
-                      3932160000,
-                      4915199999.713898
+                      5991862857.292331,
+                      5687191864.27212,
+                      5886742456.188442
                     ],
-                    "min": 728177777.7903365,
-                    "max": 4915199999.713898,
-                    "median": 3932160000
+                    "min": 5687191864.27212,
+                    "max": 5991862857.292331,
+                    "median": 5886742456.188442
                   }
                 }
               }
@@ -751,13 +752,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      6213783703.676912,
-                      4862961159.40388,
-                      4596497534.290556
+                      4357718441.584795,
+                      4357718441.453028,
+                      4415056842.186418
                     ],
-                    "min": 4596497534.290556,
-                    "max": 6213783703.676912,
-                    "median": 4862961159.40388
+                    "min": 4357718441.453028,
+                    "max": 4415056842.186418,
+                    "median": 4357718441.584795
                   }
                 }
               }
@@ -775,27 +776,185 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
+                      83220317.46047124,
+                      120525977.0105266,
+                      71331700.67993316
+                    ],
+                    "min": 71331700.67993316,
+                    "max": 120525977.0105266,
+                    "median": 83220317.46047124
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      218453333.33121407,
+                      243854883.72159043,
+                      177724745.7637639
+                    ],
+                    "min": 177724745.7637639,
+                    "max": 243854883.72159043,
+                    "median": 218453333.33121407
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        },
+        {
+          "wallMs": 472.19999999995343,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:16:59.636Z",
+            "durationMs": 472.0999999998603,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "estimated",
+                "value": 17179869184
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "no-adapter"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 10737418240
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": true,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      873813333.2945808,
+                      1112126060.6688333,
+                      1019448888.8625157
+                    ],
+                    "min": 873813333.2945808,
+                    "max": 1112126060.6688333,
+                    "median": 1019448888.8625157
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      998643809.5348817,
+                      1421797966.06803,
+                      1446311724.1843786
+                    ],
+                    "min": 998643809.5348817,
+                    "max": 1446311724.1843786,
+                    "median": 1421797966.06803
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      5242879999.694824,
+                      5242879999.694824,
+                      6990506668.2942705
+                    ],
+                    "min": 5242879999.694824,
+                    "max": 6990506668.2942705,
+                    "median": 5242879999.694824
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      2137224968.1275103,
+                      2917776695.652174,
+                      2330168888.9039593
+                    ],
+                    "min": 2137224968.1275103,
+                    "max": 2917776695.652174,
+                    "median": 2330168888.9039593
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "no-adapter"
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      51527076.16684035,
+                      70374228.1878095,
+                      40329846.15384615
+                    ],
+                    "min": 40329846.15384615,
+                    "max": 70374228.1878095,
+                    "median": 51527076.16684035
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      165130078.7392493,
                       103307980.29532953,
-                      100824615.38438967,
-                      146653986.01350844
+                      104335920.3981308
                     ],
-                    "min": 100824615.38438967,
-                    "max": 146653986.01350844,
-                    "median": 103307980.29532953
-                  }
-                },
-                "warmRead": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      236966327.6826807,
-                      241051954.02266595,
-                      188085381.16552654
-                    ],
-                    "min": 188085381.16552654,
-                    "max": 241051954.02266595,
-                    "median": 236966327.6826807
+                    "min": 103307980.29532953,
+                    "max": 165130078.7392493,
+                    "median": 104335920.3981308
                   }
                 },
                 "cleanup": "removed"
@@ -804,12 +963,12 @@
           }
         },
         {
-          "wallMs": 257.5,
+          "wallMs": 283.69999999995343,
           "result": {
             "schemaVersion": 1,
             "benchmarkVersion": 1,
-            "startedAt": "2026-12-25T19:14:27.831Z",
-            "durationMs": 257.5,
+            "startedAt": "2026-12-25T19:17:00.108Z",
+            "durationMs": 283.5999999998603,
             "status": "complete",
             "mode": "quick",
             "timeBudgetMs": 4500,
@@ -861,13 +1020,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      399359999.9767542,
-                      798720000.1859665,
-                      1597440000.371933
+                      1310720000.3051758,
+                      561737142.8010901,
+                      983040000.2288818
                     ],
-                    "min": 399359999.9767542,
-                    "max": 1597440000.371933,
-                    "median": 798720000.1859665
+                    "min": 561737142.8010901,
+                    "max": 1310720000.3051758,
+                    "median": 983040000.2288818
                   }
                 },
                 "wasmScalar": {
@@ -875,13 +1034,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      204799999.99925494,
-                      1456355555.5178795,
-                      1638400000.1430511
+                      1613193846.0960615,
+                      1310720000.114441,
+                      524288000
                     ],
-                    "min": 204799999.99925494,
-                    "max": 1638400000.1430511,
-                    "median": 1456355555.5178795
+                    "min": 524288000,
+                    "max": 1613193846.0960615,
+                    "median": 1310720000.114441
                   }
                 },
                 "wasmSimd": {
@@ -889,13 +1048,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      1512369230.782774,
-                      1310720000,
-                      5617371428.010901
+                      2097152000,
+                      3495253332.7907987,
+                      1906501818.222172
                     ],
-                    "min": 1310720000,
-                    "max": 5617371428.010901,
-                    "median": 1512369230.782774
+                    "min": 1906501818.222172,
+                    "max": 3495253332.7907987,
+                    "median": 2097152000
                   }
                 }
               }
@@ -909,13 +1068,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      5162220307.692307,
-                      4092003902.404168,
-                      4596497534.290556
+                      6331024905.604753,
+                      4473924266.666667,
+                      3728270222.2222223
                     ],
-                    "min": 4092003902.404168,
-                    "max": 5162220307.692307,
-                    "median": 4596497534.290556
+                    "min": 3728270222.2222223,
+                    "max": 6331024905.604753,
+                    "median": 4473924266.666667
                   }
                 }
               }
@@ -933,13 +1092,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      60090315.18620633,
-                      108660725.38899429,
-                      94042690.58276327
+                      101803495.14632145,
+                      201649230.77103654,
+                      65128944.09947307
                     ],
-                    "min": 60090315.18620633,
-                    "max": 108660725.38899429,
-                    "median": 94042690.58276327
+                    "min": 65128944.09947307,
+                    "max": 201649230.77103654,
+                    "median": 101803495.14632145
                   }
                 },
                 "warmRead": {
@@ -947,171 +1106,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      209715200,
-                      114598469.94542809,
-                      210769045.22588405
+                      295373521.1277292,
+                      279620266.6666667,
+                      249660952.38026038
                     ],
-                    "min": 114598469.94542809,
-                    "max": 210769045.22588405,
-                    "median": 209715200
-                  }
-                },
-                "cleanup": "removed"
-              }
-            }
-          }
-        },
-        {
-          "wallMs": 266.0999999999767,
-          "result": {
-            "schemaVersion": 1,
-            "benchmarkVersion": 1,
-            "startedAt": "2026-12-25T19:14:28.089Z",
-            "durationMs": 266.0999999999767,
-            "status": "complete",
-            "mode": "quick",
-            "timeBudgetMs": 4500,
-            "maxTemporaryBytes": 4194304,
-            "capabilities": {
-              "secureContext": true,
-              "crossOriginIsolated": false,
-              "workerApi": true,
-              "logicalProcessors": {
-                "status": "reported",
-                "value": 5
-              },
-              "approximateDeviceMemoryBytes": {
-                "status": "estimated",
-                "value": 17179869184
-              },
-              "wasm": {
-                "available": true,
-                "simd": true,
-                "threads": false
-              },
-              "webgpu": {
-                "status": "unavailable",
-                "reason": "no-adapter"
-              },
-              "storage": {
-                "estimateApi": true,
-                "opfsApi": true,
-                "origin": {
-                  "status": "estimated",
-                  "value": {
-                    "usageBytes": 0,
-                    "quotaBytes": 10737418240
-                  }
-                }
-              },
-              "monitoring": {
-                "computePressureApi": true,
-                "pageMemoryApi": false
-              }
-            },
-            "cpu": {
-              "status": "measured",
-              "value": {
-                "setupMs": 0,
-                "workingSetBytes": 16384,
-                "javascript": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      1269760000.295639,
-                      1269760000.295639,
-                      634880000.1478195
-                    ],
-                    "min": 634880000.1478195,
-                    "max": 1269760000.295639,
-                    "median": 1269760000.295639
-                  }
-                },
-                "wasmScalar": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      266239999.99916232,
-                      1407268571.4051676,
-                      1791069090.9470015
-                    ],
-                    "min": 266239999.99916232,
-                    "max": 1791069090.9470015,
-                    "median": 1407268571.4051676
-                  }
-                },
-                "wasmSimd": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      1787345454.5832863,
-                      312076190.4738838,
-                      2184533333.5593896
-                    ],
-                    "min": 312076190.4738838,
-                    "max": 2184533333.5593896,
-                    "median": 1787345454.5832863
-                  }
-                }
-              }
-            },
-            "memory": {
-              "status": "measured",
-              "value": {
-                "bytes": 2097152,
-                "touch": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      5008124179.139285,
-                      6710886400,
-                      4194304000
-                    ],
-                    "min": 4194304000,
-                    "max": 6710886400,
-                    "median": 5008124179.139285
-                  }
-                }
-              }
-            },
-            "gpu": {
-              "status": "unavailable",
-              "reason": "no-adapter"
-            },
-            "storage": {
-              "status": "measured",
-              "value": {
-                "fileBytes": 262144,
-                "writeAndFlush": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      131072000,
-                      101311690.82148394,
-                      65331838.00627792
-                    ],
-                    "min": 65331838.00627792,
-                    "max": 131072000,
-                    "median": 101311690.82148394
-                  }
-                },
-                "warmRead": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      224294331.54996434,
-                      90589719.22259887,
-                      349525333.3333333
-                    ],
-                    "min": 90589719.22259887,
-                    "max": 349525333.3333333,
-                    "median": 224294331.54996434
+                    "min": 249660952.38026038,
+                    "max": 295373521.1277292,
+                    "median": 279620266.6666667
                   }
                 },
                 "cleanup": "removed"
@@ -1125,19 +1126,19 @@
       },
       "pooledCopy": [
         {
-          "wallMs": 2.300000000046566,
+          "wallMs": 1.9000000001396984,
           "result": {
             "available": false
           }
         },
         {
-          "wallMs": 1.6999999999534339,
+          "wallMs": 0.6999999999534339,
           "result": {
             "available": false
           }
         },
         {
-          "wallMs": 0.5,
+          "wallMs": 2.0999999998603016,
           "result": {
             "available": false
           }
@@ -1159,7 +1160,7 @@
       },
       "detect": [
         {
-          "wallMs": 29,
+          "wallMs": 9,
           "result": {
             "secureContext": true,
             "crossOriginIsolated": false,
@@ -1199,7 +1200,7 @@
           }
         },
         {
-          "wallMs": 0,
+          "wallMs": 2,
           "result": {
             "secureContext": true,
             "crossOriginIsolated": false,
@@ -1239,7 +1240,7 @@
           }
         },
         {
-          "wallMs": 1,
+          "wallMs": 2,
           "result": {
             "secureContext": true,
             "crossOriginIsolated": false,
@@ -1281,7 +1282,7 @@
       ],
       "wasmFeatureDetect": [
         {
-          "wallMs": 1,
+          "wallMs": 0,
           "result": {
             "simd": true,
             "threads": false
@@ -1304,7 +1305,7 @@
       ],
       "localModeCore": [
         {
-          "wallMs": 11,
+          "wallMs": 7,
           "result": {
             "browser": {
               "name": "Firefox",
@@ -1346,7 +1347,7 @@
           }
         },
         {
-          "wallMs": 3,
+          "wallMs": 12,
           "result": {
             "browser": {
               "name": "Firefox",
@@ -1388,7 +1389,7 @@
           }
         },
         {
-          "wallMs": 3,
+          "wallMs": 6,
           "result": {
             "browser": {
               "name": "Firefox",
@@ -1432,7 +1433,7 @@
       ],
       "localModeBench": [
         {
-          "wallMs": 20,
+          "wallMs": 23,
           "result": {
             "wasm": {
               "simd": true,
@@ -1460,16 +1461,16 @@
               "maxMemoryPages": 65536
             },
             "matmul": {
-              "mflops": 520.4329411764705,
+              "mflops": 619.3152,
               "n": 96,
-              "iterations": 5,
-              "durationMs": 17,
+              "iterations": 7,
+              "durationMs": 20,
               "checksum": 2.1780202388763428
             }
           }
         },
         {
-          "wallMs": 20,
+          "wallMs": 21,
           "result": {
             "wasm": {
               "simd": true,
@@ -1497,10 +1498,10 @@
               "maxMemoryPages": 65536
             },
             "matmul": {
-              "mflops": 589.824,
+              "mflops": 558.7806315789474,
               "n": 96,
               "iterations": 6,
-              "durationMs": 18,
+              "durationMs": 19,
               "checksum": 2.1780202388763428
             }
           }
@@ -1534,10 +1535,10 @@
               "maxMemoryPages": 65536
             },
             "matmul": {
-              "mflops": 589.824,
+              "mflops": 774.144,
               "n": 96,
-              "iterations": 6,
-              "durationMs": 18,
+              "iterations": 7,
+              "durationMs": 16,
               "checksum": 2.1780202388763428
             }
           }
@@ -1545,50 +1546,50 @@
       ],
       "tinybench": [
         {
+          "wallMs": 32,
+          "result": {
+            "state": "completed",
+            "iterations": 2133,
+            "elementsPerSecond": 485375999.99999994,
+            "checksum": 1725482032
+          }
+        },
+        {
+          "wallMs": 31,
+          "result": {
+            "state": "completed",
+            "iterations": 1832,
+            "elementsPerSecond": 416881777.77777785,
+            "checksum": 218001141
+          }
+        },
+        {
           "wallMs": 36,
           "result": {
             "state": "completed",
-            "iterations": 1965,
-            "elementsPerSecond": 447146666.66666675,
-            "checksum": 3081919583
-          }
-        },
-        {
-          "wallMs": 29,
-          "result": {
-            "state": "completed",
-            "iterations": 1318,
-            "elementsPerSecond": 299918222.2222222,
-            "checksum": 2965488514
-          }
-        },
-        {
-          "wallMs": 30,
-          "result": {
-            "state": "completed",
-            "iterations": 1424,
-            "elementsPerSecond": 324039111.1111111,
-            "checksum": 1590590670
+            "iterations": 1692,
+            "elementsPerSecond": 385024000,
+            "checksum": 92654334
           }
         }
       ],
       "matmulBench": [
         {
-          "wallMs": 9,
+          "wallMs": 37,
           "result": {
-            "ms": 7,
+            "ms": 33,
             "sample": 28.842105263157894
           }
         },
         {
-          "wallMs": 24,
+          "wallMs": 10,
           "result": {
-            "ms": 22,
+            "ms": 8,
             "sample": 28.842105263157894
           }
         },
         {
-          "wallMs": 9,
+          "wallMs": 8,
           "result": {
             "ms": 8,
             "sample": 28.842105263157894
@@ -1597,83 +1598,83 @@
       ],
       "matmulWorkerScaling": [
         {
+          "wallMs": 185,
+          "result": {
+            "serial": {
+              "wallMs": 41,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "parallel": {
+              "wallMs": 49,
+              "result": [
+                19.814241486068116,
+                19.814241486068116
+              ]
+            },
+            "speedup": 0.8367346938775511
+          }
+        },
+        {
           "wallMs": 207,
           "result": {
             "serial": {
-              "wallMs": 71,
+              "wallMs": 78,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
             "parallel": {
-              "wallMs": 58,
+              "wallMs": 33,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
-            "speedup": 1.2241379310344827
+            "speedup": 2.3636363636363638
           }
         },
         {
-          "wallMs": 447,
+          "wallMs": 504,
           "result": {
             "serial": {
-              "wallMs": 27,
+              "wallMs": 34,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
             "parallel": {
-              "wallMs": 23,
+              "wallMs": 24,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
-            "speedup": 1.173913043478261
-          }
-        },
-        {
-          "wallMs": 95,
-          "result": {
-            "serial": {
-              "wallMs": 27,
-              "result": [
-                19.814241486068116,
-                19.814241486068116
-              ]
-            },
-            "parallel": {
-              "wallMs": 20,
-              "result": [
-                19.814241486068116,
-                19.814241486068116
-              ]
-            },
-            "speedup": 1.35
+            "speedup": 1.4166666666666667
           }
         }
       ],
       "webAiMicrokernels": [
         {
-          "wallMs": 30,
+          "wallMs": 47,
           "result": {
             "macVectorMs": 2,
             "validationFailed": false
           }
         },
         {
-          "wallMs": 30,
+          "wallMs": 33,
           "result": {
-            "macVectorMs": 2,
+            "macVectorMs": 1,
             "validationFailed": false
           }
         },
         {
-          "wallMs": 25,
+          "wallMs": 39,
           "result": {
             "macVectorMs": 1,
             "validationFailed": false
@@ -1682,55 +1683,9 @@
       ],
       "webtyp": [
         {
-          "wallMs": 124,
+          "wallMs": 166,
           "result": {
-            "checksum": 2574909440,
-            "detectMs": 2,
-            "profile": {
-              "Secure": true,
-              "Quota": 3377019289,
-              "Usage": 0,
-              "Persisted": false,
-              "MemoryGB": 0,
-              "AvailableMemoryGB": 0,
-              "Cores": 5,
-              "SIMD": true,
-              "WebGPU": false
-            },
-            "ratesPerSecond": [
-              46500,
-              46166.666666666664,
-              59083.33333333333
-            ]
-          }
-        },
-        {
-          "wallMs": 144,
-          "result": {
-            "checksum": 3754237952,
-            "detectMs": 4,
-            "profile": {
-              "Secure": true,
-              "Quota": 3377019289,
-              "Usage": 0,
-              "Persisted": false,
-              "MemoryGB": 0,
-              "AvailableMemoryGB": 0,
-              "Cores": 5,
-              "SIMD": true,
-              "WebGPU": false
-            },
-            "ratesPerSecond": [
-              59500,
-              67916.66666666667,
-              51833.333333333336
-            ]
-          }
-        },
-        {
-          "wallMs": 127,
-          "result": {
-            "checksum": 2936209408,
+            "checksum": 3159011328,
             "detectMs": 6,
             "profile": {
               "Secure": true,
@@ -1744,21 +1699,67 @@
               "WebGPU": false
             },
             "ratesPerSecond": [
-              56500,
-              57000,
-              56750
+              56250,
+              55666.666666666664,
+              38416.666666666664
+            ]
+          }
+        },
+        {
+          "wallMs": 205,
+          "result": {
+            "checksum": 1795207168,
+            "detectMs": 4,
+            "profile": {
+              "Secure": true,
+              "Quota": 3377019289,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 0,
+              "AvailableMemoryGB": 0,
+              "Cores": 5,
+              "SIMD": true,
+              "WebGPU": false
+            },
+            "ratesPerSecond": [
+              41250,
+              42333.333333333336,
+              64083.33333333333
+            ]
+          }
+        },
+        {
+          "wallMs": 179,
+          "result": {
+            "checksum": 504549376,
+            "detectMs": 12,
+            "profile": {
+              "Secure": true,
+              "Quota": 3377019289,
+              "Usage": 0,
+              "Persisted": false,
+              "MemoryGB": 0,
+              "AvailableMemoryGB": 0,
+              "Cores": 5,
+              "SIMD": true,
+              "WebGPU": false
+            },
+            "ratesPerSecond": [
+              44666.666666666664,
+              60583.33333333333,
+              63250
             ]
           }
         }
       ],
       "profile": [
         {
-          "wallMs": 282,
+          "wallMs": 421,
           "result": {
             "schemaVersion": 1,
             "benchmarkVersion": 1,
-            "startedAt": "2026-12-25T19:14:32.892Z",
-            "durationMs": 282,
+            "startedAt": "2026-12-25T19:17:06.731Z",
+            "durationMs": 421,
             "status": "complete",
             "mode": "quick",
             "timeBudgetMs": 4500,
@@ -1806,335 +1807,35 @@
                 "setupMs": 0,
                 "workingSetBytes": 16384,
                 "javascript": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      196608000,
-                      196608000
-                    ],
-                    "min": 196608000,
-                    "max": 196608000,
-                    "median": 196608000
-                  }
-                },
-                "wasmScalar": {
                   "status": "unavailable",
                   "reason": "timer-resolution"
-                },
-                "wasmSimd": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      983040000,
-                      3932160000
-                    ],
-                    "min": 983040000,
-                    "max": 3932160000,
-                    "median": 2457600000
-                  }
-                }
-              }
-            },
-            "memory": {
-              "status": "measured",
-              "value": {
-                "bytes": 2097152,
-                "touch": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      10485760000,
-                      10485760000,
-                      6990506666.666667
-                    ],
-                    "min": 6990506666.666667,
-                    "max": 10485760000,
-                    "median": 10485760000
-                  }
-                }
-              }
-            },
-            "gpu": {
-              "status": "unavailable",
-              "reason": "unsupported"
-            },
-            "storage": {
-              "status": "measured",
-              "value": {
-                "fileBytes": 262144,
-                "writeAndFlush": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      56679783.783783786,
-                      161319384.6153846,
-                      123361882.35294117
-                    ],
-                    "min": 56679783.783783786,
-                    "max": 161319384.6153846,
-                    "median": 123361882.35294117
-                  }
-                },
-                "warmRead": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      1398101333.3333333,
-                      2097152000,
-                      1048576000
-                    ],
-                    "min": 1048576000,
-                    "max": 2097152000,
-                    "median": 1398101333.3333333
-                  }
-                },
-                "cleanup": "removed"
-              }
-            }
-          }
-        },
-        {
-          "wallMs": 214,
-          "result": {
-            "schemaVersion": 1,
-            "benchmarkVersion": 1,
-            "startedAt": "2026-12-25T19:14:33.174Z",
-            "durationMs": 214,
-            "status": "complete",
-            "mode": "quick",
-            "timeBudgetMs": 4500,
-            "maxTemporaryBytes": 4194304,
-            "capabilities": {
-              "secureContext": true,
-              "crossOriginIsolated": false,
-              "workerApi": true,
-              "logicalProcessors": {
-                "status": "reported",
-                "value": 5
-              },
-              "approximateDeviceMemoryBytes": {
-                "status": "unavailable",
-                "reason": "unsupported"
-              },
-              "wasm": {
-                "available": true,
-                "simd": true,
-                "threads": false
-              },
-              "webgpu": {
-                "status": "unavailable",
-                "reason": "unsupported"
-              },
-              "storage": {
-                "estimateApi": true,
-                "opfsApi": true,
-                "origin": {
-                  "status": "estimated",
-                  "value": {
-                    "usageBytes": 491520,
-                    "quotaBytes": 3377019289
-                  }
-                }
-              },
-              "monitoring": {
-                "computePressureApi": false,
-                "pageMemoryApi": false
-              }
-            },
-            "cpu": {
-              "status": "measured",
-              "value": {
-                "setupMs": 0,
-                "workingSetBytes": 16384,
-                "javascript": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      196608000,
-                      393216000
-                    ],
-                    "min": 196608000,
-                    "max": 393216000,
-                    "median": 294912000
-                  }
                 },
                 "wasmScalar": {
                   "status": "measured",
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      393216000,
-                      393216000
+                      786432000,
+                      786432000,
+                      674084571.4285715
                     ],
-                    "min": 393216000,
-                    "max": 393216000,
-                    "median": 393216000
+                    "min": 674084571.4285715,
+                    "max": 786432000,
+                    "median": 786432000
                   }
                 },
                 "wasmSimd": {
-                  "status": "unavailable",
-                  "reason": "timer-resolution"
-                }
-              }
-            },
-            "memory": {
-              "status": "measured",
-              "value": {
-                "bytes": 2097152,
-                "touch": {
                   "status": "measured",
                   "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      6710886400,
-                      16777216000,
-                      4194304000
-                    ],
-                    "min": 4194304000,
-                    "max": 16777216000,
-                    "median": 6710886400
-                  }
-                }
-              }
-            },
-            "gpu": {
-              "status": "unavailable",
-              "reason": "unsupported"
-            },
-            "storage": {
-              "status": "measured",
-              "value": {
-                "fileBytes": 262144,
-                "writeAndFlush": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      149796571.42857143,
-                      52428800,
-                      139810133.33333334
-                    ],
-                    "min": 52428800,
-                    "max": 149796571.42857143,
-                    "median": 139810133.33333334
-                  }
-                },
-                "warmRead": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
+                    "unit": "elements/s",
                     "samples": [
                       4194304000,
-                      322638769.2307692,
-                      2097152000
+                      1797558857.142857,
+                      3145728000
                     ],
-                    "min": 322638769.2307692,
+                    "min": 1797558857.142857,
                     "max": 4194304000,
-                    "median": 2097152000
-                  }
-                },
-                "cleanup": "removed"
-              }
-            }
-          }
-        },
-        {
-          "wallMs": 185,
-          "result": {
-            "schemaVersion": 1,
-            "benchmarkVersion": 1,
-            "startedAt": "2026-12-25T19:14:33.388Z",
-            "durationMs": 185,
-            "status": "complete",
-            "mode": "quick",
-            "timeBudgetMs": 4500,
-            "maxTemporaryBytes": 4194304,
-            "capabilities": {
-              "secureContext": true,
-              "crossOriginIsolated": false,
-              "workerApi": true,
-              "logicalProcessors": {
-                "status": "reported",
-                "value": 5
-              },
-              "approximateDeviceMemoryBytes": {
-                "status": "unavailable",
-                "reason": "unsupported"
-              },
-              "wasm": {
-                "available": true,
-                "simd": true,
-                "threads": false
-              },
-              "webgpu": {
-                "status": "unavailable",
-                "reason": "unsupported"
-              },
-              "storage": {
-                "estimateApi": true,
-                "opfsApi": true,
-                "origin": {
-                  "status": "estimated",
-                  "value": {
-                    "usageBytes": 491520,
-                    "quotaBytes": 3377019289
-                  }
-                }
-              },
-              "monitoring": {
-                "computePressureApi": false,
-                "pageMemoryApi": false
-              }
-            },
-            "cpu": {
-              "status": "measured",
-              "value": {
-                "setupMs": 0,
-                "workingSetBytes": 16384,
-                "javascript": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      393216000,
-                      393216000,
-                      393216000
-                    ],
-                    "min": 393216000,
-                    "max": 393216000,
-                    "median": 393216000
-                  }
-                },
-                "wasmScalar": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      262144000,
-                      1310720000,
-                      1310720000
-                    ],
-                    "min": 262144000,
-                    "max": 1310720000,
-                    "median": 1310720000
-                  }
-                },
-                "wasmSimd": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      393216000
-                    ],
-                    "min": 393216000,
-                    "max": 393216000,
-                    "median": 393216000
+                    "median": 3145728000
                   }
                 }
               }
@@ -2148,13 +1849,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      11184810666.666666,
-                      11184810666.666666,
+                      8388608000,
+                      5592405333.333333,
                       11184810666.666666
                     ],
-                    "min": 11184810666.666666,
+                    "min": 5592405333.333333,
                     "max": 11184810666.666666,
-                    "median": 11184810666.666666
+                    "median": 8388608000
                   }
                 }
               }
@@ -2172,13 +1873,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      123361882.35294117,
-                      174762666.66666666,
-                      161319384.6153846
+                      33288126.984126985,
+                      190650181.8181818,
+                      209715200
                     ],
-                    "min": 123361882.35294117,
-                    "max": 174762666.66666666,
-                    "median": 161319384.6153846
+                    "min": 33288126.984126985,
+                    "max": 209715200,
+                    "median": 190650181.8181818
                   }
                 },
                 "warmRead": {
@@ -2186,13 +1887,326 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      2097152000,
                       4194304000,
+                      2097152000,
                       2097152000
                     ],
                     "min": 2097152000,
                     "max": 4194304000,
                     "median": 2097152000
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        },
+        {
+          "wallMs": 337,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:17:07.152Z",
+            "durationMs": 337,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 491520,
+                    "quotaBytes": 3377019289
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": false,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      393216000,
+                      393216000,
+                      393216000
+                    ],
+                    "min": 393216000,
+                    "max": 393216000,
+                    "median": 393216000
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      524288000,
+                      524288000,
+                      629145600
+                    ],
+                    "min": 524288000,
+                    "max": 629145600,
+                    "median": 524288000
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      2097152000,
+                      2359296000,
+                      3774873600
+                    ],
+                    "min": 2097152000,
+                    "max": 3774873600,
+                    "median": 2359296000
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      5592405333.333333,
+                      8388608000,
+                      4793490285.714286
+                    ],
+                    "min": 4793490285.714286,
+                    "max": 8388608000,
+                    "median": 5592405333.333333
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      80659692.3076923,
+                      55188210.526315786,
+                      174762666.66666666
+                    ],
+                    "min": 55188210.526315786,
+                    "max": 174762666.66666666,
+                    "median": 80659692.3076923
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      2097152000,
+                      4194304000,
+                      1398101333.3333333
+                    ],
+                    "min": 1398101333.3333333,
+                    "max": 4194304000,
+                    "median": 2097152000
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        },
+        {
+          "wallMs": 425,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:17:07.489Z",
+            "durationMs": 425,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 491520,
+                    "quotaBytes": 3377019289
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": false,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      10922666.666666666
+                    ],
+                    "min": 10922666.666666666,
+                    "max": 10922666.666666666,
+                    "median": 10922666.666666666
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      524288000,
+                      524288000
+                    ],
+                    "min": 524288000,
+                    "max": 524288000,
+                    "median": 524288000
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      2796202666.6666665,
+                      4194304000,
+                      3595117714.285714
+                    ],
+                    "min": 2796202666.6666665,
+                    "max": 4194304000,
+                    "median": 3595117714.285714
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      8388608000,
+                      4793490285.714286,
+                      16777216000
+                    ],
+                    "min": 4793490285.714286,
+                    "max": 16777216000,
+                    "median": 8388608000
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      87381333.33333333,
+                      123361882.35294117,
+                      91180521.73913044
+                    ],
+                    "min": 87381333.33333333,
+                    "max": 123361882.35294117,
+                    "median": 91180521.73913044
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      524288000,
+                      2097152000,
+                      1048576000
+                    ],
+                    "min": 524288000,
+                    "max": 2097152000,
+                    "median": 1048576000
                   }
                 },
                 "cleanup": "removed"
@@ -2240,7 +2254,7 @@
       },
       "detect": [
         {
-          "wallMs": 3,
+          "wallMs": 5,
           "result": {
             "secureContext": true,
             "crossOriginIsolated": false,
@@ -2280,7 +2294,7 @@
           }
         },
         {
-          "wallMs": 1,
+          "wallMs": 4,
           "result": {
             "secureContext": true,
             "crossOriginIsolated": false,
@@ -2320,7 +2334,7 @@
           }
         },
         {
-          "wallMs": 0,
+          "wallMs": 4,
           "result": {
             "secureContext": true,
             "crossOriginIsolated": false,
@@ -2362,7 +2376,7 @@
       ],
       "wasmFeatureDetect": [
         {
-          "wallMs": 3,
+          "wallMs": 1,
           "result": {
             "simd": true,
             "threads": false
@@ -2376,7 +2390,7 @@
           }
         },
         {
-          "wallMs": 0,
+          "wallMs": 1,
           "result": {
             "simd": true,
             "threads": false
@@ -2385,7 +2399,7 @@
       ],
       "localModeCore": [
         {
-          "wallMs": 162,
+          "wallMs": 61,
           "result": {
             "browser": {
               "name": "Safari",
@@ -2428,7 +2442,7 @@
           }
         },
         {
-          "wallMs": 8,
+          "wallMs": 3,
           "result": {
             "browser": {
               "name": "Safari",
@@ -2516,7 +2530,7 @@
       ],
       "localModeBench": [
         {
-          "wallMs": 26,
+          "wallMs": 27,
           "result": {
             "wasm": {
               "simd": true,
@@ -2544,53 +2558,16 @@
               "maxMemoryPages": 65536
             },
             "matmul": {
-              "mflops": 774.144,
+              "mflops": 442.368,
               "n": 96,
-              "iterations": 7,
+              "iterations": 4,
               "durationMs": 16,
               "checksum": 2.1780202388763428
             }
           }
         },
         {
-          "wallMs": 20,
-          "result": {
-            "wasm": {
-              "simd": true,
-              "relaxedSimd": true,
-              "threads": false,
-              "bulkMemory": true,
-              "exceptions": true,
-              "exceptionsFinal": true,
-              "extendedConst": true,
-              "gc": true,
-              "memory64": true,
-              "multiMemory": true,
-              "multiValue": true,
-              "mutableGlobals": true,
-              "referenceTypes": true,
-              "saturatedFloatToInt": true,
-              "signExtensions": true,
-              "tailCall": true,
-              "typedFunctionReferences": true,
-              "wideArithmetic": true,
-              "jspi": true,
-              "typeReflection": false,
-              "streamingCompilation": true,
-              "jsStringBuiltins": true,
-              "maxMemoryPages": 65536
-            },
-            "matmul": {
-              "mflops": 1216.512,
-              "n": 96,
-              "iterations": 11,
-              "durationMs": 16,
-              "checksum": 2.1780202388763428
-            }
-          }
-        },
-        {
-          "wallMs": 17,
+          "wallMs": 22,
           "result": {
             "wasm": {
               "simd": true,
@@ -2625,66 +2602,103 @@
               "checksum": 2.1780202388763428
             }
           }
+        },
+        {
+          "wallMs": 20,
+          "result": {
+            "wasm": {
+              "simd": true,
+              "relaxedSimd": true,
+              "threads": false,
+              "bulkMemory": true,
+              "exceptions": true,
+              "exceptionsFinal": true,
+              "extendedConst": true,
+              "gc": true,
+              "memory64": true,
+              "multiMemory": true,
+              "multiValue": true,
+              "mutableGlobals": true,
+              "referenceTypes": true,
+              "saturatedFloatToInt": true,
+              "signExtensions": true,
+              "tailCall": true,
+              "typedFunctionReferences": true,
+              "wideArithmetic": true,
+              "jspi": true,
+              "typeReflection": false,
+              "streamingCompilation": true,
+              "jsStringBuiltins": true,
+              "maxMemoryPages": 65536
+            },
+            "matmul": {
+              "mflops": 983.04,
+              "n": 96,
+              "iterations": 10,
+              "durationMs": 18,
+              "checksum": 2.1780202388763428
+            }
+          }
         }
       ],
       "tinybench": [
         {
-          "wallMs": 34,
+          "wallMs": 35,
           "result": {
             "state": "completed",
-            "iterations": 4944,
-            "elementsPerSecond": 1125034666.6666667,
-            "checksum": 2454016566
+            "iterations": 4783,
+            "elementsPerSecond": 1031114105.2631578,
+            "checksum": 314993146
           }
         },
         {
-          "wallMs": 26,
+          "wallMs": 29,
           "result": {
             "state": "completed",
-            "iterations": 3383,
-            "elementsPerSecond": 769820444.4444444,
-            "checksum": 700087691
+            "iterations": 5792,
+            "elementsPerSecond": 1318001777.777778,
+            "checksum": 2216083508
           }
         },
         {
-          "wallMs": 26,
+          "wallMs": 31,
           "result": {
             "state": "completed",
-            "iterations": 5183,
-            "elementsPerSecond": 1179420444.4444444,
-            "checksum": 3662737609
+            "iterations": 4999,
+            "elementsPerSecond": 1137550222.222222,
+            "checksum": 3880011761
           }
         }
       ],
       "matmulBench": [
         {
-          "wallMs": 10,
+          "wallMs": 60,
           "result": {
-            "ms": 7,
+            "ms": 49,
             "sample": 28.842105263157894
           }
         },
         {
-          "wallMs": 5,
+          "wallMs": 13,
+          "result": {
+            "ms": 10,
+            "sample": 28.842105263157894
+          }
+        },
+        {
+          "wallMs": 4,
           "result": {
             "ms": 3,
-            "sample": 28.842105263157894
-          }
-        },
-        {
-          "wallMs": 3,
-          "result": {
-            "ms": 2,
             "sample": 28.842105263157894
           }
         }
       ],
       "matmulWorkerScaling": [
         {
-          "wallMs": 91,
+          "wallMs": 65,
           "result": {
             "serial": {
-              "wallMs": 20,
+              "wallMs": 15,
               "result": [
                 19.814241486068116,
                 19.814241486068116
@@ -2697,67 +2711,67 @@
                 19.814241486068116
               ]
             },
-            "speedup": 2
+            "speedup": 1.5
           }
         },
         {
-          "wallMs": 51,
+          "wallMs": 68,
           "result": {
             "serial": {
-              "wallMs": 16,
+              "wallMs": 18,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
             "parallel": {
-              "wallMs": 9,
+              "wallMs": 25,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
-            "speedup": 1.7777777777777777
+            "speedup": 0.72
           }
         },
         {
-          "wallMs": 80,
+          "wallMs": 92,
           "result": {
             "serial": {
-              "wallMs": 16,
+              "wallMs": 33,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
             "parallel": {
-              "wallMs": 26,
+              "wallMs": 31,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
-            "speedup": 0.6153846153846154
+            "speedup": 1.064516129032258
           }
         }
       ],
       "webAiMicrokernels": [
         {
-          "wallMs": 49,
+          "wallMs": 114,
           "result": {
-            "macVectorMs": 1,
+            "macVectorMs": 3,
             "validationFailed": false
           }
         },
         {
-          "wallMs": 31,
+          "wallMs": 44,
           "result": {
-            "macVectorMs": 2,
+            "macVectorMs": 0,
             "validationFailed": false
           }
         },
         {
-          "wallMs": 36,
+          "wallMs": 42,
           "result": {
             "macVectorMs": 1,
             "validationFailed": false
@@ -2766,10 +2780,10 @@
       ],
       "webtyp": [
         {
-          "wallMs": 174,
+          "wallMs": 179,
           "result": {
-            "checksum": 3209740288,
-            "detectMs": 9,
+            "checksum": 646250496,
+            "detectMs": 8,
             "profile": {
               "Secure": true,
               "Quota": 1048576000,
@@ -2782,17 +2796,17 @@
               "WebGPU": false
             },
             "ratesPerSecond": [
-              45833.333333333336,
-              63583.33333333333,
-              42000
+              35416.666666666664,
+              40916.666666666664,
+              52750
             ]
           }
         },
         {
-          "wallMs": 165,
+          "wallMs": 479,
           "result": {
-            "checksum": 2982019072,
-            "detectMs": 13,
+            "checksum": 1044606976,
+            "detectMs": 10,
             "profile": {
               "Secure": true,
               "Quota": 1048576000,
@@ -2805,17 +2819,17 @@
               "WebGPU": false
             },
             "ratesPerSecond": [
-              29250,
-              57500,
-              49000
+              37666.666666666664,
+              54833.333333333336,
+              49500
             ]
           }
         },
         {
-          "wallMs": 162,
+          "wallMs": 170,
           "result": {
-            "checksum": 3237253120,
-            "detectMs": 7,
+            "checksum": 1858826240,
+            "detectMs": 11,
             "profile": {
               "Secure": true,
               "Quota": 1048576000,
@@ -2828,21 +2842,21 @@
               "WebGPU": false
             },
             "ratesPerSecond": [
-              50833.333333333336,
-              48833.333333333336,
-              45833.333333333336
+              32083.333333333332,
+              40750,
+              37166.666666666664
             ]
           }
         }
       ],
       "profile": [
         {
-          "wallMs": 84,
+          "wallMs": 125,
           "result": {
             "schemaVersion": 1,
             "benchmarkVersion": 1,
-            "startedAt": "2026-12-25T19:14:36.339Z",
-            "durationMs": 82,
+            "startedAt": "2026-12-25T19:17:12.011Z",
+            "durationMs": 123,
             "status": "complete",
             "mode": "quick",
             "timeBudgetMs": 4500,
@@ -2887,19 +2901,20 @@
             "cpu": {
               "status": "measured",
               "value": {
-                "setupMs": 0,
+                "setupMs": 3,
                 "workingSetBytes": 16384,
                 "javascript": {
                   "status": "measured",
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      131072000,
-                      131072000
+                      786432000,
+                      2359296000,
+                      1179648000
                     ],
-                    "min": 131072000,
-                    "max": 131072000,
-                    "median": 131072000
+                    "min": 786432000,
+                    "max": 2359296000,
+                    "median": 1179648000
                   }
                 },
                 "wasmScalar": {
@@ -2907,18 +2922,28 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      983040000,
-                      1966080000,
-                      1310720000
+                      786432000,
+                      1572864000,
+                      1048576000
                     ],
-                    "min": 983040000,
-                    "max": 1966080000,
-                    "median": 1310720000
+                    "min": 786432000,
+                    "max": 1572864000,
+                    "median": 1048576000
                   }
                 },
                 "wasmSimd": {
-                  "status": "unavailable",
-                  "reason": "timer-resolution"
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      4718592000,
+                      3774873600,
+                      3774873600
+                    ],
+                    "min": 3774873600,
+                    "max": 4718592000,
+                    "median": 3774873600
+                  }
                 }
               }
             },
@@ -2931,13 +2956,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      8388608000,
-                      5592405333.333333,
-                      16777216000
+                      11184810666.666666,
+                      11184810666.666666,
+                      11184810666.666666
                     ],
-                    "min": 5592405333.333333,
-                    "max": 16777216000,
-                    "median": 8388608000
+                    "min": 11184810666.666666,
+                    "max": 11184810666.666666,
+                    "median": 11184810666.666666
                   }
                 }
               }
@@ -2953,12 +2978,12 @@
           }
         },
         {
-          "wallMs": 51,
+          "wallMs": 130,
           "result": {
             "schemaVersion": 1,
             "benchmarkVersion": 1,
-            "startedAt": "2026-12-25T19:14:36.421Z",
-            "durationMs": 51,
+            "startedAt": "2026-12-25T19:17:12.134Z",
+            "durationMs": 130,
             "status": "complete",
             "mode": "quick",
             "timeBudgetMs": 4500,
@@ -3010,12 +3035,138 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      131072000,
+                      10922666.666666666,
+                      65536000
+                    ],
+                    "min": 10922666.666666666,
+                    "max": 65536000,
+                    "median": 38229333.333333336
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      337042285.71428573,
+                      1179648000,
+                      471859200
+                    ],
+                    "min": 337042285.71428573,
+                    "max": 1179648000,
+                    "median": 471859200
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      2359296000,
+                      1572864000,
+                      3145728000
+                    ],
+                    "min": 1572864000,
+                    "max": 3145728000,
+                    "median": 2359296000
+                  }
+                }
+              }
+            },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      4793490285.714286,
+                      11184810666.666666,
+                      4194304000
+                    ],
+                    "min": 4194304000,
+                    "max": 11184810666.666666,
+                    "median": 4793490285.714286
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "unavailable",
+              "reason": "unsupported"
+            },
+            "storage": {
+              "status": "unavailable",
+              "reason": "failed"
+            }
+          }
+        },
+        {
+          "wallMs": 137,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:17:12.265Z",
+            "durationMs": 136,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 4
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "unavailable",
+                "reason": "unsupported"
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 1048576000
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": false,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      65536000,
                       65536000
                     ],
                     "min": 65536000,
-                    "max": 131072000,
-                    "median": 98304000
+                    "max": 65536000,
+                    "median": 65536000
                   }
                 },
                 "wasmScalar": {
@@ -3023,12 +3174,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      393216000,
-                      393216000
+                      589824000,
+                      589824000,
+                      707788800
                     ],
-                    "min": 393216000,
-                    "max": 393216000,
-                    "median": 393216000
+                    "min": 589824000,
+                    "max": 707788800,
+                    "median": 589824000
                   }
                 },
                 "wasmSimd": {
@@ -3036,13 +3188,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      1966080000,
-                      3932160000,
-                      3932160000
+                      2359296000,
+                      1572864000,
+                      1769472000
                     ],
-                    "min": 1966080000,
-                    "max": 3932160000,
-                    "median": 3932160000
+                    "min": 1572864000,
+                    "max": 2359296000,
+                    "median": 1769472000
                   }
                 }
               }
@@ -3056,140 +3208,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      5592405333.333333,
-                      11184810666.666666,
-                      11184810666.666666
+                      3050402909.090909,
+                      8388608000,
+                      8388608000
                     ],
-                    "min": 5592405333.333333,
-                    "max": 11184810666.666666,
-                    "median": 11184810666.666666
-                  }
-                }
-              }
-            },
-            "gpu": {
-              "status": "unavailable",
-              "reason": "unsupported"
-            },
-            "storage": {
-              "status": "unavailable",
-              "reason": "failed"
-            }
-          }
-        },
-        {
-          "wallMs": 73,
-          "result": {
-            "schemaVersion": 1,
-            "benchmarkVersion": 1,
-            "startedAt": "2026-12-25T19:14:36.473Z",
-            "durationMs": 73,
-            "status": "complete",
-            "mode": "quick",
-            "timeBudgetMs": 4500,
-            "maxTemporaryBytes": 4194304,
-            "capabilities": {
-              "secureContext": true,
-              "crossOriginIsolated": false,
-              "workerApi": true,
-              "logicalProcessors": {
-                "status": "reported",
-                "value": 4
-              },
-              "approximateDeviceMemoryBytes": {
-                "status": "unavailable",
-                "reason": "unsupported"
-              },
-              "wasm": {
-                "available": true,
-                "simd": true,
-                "threads": false
-              },
-              "webgpu": {
-                "status": "unavailable",
-                "reason": "unsupported"
-              },
-              "storage": {
-                "estimateApi": true,
-                "opfsApi": true,
-                "origin": {
-                  "status": "estimated",
-                  "value": {
-                    "usageBytes": 0,
-                    "quotaBytes": 1048576000
-                  }
-                }
-              },
-              "monitoring": {
-                "computePressureApi": false,
-                "pageMemoryApi": false
-              }
-            },
-            "cpu": {
-              "status": "measured",
-              "value": {
-                "setupMs": 0,
-                "workingSetBytes": 16384,
-                "javascript": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      196608000,
-                      196608000,
-                      98304000
-                    ],
-                    "min": 98304000,
-                    "max": 196608000,
-                    "median": 196608000
-                  }
-                },
-                "wasmScalar": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      1310720000,
-                      1310720000,
-                      786432000
-                    ],
-                    "min": 786432000,
-                    "max": 1310720000,
-                    "median": 1310720000
-                  }
-                },
-                "wasmSimd": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      1966080000,
-                      1966080000,
-                      1310720000
-                    ],
-                    "min": 1310720000,
-                    "max": 1966080000,
-                    "median": 1966080000
-                  }
-                }
-              }
-            },
-            "memory": {
-              "status": "measured",
-              "value": {
-                "bytes": 2097152,
-                "touch": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      5592405333.333333,
-                      11184810666.666666,
-                      11184810666.666666
-                    ],
-                    "min": 5592405333.333333,
-                    "max": 11184810666.666666,
-                    "median": 11184810666.666666
+                    "min": 3050402909.090909,
+                    "max": 8388608000,
+                    "median": 8388608000
                   }
                 }
               }
@@ -3244,7 +3269,7 @@
       },
       "detect": [
         {
-          "wallMs": 338,
+          "wallMs": 892.3999999999069,
           "result": {
             "secureContext": true,
             "crossOriginIsolated": false,
@@ -3291,7 +3316,7 @@
           }
         },
         {
-          "wallMs": 1.2000000000698492,
+          "wallMs": 1.5,
           "result": {
             "secureContext": true,
             "crossOriginIsolated": false,
@@ -3338,7 +3363,7 @@
           }
         },
         {
-          "wallMs": 3.199999999953434,
+          "wallMs": 0.8000000000465661,
           "result": {
             "secureContext": true,
             "crossOriginIsolated": false,
@@ -3394,14 +3419,14 @@
           }
         },
         {
-          "wallMs": 0.09999999997671694,
+          "wallMs": 0.6000000000931323,
           "result": {
             "simd": true,
             "threads": false
           }
         },
         {
-          "wallMs": 0.09999999997671694,
+          "wallMs": 0.19999999995343387,
           "result": {
             "simd": true,
             "threads": false
@@ -3410,7 +3435,7 @@
       ],
       "localModeCore": [
         {
-          "wallMs": 22.800000000046566,
+          "wallMs": 44.5,
           "result": {
             "browser": {
               "name": "Chrome",
@@ -3454,7 +3479,7 @@
           }
         },
         {
-          "wallMs": 11.599999999976717,
+          "wallMs": 40.5,
           "result": {
             "browser": {
               "name": "Chrome",
@@ -3498,7 +3523,7 @@
           }
         },
         {
-          "wallMs": 13.800000000046566,
+          "wallMs": 45.200000000186265,
           "result": {
             "browser": {
               "name": "Chrome",
@@ -3544,7 +3569,7 @@
       ],
       "localModeBench": [
         {
-          "wallMs": 26.79999999993015,
+          "wallMs": 26.9000000001397,
           "result": {
             "wasm": {
               "simd": true,
@@ -3572,16 +3597,16 @@
               "maxMemoryPages": 65536
             },
             "matmul": {
-              "mflops": 486.1186813199251,
+              "mflops": 210.6514285708447,
               "n": 96,
-              "iterations": 5,
-              "durationMs": 18.199999999953434,
+              "iterations": 2,
+              "durationMs": 16.800000000046566,
               "checksum": 2.1780202388763428
             }
           }
         },
         {
-          "wallMs": 20,
+          "wallMs": 18.899999999906868,
           "result": {
             "wasm": {
               "simd": true,
@@ -3609,16 +3634,16 @@
               "maxMemoryPages": 65536
             },
             "matmul": {
-              "mflops": 703.7672727282037,
+              "mflops": 323.68390244086254,
               "n": 96,
-              "iterations": 7,
-              "durationMs": 17.599999999976717,
+              "iterations": 3,
+              "durationMs": 16.399999999906868,
               "checksum": 2.1780202388763428
             }
           }
         },
         {
-          "wallMs": 19.70000000006985,
+          "wallMs": 24.199999999953434,
           "result": {
             "wasm": {
               "simd": true,
@@ -3646,10 +3671,10 @@
               "maxMemoryPages": 65536
             },
             "matmul": {
-              "mflops": 703.7672727235487,
+              "mflops": 288.500869563027,
               "n": 96,
-              "iterations": 7,
-              "durationMs": 17.600000000093132,
+              "iterations": 3,
+              "durationMs": 18.4000000001397,
               "checksum": 2.1780202388763428
             }
           }
@@ -3657,147 +3682,147 @@
       ],
       "tinybench": [
         {
-          "wallMs": 35.5,
+          "wallMs": 59.60000000009313,
           "result": {
             "state": "completed",
-            "iterations": 6155,
-            "elementsPerSecond": 1400604444.4353862,
-            "checksum": 2538443040
+            "iterations": 3057,
+            "elementsPerSecond": 695637333.3333334,
+            "checksum": 3916644175
           }
         },
         {
-          "wallMs": 29.199999999953434,
+          "wallMs": 29.899999999906868,
           "result": {
             "state": "completed",
-            "iterations": 3909,
-            "elementsPerSecond": 889514666.6609141,
-            "checksum": 707128259
+            "iterations": 3663,
+            "elementsPerSecond": 824376263.759465,
+            "checksum": 3814444176
           }
         },
         {
-          "wallMs": 28.20000000006985,
+          "wallMs": 27.600000000093132,
           "result": {
             "state": "completed",
-            "iterations": 4431,
-            "elementsPerSecond": 1002727955.8152936,
-            "checksum": 2305722843
+            "iterations": 1631,
+            "elementsPerSecond": 353469629.6357258,
+            "checksum": 3854449836
           }
         }
       ],
       "matmulBench": [
         {
-          "wallMs": 19.099999999976717,
+          "wallMs": 37.300000000046566,
           "result": {
-            "ms": 13.20000000006985,
+            "ms": 19,
             "sample": 28.842105263157894
           }
         },
         {
-          "wallMs": 6.300000000046566,
+          "wallMs": 23.100000000093132,
           "result": {
-            "ms": 4.300000000046566,
+            "ms": 15.800000000046566,
             "sample": 28.842105263157894
           }
         },
         {
-          "wallMs": 7.299999999930151,
+          "wallMs": 14.799999999813735,
           "result": {
-            "ms": 4.899999999906868,
+            "ms": 12.099999999860302,
             "sample": 28.842105263157894
           }
         }
       ],
       "matmulWorkerScaling": [
         {
-          "wallMs": 111.29999999993015,
+          "wallMs": 157.29999999981374,
           "result": {
             "serial": {
-              "wallMs": 26.199999999953434,
+              "wallMs": 43.199999999953434,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
             "parallel": {
-              "wallMs": 29,
+              "wallMs": 41.39999999990687,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
-            "speedup": 0.9034482758604633
+            "speedup": 1.0434782608707878
           }
         },
         {
-          "wallMs": 86,
+          "wallMs": 232.9000000001397,
           "result": {
             "serial": {
-              "wallMs": 22.20000000006985,
+              "wallMs": 57.10000000009313,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
             "parallel": {
-              "wallMs": 33.699999999953434,
+              "wallMs": 59.300000000046566,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
-            "speedup": 0.658753709201796
+            "speedup": 0.9629005059030067
           }
         },
         {
-          "wallMs": 78.70000000006985,
+          "wallMs": 171.5,
           "result": {
             "serial": {
-              "wallMs": 26.199999999953434,
+              "wallMs": 32.5,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
             "parallel": {
-              "wallMs": 17.70000000006985,
+              "wallMs": 46.5,
               "result": [
                 19.814241486068116,
                 19.814241486068116
               ]
             },
-            "speedup": 1.4802259886920928
+            "speedup": 0.6989247311827957
           }
         }
       ],
       "webAiMicrokernels": [
         {
-          "wallMs": 32.39999999990687,
+          "wallMs": 35.89999999990687,
           "result": {
-            "macVectorMs": 0.4,
+            "macVectorMs": 1,
             "validationFailed": false
           }
         },
         {
-          "wallMs": 22.300000000046566,
+          "wallMs": 27,
           "result": {
-            "macVectorMs": 0.8,
+            "macVectorMs": 0.5,
             "validationFailed": false
           }
         },
         {
-          "wallMs": 22.599999999976717,
+          "wallMs": 36.10000000009313,
           "result": {
-            "macVectorMs": 0.7,
+            "macVectorMs": 0.6,
             "validationFailed": false
           }
         }
       ],
       "webtyp": [
         {
-          "wallMs": 149.90000000002328,
+          "wallMs": 201.70000000018626,
           "result": {
-            "checksum": 1164193792,
-            "detectMs": 3.599999999976717,
+            "checksum": 1477001216,
+            "detectMs": 7.900000000139698,
             "profile": {
               "Secure": true,
               "Quota": 10737418240,
@@ -3810,17 +3835,17 @@
               "WebGPU": true
             },
             "ratesPerSecond": [
-              65333.33333333333,
-              22000,
-              57000
+              28750,
+              52916.666666666664,
+              46416.666666666664
             ]
           }
         },
         {
-          "wallMs": 85.20000000006985,
+          "wallMs": 139.39999999990687,
           "result": {
-            "checksum": 3710504960,
-            "detectMs": 5,
+            "checksum": 952373248,
+            "detectMs": 13,
             "profile": {
               "Secure": true,
               "Quota": 10737418240,
@@ -3833,17 +3858,17 @@
               "WebGPU": true
             },
             "ratesPerSecond": [
-              66916.66666666667,
-              70826.44628112802,
-              44462.809917013146
+              8373.493975856636,
+              49500,
+              75750
             ]
           }
         },
         {
-          "wallMs": 99.69999999995343,
+          "wallMs": 134.30000000004657,
           "result": {
-            "checksum": 2621493248,
-            "detectMs": 2.199999999953434,
+            "checksum": 811622400,
+            "detectMs": 8.600000000093132,
             "profile": {
               "Secure": true,
               "Quota": 10737418240,
@@ -3856,21 +3881,21 @@
               "WebGPU": true
             },
             "ratesPerSecond": [
-              68750,
-              56250,
-              72833.33333333333
+              58750,
+              68916.66666666667,
+              65250
             ]
           }
         }
       ],
       "profile": [
         {
-          "wallMs": 338,
+          "wallMs": 648.3999999999069,
           "result": {
             "schemaVersion": 1,
             "benchmarkVersion": 1,
-            "startedAt": "2026-12-25T19:14:39.005Z",
-            "durationMs": 337.19999999995343,
+            "startedAt": "2026-12-25T19:17:16.116Z",
+            "durationMs": 647.6999999999534,
             "status": "complete",
             "mode": "quick",
             "timeBudgetMs": 4500,
@@ -3929,12 +3954,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      1064959999.0081787,
-                      1064960000.2479553
+                      222575094.33766708,
+                      1179648000,
+                      1310720000.1356337
                     ],
-                    "min": 1064959999.0081787,
-                    "max": 1064960000.2479553,
-                    "median": 1064959999.628067
+                    "min": 222575094.33766708,
+                    "max": 1310720000.1356337,
+                    "median": 1179648000
                   }
                 },
                 "wasmScalar": {
@@ -3942,222 +3968,27 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      249856000,
-                      356937142.82152605,
-                      2498560000.5817413
-                    ],
-                    "min": 249856000,
-                    "max": 2498560000.5817413,
-                    "median": 356937142.82152605
-                  }
-                },
-                "wasmSimd": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      1228800000.0178814,
-                      2621440000,
-                      5617371428.010901
-                    ],
-                    "min": 1228800000.0178814,
-                    "max": 5617371428.010901,
-                    "median": 2621440000
-                  }
-                }
-              }
-            },
-            "memory": {
-              "status": "measured",
-              "value": {
-                "bytes": 2097152,
-                "touch": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      3495253333.34181,
-                      3856831264.3884597,
-                      5500726557.293066
-                    ],
-                    "min": 3495253333.34181,
-                    "max": 5500726557.293066,
-                    "median": 3856831264.3884597
-                  }
-                }
-              }
-            },
-            "gpu": {
-              "status": "measured",
-              "value": {
-                "setupMs": 12.400000000023283,
-                "copyBytes": 1048576,
-                "computeElements": 65536,
-                "queueCopy": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      1484709380.5248551,
-                      4194304000,
-                      3647220869.583678
-                    ],
-                    "min": 1484709380.5248551,
-                    "max": 4194304000,
-                    "median": 3647220869.583678
-                  }
-                },
-                "fp32": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      23616576.576626115,
-                      19275294.11751506,
-                      20164923.076923076
-                    ],
-                    "min": 19275294.11751506,
-                    "max": 23616576.576626115,
-                    "median": 20164923.076923076
-                  }
-                }
-              }
-            },
-            "storage": {
-              "status": "measured",
-              "value": {
-                "fileBytes": 262144,
-                "writeAndFlush": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      125577964.07220645,
-                      235635056.17915884,
-                      130257888.19894613
-                    ],
-                    "min": 125577964.07220645,
-                    "max": 235635056.17915884,
-                    "median": 130257888.19894613
-                  }
-                },
-                "warmRead": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "bytes/s",
-                    "samples": [
-                      198782180.09500608,
-                      158875151.5150114,
-                      220752842.10526314
-                    ],
-                    "min": 158875151.5150114,
-                    "max": 220752842.10526314,
-                    "median": 198782180.09500608
-                  }
-                },
-                "cleanup": "removed"
-              }
-            }
-          }
-        },
-        {
-          "wallMs": 325.0999999999767,
-          "result": {
-            "schemaVersion": 1,
-            "benchmarkVersion": 1,
-            "startedAt": "2026-12-25T19:14:39.343Z",
-            "durationMs": 325.0999999999767,
-            "status": "complete",
-            "mode": "quick",
-            "timeBudgetMs": 4500,
-            "maxTemporaryBytes": 4194304,
-            "capabilities": {
-              "secureContext": true,
-              "crossOriginIsolated": false,
-              "workerApi": true,
-              "logicalProcessors": {
-                "status": "reported",
-                "value": 5
-              },
-              "approximateDeviceMemoryBytes": {
-                "status": "estimated",
-                "value": 17179869184
-              },
-              "wasm": {
-                "available": true,
-                "simd": true,
-                "threads": false
-              },
-              "webgpu": {
-                "status": "reported",
-                "value": {
-                  "acceleration": "software",
-                  "fallback": true,
-                  "shaderF16": false,
-                  "timestampQuery": true,
-                  "maxBufferBytes": 1073741824,
-                  "maxStorageBindingBytes": 1073741824
-                }
-              },
-              "storage": {
-                "estimateApi": true,
-                "opfsApi": true,
-                "origin": {
-                  "status": "estimated",
-                  "value": {
-                    "usageBytes": 0,
-                    "quotaBytes": 10737418240
-                  }
-                }
-              },
-              "monitoring": {
-                "computePressureApi": true,
-                "pageMemoryApi": false
-              }
-            },
-            "cpu": {
-              "status": "measured",
-              "value": {
-                "setupMs": 0,
-                "workingSetBytes": 16384,
-                "javascript": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      942080000.2193451
-                    ],
-                    "min": 942080000.2193451,
-                    "max": 942080000.2193451,
-                    "median": 942080000.2193451
-                  }
-                },
-                "wasmScalar": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
-                      357469090.91665727,
-                      1966080000.4577637,
-                      983039999.9427795
-                    ],
-                    "min": 357469090.91665727,
-                    "max": 1966080000.4577637,
-                    "median": 983039999.9427795
-                  }
-                },
-                "wasmSimd": {
-                  "status": "measured",
-                  "value": {
-                    "unit": "elements/s",
-                    "samples": [
+                      1542023529.401205,
                       1310720000,
-                      4369066667.683919,
-                      6553599997.711182
+                      1613193846.1538463
                     ],
                     "min": 1310720000,
-                    "max": 6553599997.711182,
-                    "median": 4369066667.683919
+                    "max": 1613193846.1538463,
+                    "median": 1542023529.401205
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      5592405333.333333,
+                      4660337777.807919,
+                      3022921801.7764387
+                    ],
+                    "min": 3022921801.7764387,
+                    "max": 5592405333.333333,
+                    "median": 4660337777.807919
                   }
                 }
               }
@@ -4171,13 +4002,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      4534382702.759769,
-                      3994575238.084166,
-                      3569620425.523073
+                      3289650196.0934496,
+                      3994575238.0288053,
+                      4092003902.462262
                     ],
-                    "min": 3569620425.523073,
-                    "max": 4534382702.759769,
-                    "median": 3994575238.084166
+                    "min": 3289650196.0934496,
+                    "max": 4092003902.462262,
+                    "median": 3994575238.0288053
                   }
                 }
               }
@@ -4185,7 +4016,7 @@
             "gpu": {
               "status": "measured",
               "value": {
-                "setupMs": 21.800000000046566,
+                "setupMs": 44.199999999953434,
                 "copyBytes": 1048576,
                 "computeElements": 65536,
                 "queueCopy": {
@@ -4193,13 +4024,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      3495253333.384196,
-                      5242880000.076294,
-                      4660337777.807919
+                      4660337777.657214,
+                      4092003902.57845,
+                      3647220869.6759806
                     ],
-                    "min": 3495253333.384196,
-                    "max": 5242880000.076294,
-                    "median": 4660337777.807919
+                    "min": 3647220869.6759806,
+                    "max": 4660337777.657214,
+                    "median": 4092003902.57845
                   }
                 },
                 "fp32": {
@@ -4207,13 +4038,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      17832925.170124516,
-                      18331748.251688555,
-                      10043831.417633481
+                      13041990.049841888,
+                      11397565.217391305,
+                      16591392.405014392
                     ],
-                    "min": 10043831.417633481,
-                    "max": 18331748.251688555,
-                    "median": 17832925.170124516
+                    "min": 11397565.217391305,
+                    "max": 16591392.405014392,
+                    "median": 13041990.049841888
                   }
                 }
               }
@@ -4227,13 +4058,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      115864751.3806193,
-                      171897704.9170486,
-                      99391090.04750304
+                      42974426.22946719,
+                      51653990.14796098,
+                      58092853.18582037
                     ],
-                    "min": 99391090.04750304,
-                    "max": 171897704.9170486,
-                    "median": 115864751.3806193
+                    "min": 42974426.22946719,
+                    "max": 58092853.18582037,
+                    "median": 51653990.14796098
                   }
                 },
                 "warmRead": {
@@ -4241,13 +4072,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      205603137.2546673,
-                      251155928.1444129,
-                      277768476.82162035
+                      91578689.95623876,
+                      95979496.567608,
+                      140748456.375619
                     ],
-                    "min": 205603137.2546673,
-                    "max": 277768476.82162035,
-                    "median": 251155928.1444129
+                    "min": 91578689.95623876,
+                    "max": 140748456.375619,
+                    "median": 95979496.567608
                   }
                 },
                 "cleanup": "removed"
@@ -4256,12 +4087,12 @@
           }
         },
         {
-          "wallMs": 294.5,
+          "wallMs": 511,
           "result": {
             "schemaVersion": 1,
             "benchmarkVersion": 1,
-            "startedAt": "2026-12-25T19:14:39.668Z",
-            "durationMs": 294.4000000000233,
+            "startedAt": "2026-12-25T19:17:16.764Z",
+            "durationMs": 511,
             "status": "complete",
             "mode": "quick",
             "timeBudgetMs": 4500,
@@ -4320,11 +4151,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      81920000.00715256
+                      767250731.7116741,
+                      983040000.0143051,
+                      723155862.053483
                     ],
-                    "min": 81920000.00715256,
-                    "max": 81920000.00715256,
-                    "median": 81920000.00715256
+                    "min": 723155862.053483,
+                    "max": 983040000.0143051,
+                    "median": 767250731.7116741
                   }
                 },
                 "wasmScalar": {
@@ -4332,13 +4165,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      234057142.8532503,
-                      1638400000.0635784,
-                      1404342857.2362783
+                      723155862.0921893,
+                      395689056.60029703,
+                      953250909.111086
                     ],
-                    "min": 234057142.8532503,
-                    "max": 1638400000.0635784,
-                    "median": 1404342857.2362783
+                    "min": 395689056.60029703,
+                    "max": 953250909.111086,
+                    "median": 723155862.0921893
                   }
                 },
                 "wasmSimd": {
@@ -4346,13 +4179,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      1228800000.0178814,
-                      4915199999.713898,
-                      2457600000.035763
+                      3813003636.040806,
+                      3226387692.192123,
+                      4194304000
                     ],
-                    "min": 1228800000.0178814,
-                    "max": 4915199999.713898,
-                    "median": 2457600000.035763
+                    "min": 3226387692.192123,
+                    "max": 4194304000,
+                    "median": 3813003636.040806
                   }
                 }
               }
@@ -4366,21 +4199,218 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      4194304000,
-                      5592405333.333333,
-                      4194304000
+                      2642081259.8037696,
+                      3022921801.8398466,
+                      3647220869.583678
                     ],
-                    "min": 4194304000,
+                    "min": 2642081259.8037696,
+                    "max": 3647220869.583678,
+                    "median": 3022921801.8398466
+                  }
+                }
+              }
+            },
+            "gpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 26.299999999813735,
+                "copyBytes": 1048576,
+                "computeElements": 65536,
+                "queueCopy": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      4934475294.252811,
+                      5592405333.333333,
+                      3901678139.492631
+                    ],
+                    "min": 3901678139.492631,
                     "max": 5592405333.333333,
+                    "median": 4934475294.252811
+                  }
+                },
+                "fp32": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      22795130.43478261,
+                      12249719.626088258,
+                      13443282.051282052
+                    ],
+                    "min": 12249719.626088258,
+                    "max": 22795130.43478261,
+                    "median": 13443282.051282052
+                  }
+                }
+              }
+            },
+            "storage": {
+              "status": "measured",
+              "value": {
+                "fileBytes": 262144,
+                "writeAndFlush": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      68311140.06525019,
+                      97541953.48837209,
+                      85250081.30049026
+                    ],
+                    "min": 68311140.06525019,
+                    "max": 97541953.48837209,
+                    "median": 85250081.30049026
+                  }
+                },
+                "warmRead": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      160701302.6814189,
+                      403298461.5330442,
+                      160087938.93158224
+                    ],
+                    "min": 160087938.93158224,
+                    "max": 403298461.5330442,
+                    "median": 160701302.6814189
+                  }
+                },
+                "cleanup": "removed"
+              }
+            }
+          }
+        },
+        {
+          "wallMs": 481.69999999995343,
+          "result": {
+            "schemaVersion": 1,
+            "benchmarkVersion": 1,
+            "startedAt": "2026-12-25T19:17:17.275Z",
+            "durationMs": 481.69999999995343,
+            "status": "complete",
+            "mode": "quick",
+            "timeBudgetMs": 4500,
+            "maxTemporaryBytes": 4194304,
+            "capabilities": {
+              "secureContext": true,
+              "crossOriginIsolated": false,
+              "workerApi": true,
+              "logicalProcessors": {
+                "status": "reported",
+                "value": 5
+              },
+              "approximateDeviceMemoryBytes": {
+                "status": "estimated",
+                "value": 17179869184
+              },
+              "wasm": {
+                "available": true,
+                "simd": true,
+                "threads": false
+              },
+              "webgpu": {
+                "status": "reported",
+                "value": {
+                  "acceleration": "software",
+                  "fallback": true,
+                  "shaderF16": false,
+                  "timestampQuery": true,
+                  "maxBufferBytes": 1073741824,
+                  "maxStorageBindingBytes": 1073741824
+                }
+              },
+              "storage": {
+                "estimateApi": true,
+                "opfsApi": true,
+                "origin": {
+                  "status": "estimated",
+                  "value": {
+                    "usageBytes": 0,
+                    "quotaBytes": 10737418240
+                  }
+                }
+              },
+              "monitoring": {
+                "computePressureApi": true,
+                "pageMemoryApi": false
+              }
+            },
+            "cpu": {
+              "status": "measured",
+              "value": {
+                "setupMs": 0,
+                "workingSetBytes": 16384,
+                "javascript": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      771732336.4351639,
+                      676847213.1173376,
+                      730755398.2270771
+                    ],
+                    "min": 676847213.1173376,
+                    "max": 771732336.4351639,
+                    "median": 730755398.2270771
+                  }
+                },
+                "wasmScalar": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      1187067169.8530393,
+                      1165084444.4645383,
+                      1187067169.8008912
+                    ],
+                    "min": 1165084444.4645383,
+                    "max": 1187067169.8530393,
+                    "median": 1187067169.8008912
+                  }
+                },
+                "wasmSimd": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "elements/s",
+                    "samples": [
+                      4194304000,
+                      2207528421.160838,
+                      5991862855.54847
+                    ],
+                    "min": 2207528421.160838,
+                    "max": 5991862855.54847,
                     "median": 4194304000
                   }
                 }
               }
             },
+            "memory": {
+              "status": "measured",
+              "value": {
+                "bytes": 2097152,
+                "touch": {
+                  "status": "measured",
+                  "value": {
+                    "unit": "bytes/s",
+                    "samples": [
+                      4357718441.453028,
+                      4092003902.462262,
+                      3947580235.2941175
+                    ],
+                    "min": 3947580235.2941175,
+                    "max": 4357718441.453028,
+                    "median": 4092003902.462262
+                  }
+                }
+              }
+            },
             "gpu": {
               "status": "measured",
               "value": {
-                "setupMs": 11.199999999953434,
+                "setupMs": 11.800000000046566,
                 "copyBytes": 1048576,
                 "computeElements": 65536,
                 "queueCopy": {
@@ -4388,13 +4418,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      6452775384.673169,
-                      6213783703.810871,
-                      6710886400
+                      5785246896.7375145,
+                      4301850256.512985,
+                      3901678139.492631
                     ],
-                    "min": 6213783703.810871,
-                    "max": 6710886400,
-                    "median": 6452775384.673169
+                    "min": 3901678139.492631,
+                    "max": 5785246896.7375145,
+                    "median": 4301850256.512985
                   }
                 },
                 "fp32": {
@@ -4402,13 +4432,13 @@
                   "value": {
                     "unit": "elements/s",
                     "samples": [
-                      25700392.156980075,
-                      23831272.727272727,
-                      16082453.987684118
+                      17246315.789262343,
+                      16282236.024986,
+                      11970045.662024101
                     ],
-                    "min": 16082453.987684118,
-                    "max": 25700392.156980075,
-                    "median": 23831272.727272727
+                    "min": 11970045.662024101,
+                    "max": 17246315.789262343,
+                    "median": 16282236.024986
                   }
                 }
               }
@@ -4422,13 +4452,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      124830476.19013019,
-                      107546256.41025642,
-                      115864751.3806193
+                      77101176.47072023,
+                      80350651.34070945,
+                      64329815.95119591
                     ],
-                    "min": 107546256.41025642,
-                    "max": 124830476.19013019,
-                    "median": 115864751.3806193
+                    "min": 64329815.95119591,
+                    "max": 80350651.34070945,
+                    "median": 77101176.47072023
                   }
                 },
                 "warmRead": {
@@ -4436,13 +4466,13 @@
                   "value": {
                     "unit": "bytes/s",
                     "samples": [
-                      251155928.1444129,
-                      289262344.82758623,
-                      238312727.27304253
+                      208671840.7974702,
+                      159479239.5448557,
+                      188085381.16552654
                     ],
-                    "min": 238312727.27304253,
-                    "max": 289262344.82758623,
-                    "median": 251155928.1444129
+                    "min": 159479239.5448557,
+                    "max": 208671840.7974702,
+                    "median": 188085381.16552654
                   }
                 },
                 "cleanup": "removed"
@@ -4453,7 +4483,7 @@
       ],
       "gpuSuite": [
         {
-          "wallMs": 177.90000000002328,
+          "wallMs": 249.69999999995343,
           "result": [
             {
               "id": "f16-fma-scalar",
@@ -4465,41 +4495,42 @@
             {
               "id": "read-linear",
               "status": "ok",
-              "medianMs": 0.407255,
-              "timingMethod": "gpu-timestamp",
-              "bestMetric": 691326248.0550647,
+              "medianMs": 0.2446415,
+              "timingMethod": "cpu-wallclock",
+              "bestMetric": 1181302414.0308502,
               "timesMs": [
-                0.432169,
-                0.407255,
-                0.37919
-              ]
+                0.267372,
+                0.221911
+              ],
+              "message": "Device stayed thermally throttled through every cooldown; best run may understate it."
             },
             {
               "id": "f32-fma-scalar",
               "status": "ok",
-              "medianMs": 1.224519,
-              "timingMethod": "cpu-wallclock",
-              "bestMetric": 13701066296.235502,
+              "medianMs": 3.797112,
+              "timingMethod": "gpu-timestamp",
+              "bestMetric": 4418414837.381674,
               "timesMs": [
-                1.224519
+                3.797112
               ],
               "message": "Device stayed thermally throttled through every cooldown; best run may understate it."
             },
             {
               "id": "i32-mad-scalar",
               "status": "ok",
-              "medianMs": 1.271001,
+              "medianMs": 2.0105820000000003,
               "timingMethod": "gpu-timestamp",
-              "bestMetric": 13200002202.988037,
+              "bestMetric": 15586370532.226313,
               "timesMs": [
-                1.271001
+                2.944761,
+                1.076403
               ],
               "message": "Device stayed thermally throttled through every cooldown; best run may understate it."
             }
           ]
         },
         {
-          "wallMs": 219.90000000002328,
+          "wallMs": 292,
           "result": [
             {
               "id": "f16-fma-scalar",
@@ -4511,43 +4542,42 @@
             {
               "id": "read-linear",
               "status": "ok",
-              "medianMs": 0.381715,
+              "medianMs": 0.353705,
               "timingMethod": "gpu-timestamp",
-              "bestMetric": 755368962.1687351,
+              "bestMetric": 741137388.5017176,
               "timesMs": [
-                0.775999,
-                0.347041,
-                0.381715
-              ]
-            },
-            {
-              "id": "f32-fma-scalar",
-              "status": "ok",
-              "medianMs": 1.6617350000000002,
-              "timingMethod": "gpu-timestamp",
-              "bestMetric": 21688767542.634937,
-              "timesMs": [
-                2.549926,
-                0.773544
+                0.353705
               ],
               "message": "Device stayed thermally throttled through every cooldown; best run may understate it."
             },
             {
+              "id": "f32-fma-scalar",
+              "status": "ok",
+              "medianMs": 3.89382,
+              "timingMethod": "gpu-timestamp",
+              "bestMetric": 4758189954.185605,
+              "timesMs": [
+                5.430709,
+                3.89382,
+                3.525966
+              ]
+            },
+            {
               "id": "i32-mad-scalar",
               "status": "ok",
-              "medianMs": 2.849999999976717,
-              "timingMethod": "cpu-wallclock",
-              "bestMetric": 6579300392.186899,
+              "medianMs": 7.915494,
+              "timingMethod": "gpu-timestamp",
+              "bestMetric": 2431480579.660917,
               "timesMs": [
-                3.75,
-                2.849999999976717,
-                2.5499999999883585
+                11.856596,
+                6.900000000139698,
+                7.915494
               ]
             }
           ]
         },
         {
-          "wallMs": 172,
+          "wallMs": 252.39999999990687,
           "result": [
             {
               "id": "f16-fma-scalar",
@@ -4559,78 +4589,79 @@
             {
               "id": "read-linear",
               "status": "ok",
-              "medianMs": 0.237855,
+              "medianMs": 0.270967,
               "timingMethod": "gpu-timestamp",
-              "bestMetric": 1141622826.8822074,
+              "bestMetric": 1115492142.6534982,
               "timesMs": [
-                0.229624,
-                0.237855,
-                0.239964
+                0.270967,
+                0.235003,
+                0.271297
               ]
             },
             {
               "id": "f32-fma-scalar",
               "status": "ok",
-              "medianMs": 0.838285,
-              "timingMethod": "gpu-timestamp",
-              "bestMetric": 21508148300.087177,
+              "medianMs": 6.199999999953434,
+              "timingMethod": "cpu-wallclock",
+              "bestMetric": 2750363278.7515116,
               "timesMs": [
-                0.78004,
-                0.857026,
-                0.838285
+                6.899999999906868,
+                6.099999999860302,
+                6.199999999953434
               ]
             },
             {
               "id": "i32-mad-scalar",
               "status": "ok",
-              "medianMs": 1.808996,
+              "medianMs": 9.100000000093132,
               "timingMethod": "cpu-wallclock",
-              "bestMetric": 9274324542.453382,
+              "bestMetric": 3495253333.468967,
               "timesMs": [
-                1.808996
-              ],
-              "message": "Device stayed thermally throttled through every cooldown; best run may understate it."
+                9.100000000093132,
+                10.800000000046566,
+                4.7999999998137355
+              ]
             }
           ]
         }
       ],
       "pooledCopy": [
         {
-          "wallMs": 45.10000000009313,
+          "wallMs": 60.9000000001397,
           "result": {
             "reportedGBps": 17
           }
         },
         {
-          "wallMs": 33.59999999997672,
+          "wallMs": 73.0999999998603,
           "result": {
-            "reportedGBps": 19
+            "reportedGBps": 12
           }
         },
         {
-          "wallMs": 36.5,
+          "wallMs": 64.19999999995343,
           "result": {
-            "reportedGBps": 18
+            "reportedGBps": 12
           }
         }
       ],
       "memoryStressCandidateBounded": [
         {
-          "wallMs": 7.099999999976717,
+          "wallMs": 11.199999999953434,
           "result": {
             "allocatedBytes": 65536,
             "releasedBytes": 0
           }
         },
         {
-          "wallMs": 3.700000000069849,
+          "wallMs": 2.8999999999068677,
           "result": {
             "allocatedBytes": 65536,
             "releasedBytes": 0
           }
         },
         {
-          "wallMs": 4,
+          "wallMs": 4.699999999953434,
           "result": {
             "allocatedBytes": 65536,
             "releasedBytes": 0
@@ -4642,7 +4673,7 @@
         "baseline": 0,
         "allocated": 4096,
         "released": 0,
-        "trackedMs": 0.5999999999767169,
+        "trackedMs": 0.2999999998137355,
         "afterDeviceDestroyed": 0
       }
     }

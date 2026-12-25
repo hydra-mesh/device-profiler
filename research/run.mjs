@@ -19,13 +19,17 @@ const refs = {
 for (const [name, [repo, sha]] of Object.entries(refs)) {
   const dir = join(sources, name);
   try {
-    execFileSync('git', ['-C', dir, 'cat-file', '-e', `${sha}^{commit}`], { stdio: 'ignore' });
+    const current = execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], {
+      encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (current === sha) continue;
   } catch {
-    if (sources !== generated) throw new Error(`Required revision missing in ${dir}`);
-    await mkdir(dir, { recursive: true });
-    execFileSync('git', ['init', dir], { stdio: 'ignore' });
-    execFileSync('git', ['-C', dir, 'fetch', '--depth=1', `https://github.com/${repo}.git`, sha], { stdio: 'inherit' });
+    // The pinned checkout can be created on the first run.
   }
+  if (sources !== generated) throw new Error(`Expected ${dir} to be checked out at ${sha}`);
+  await mkdir(dir, { recursive: true });
+  execFileSync('git', ['init', dir], { stdio: 'ignore' });
+  execFileSync('git', ['-C', dir, 'fetch', '--depth=1', `https://github.com/${repo}.git`, sha], { stdio: 'inherit' });
   execFileSync('git', ['-C', dir, 'checkout', '--detach', sha], { stdio: 'ignore' });
 }
 const go = process.env.RESEARCH_GO ?? 'go';
