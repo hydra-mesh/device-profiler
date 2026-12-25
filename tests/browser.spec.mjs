@@ -19,6 +19,14 @@ function checkSeries(observation, unit) {
   expect(median).toBeLessThanOrEqual(max);
 }
 
+function checkTimedOrCoarsened(observation, unit, info) {
+  if (observation.status === 'unavailable' && ['firefox', 'webkit'].includes(info.project.name)) {
+    expect(observation.reason).toBe('timer-resolution');
+    return;
+  }
+  checkSeries(observation, unit);
+}
+
 test('produces validated JSON, cleans up and can run repeatedly', async ({ page }, info) => {
   const unexpected = [];
   page.on('pageerror', error => unexpected.push(error.message));
@@ -66,13 +74,15 @@ test('produces validated JSON, cleans up and can run repeatedly', async ({ page 
     expect(profile.durationMs).toBeGreaterThan(0);
     expect(profile.cpu.status).toBe('measured');
     checkSeries(profile.cpu.value.javascript, 'elements/s');
-    checkSeries(profile.cpu.value.wasmScalar, 'elements/s');
-    if (profile.capabilities.wasm.simd) checkSeries(profile.cpu.value.wasmSimd, 'elements/s');
+    checkTimedOrCoarsened(profile.cpu.value.wasmScalar, 'elements/s', info);
+    if (profile.capabilities.wasm.simd) {
+      checkTimedOrCoarsened(profile.cpu.value.wasmSimd, 'elements/s', info);
+    }
     expect(profile.memory.value.bytes).toBe(2 * 1024 ** 2);
     checkSeries(profile.memory.value.touch, 'bytes/s');
     if (resources.rootError === null) {
       expect(profile.storage.value.cleanup).toBe('removed');
-      checkSeries(profile.storage.value.writeAndFlush, 'bytes/s');
+      checkTimedOrCoarsened(profile.storage.value.writeAndFlush, 'bytes/s', info);
       const read = profile.storage.value.warmRead;
       if (read.status === 'unavailable') expect(read.reason).toBe('timer-resolution');
       else checkSeries(read, 'bytes/s');
