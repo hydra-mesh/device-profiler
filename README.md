@@ -49,6 +49,10 @@ Return a typed, JSON-serializable profile with:
 
 Unknown or unsupported values are explicit. Do not silently substitute zero or pretend the browser can read total/free system RAM, VRAM, CPU utilization or physical SSD capacity.
 
+## Browser benchmark demo
+
+**Required deliverable:** publish a no-install, HTTPS benchmark page using GitHub Pages at the expected project URL `https://hydra-mesh.github.io/device-profiler/`. The page must exercise the same packaged library that consumers import, not an independent benchmark implementation. Deployment is pending implementation; the URL is not yet a verified live page. Once deployed, link the working demo and its verified status here.
+
 ## Guarantees and non-goals
 
 - Everything runs locally; no telemetry, accounts, remote benchmark service or implicit uploads.
