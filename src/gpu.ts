@@ -98,25 +98,26 @@ export async function gpuProbe(adapter: GPUAdapter, cap: number, signal: AbortSi
     });
 
     await copy();
-    const copyRates = [];
+    const copyMs = [];
     for (let sample = 0; sample < 3; sample++) {
       const start = performance.now();
       await copy();
-      copyRates.push(size * copies * 1000 / (performance.now() - start));
+      copyMs.push(performance.now() - start);
     }
     await read(0.25, 0.125, size - 4);
 
     await dispatch();
-    const computeRates = [];
+    const computeMs = [];
     for (let sample = 0; sample < 3; sample++) {
       const start = performance.now();
       await dispatch();
-      computeRates.push(computeElements * dispatches * 1000 / (performance.now() - start));
+      computeMs.push(performance.now() - start);
     }
     await read(0.5, 0.5, (computeElements - 1) * 4);
     return measured({
       setupMs, copyBytes: size, computeElements,
-      queueCopy: series('bytes/s', copyRates), fp32: series('elements/s', computeRates),
+      queueCopy: series('bytes/s', size * copies, copyMs),
+      fp32: series('elements/s', computeElements * dispatches, computeMs),
     });
   } finally {
     for (const buffer of buffers) buffer.destroy();

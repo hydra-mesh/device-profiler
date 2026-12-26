@@ -362,3 +362,28 @@ test('worker clocks preserve usable samples and explain missing rates', async ({
   if (frozen.capabilities.wasm.simd) expect(frozen.cpu.value.wasmSimd).toEqual(missing);
   expect(frozen.memory.value.touch).toEqual(missing);
 });
+
+test('rates report dropped ticks, sub-millisecond intervals and outliers', async ({ page }) => {
+  await page.goto('/tests/');
+  const rates = await page.evaluate(async () => {
+    const { profileDevice } = await import('/dist/index.js');
+    const create = URL.createObjectURL.bind(URL);
+    const results = [];
+    // The setup and warmup ticks fix JS at 16 rounds of 4096 elements.
+    for (const ticks of [[10, 10, 10, 20, 20, 20], [10, 10.5, 11, 11.5, 12, 12.5],
+      [10, 15, 15, 115, 115, 120], [10, 15, 15, 20, 20, 25]]) {
+      const prefix = `const times = ${JSON.stringify([0, 0, 0, 10, ...ticks])};
+        let now = 120; performance.now = () => times.shift() ?? (now += 5);\n`;
+      URL.createObjectURL = blob => create(new Blob([prefix, blob], { type: blob.type }));
+      const p = await profileDevice({ gpu: false, storage: false, timeBudgetMs: 12000 });
+      results.push(p.cpu.value.javascript.value);
+    }
+    return results;
+  });
+  expect(rates[0].samples).toEqual([6553600]);
+  expect(rates[0].warnings).toEqual(['incomplete']);
+  expect(rates[1].warnings).toEqual(['short-interval']);
+  expect(rates[2].warnings).toEqual(['high-spread']);
+  expect(rates[2].median).toBe(13107200);
+  expect(rates[3].warnings).toEqual([]);
+});

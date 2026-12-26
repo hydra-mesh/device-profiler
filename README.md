@@ -126,3 +126,11 @@ The [test plan and repeated cancellation measurements](tests/README.md) cover re
 Use HTTPS or loopback for WebGPU and OPFS. Origin policy, private browsing, or browser settings may limit availability. Worker-based probes require `worker-src blob:` under a restrictive Content Security Policy. WASM execution can require `'wasm-unsafe-eval'`. Other measurements still resolve when an API is restricted. Cleanup normally completes before the profile resolves, with retries for transient OPFS lock release. Browser shutdown can interrupt cleanup.
 
 See the [research report](docs/RESEARCH.md) for alternatives, benchmark comparisons, and reproduction commands.
+
+### Timing warnings
+
+Inspect `rate.value.warnings` on measured rates. Older profiles may lack this field.
+An `incomplete` series lost one or more intervals, `short-interval` means a positive
+batch took under 1 ms, and `high-spread` means the highest rate exceeded twice the
+lowest. Keep the samples for diagnosis and repeat before using such a rate for
+scheduling. An empty list cannot rule out timer rounding or systematic bias.

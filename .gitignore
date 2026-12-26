@@ -5,3 +5,4 @@ site/
 test-results/
 playwright-report/
 *.tgz
+reports/

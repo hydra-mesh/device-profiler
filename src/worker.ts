@@ -30,13 +30,13 @@ function sampled(
     const growth = Math.min(8, Math.max(2, Math.ceil(6 / Math.max(elapsed, 0.1))));
     rounds = Math.min(maxRounds, rounds * growth);
   }
-  const rates = [];
+  const intervals = [];
   for (let sample = 0; sample < 3; sample++) {
     const start = performance.now();
     run(rounds);
-    rates.push(unitsPerRound * rounds * 1000 / (performance.now() - start));
+    intervals.push(performance.now() - start);
   }
-  return series(unit, rates);
+  return series(unit, unitsPerRound * rounds, intervals);
 }
 
 function compute(words: Uint32Array, run: (rounds: number) => void): Observation<SampleSeries> {
@@ -106,28 +106,32 @@ async function storage(file: FileSystemFileHandle, bytes: number): Promise<Worke
   try {
     const writes = [];
     const reads = [];
+    const writePasses = 8;
+    const readPasses = 16;
     for (let sample = 0; sample < 3; sample++) {
       const expected = 61 + sample;
       for (let index = 0; index < bytes; index++) buffer[index] = expected ^ (index & 255);
       let start = performance.now();
-      const writePasses = 8;
       for (let pass = 0; pass < writePasses; pass++) {
         if (access.write(buffer, { at: 0 }) !== bytes) throw new Error('Short write');
         access.flush();
       }
-      writes.push(bytes * writePasses * 1000 / (performance.now() - start));
+      writes.push(performance.now() - start);
       buffer.fill(0);
       start = performance.now();
-      const readPasses = 16;
       for (let pass = 0; pass < readPasses; pass++) {
         if (access.read(buffer, { at: 0 }) !== bytes) throw new Error('Short read');
       }
-      reads.push(bytes * readPasses * 1000 / (performance.now() - start));
+      reads.push(performance.now() - start);
       for (let index = 0; index < bytes; index++) {
         if (buffer[index] !== (expected ^ (index & 255))) throw new Error('Storage validation failed');
       }
     }
-    return { fileBytes: bytes, writeAndFlush: series('bytes/s', writes), warmRead: series('bytes/s', reads) };
+    return {
+      fileBytes: bytes,
+      writeAndFlush: series('bytes/s', bytes * writePasses, writes),
+      warmRead: series('bytes/s', bytes * readPasses, reads),
+    };
   } finally {
     access.close();
   }

@@ -11,13 +11,20 @@ export function measured<T>(value: T): Observation<T> {
   return { status: 'measured', value };
 }
 
-export function series(unit: SampleSeries['unit'], values: number[]): Observation<SampleSeries> {
-  const samples = values.filter(value => Number.isFinite(value) && value > 0);
+/** Convert equal batches to rates and flag weak evidence without inventing missing samples. */
+export function series(unit: SampleSeries['unit'], units: number, elapsedMs: number[]): Observation<SampleSeries> {
+  const samples = elapsedMs.map(ms => units * 1000 / ms).filter(rate => Number.isFinite(rate) && rate > 0);
   if (!samples.length) return unavailable('timer-resolution');
   const sorted = [...samples].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
+  const min = sorted[0];
+  const max = sorted[sorted.length - 1];
+  const warnings: NonNullable<SampleSeries['warnings']> = [];
+  if (samples.length < elapsedMs.length) warnings.push('incomplete');
+  if (elapsedMs.some(ms => ms > 0 && ms < 1)) warnings.push('short-interval');
+  if (max > min * 2) warnings.push('high-spread');
   return measured({
-    unit, samples, min: sorted[0], max: sorted[sorted.length - 1],
+    unit, samples, min, max, warnings,
     median: sorted.length % 2 ? sorted[mid] : sorted[mid - 1] / 2 + sorted[mid] / 2,
   });
 }

@@ -35,6 +35,8 @@ export interface Capabilities {
 export interface SampleSeries {
   unit: 'elements/s' | 'bytes/s';
   samples: number[];
+  /** Diagnostics on the observed batches. Older profiles omit this field. */
+  warnings?: ('incomplete' | 'short-interval' | 'high-spread')[];
   median: number;
   min: number;
   max: number;
