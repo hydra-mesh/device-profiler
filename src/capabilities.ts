@@ -61,13 +61,15 @@ function summarizeAdapter(adapter: GPUAdapter): GpuAdapter {
 
 /** Keep a denied storage getter or estimate local to storage observations. */
 async function inspectStorage(nav: Navigator | undefined, signal: AbortSignal): Promise<Capabilities['storage']> {
+  let opfsApi = false;
   try {
     const storage = nav?.storage;
-    const estimateApi = typeof storage?.estimate === 'function';
-    const opfsApi = typeof storage?.getDirectory === 'function';
+    opfsApi = available(() => typeof storage?.getDirectory === 'function');
+    const estimate = storage?.estimate;
+    const estimateApi = typeof estimate === 'function';
     const origin = await attempt(signal, async () => {
       if (!storage || !estimateApi) return unavailable('unsupported');
-      const { usage, quota } = await abortable(storage.estimate(), signal);
+      const { usage, quota } = await abortable(estimate.call(storage), signal);
       if (typeof usage !== 'number' || typeof quota !== 'number' ||
           !Number.isSafeInteger(usage) || !Number.isSafeInteger(quota) || usage < 0 || quota <= 0) {
         return unavailable('restricted');
@@ -76,7 +78,7 @@ async function inspectStorage(nav: Navigator | undefined, signal: AbortSignal): 
     });
     return { estimateApi, opfsApi, origin };
   } catch (error) {
-    return { estimateApi: false, opfsApi: false, origin: unavailable(failure(error)) };
+    return { estimateApi: false, opfsApi, origin: unavailable(failure(error)) };
   }
 }
 

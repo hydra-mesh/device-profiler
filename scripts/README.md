@@ -1,8 +1,8 @@
 # Stress and measurement checks
 
 Use Node 24, `npm ci` and `npx playwright install --with-deps chromium firefox webkit`
-on Linux. Run one suite at a time per machine. Each uses the built library and writes
-a JSON file under `reports/`. Keep a copy before rerunning. The normal CI tests
+on Linux. Prefer one suite at a time per machine. The commands below write
+JSON under `reports/`. Keep a copy before rerunning. The normal CI tests
 include the scripted clock regressions and statistical fixtures.
 
 | Command | Default work | Evidence |
@@ -11,6 +11,15 @@ include the scripted clock regressions and statistical fixtures.
 | `npm run test:chaos` | 1,000 contenders and 20 Chromium tabs | FIFO order, deadlines, cancellation, recovery, balanced worker and URL counts |
 | `npm run test:soak -- 10000` | 10,000 cancellation/restart pairs on one Chromium page | Heap snapshots, listener and worker ownership, monitor gaps, p50 and p95 |
 | `npm run test:accuracy` | Three warmups then 100 quick profiles per Playwright project | Raw samples, warnings, availability, spread, drift and paired matrix throughput |
+| `npm run test:mutation` | 22 targeted edits to measurement and statistics code in temporary copies | Assertion failures and surviving edits |
+| `taskset -c 2 npm run test:regression` | 100 interleaved calls per Git revision | [Version comparison](REGRESSION.md) |
+| `taskset -c 4 npm run test:prediction` | Two fresh sessions per engine, five levels of CPU competition | [Workload prediction](PREDICTION.md) |
+
+For the two pinned Linux runs, substitute an available CPU number.
+The mutation suite runs the focused measurement and statistics fixtures only.
+On the same corrected sources, the original statistics tests detected 7 of 22 edits.
+The expanded set detected 22 of 22. This covers the selected rules only.
+The unit suite also checks scaling, independent API denials and recovery through the public API.
 
 In Actions, run [Stress and measurement checks](../.github/workflows/qualification.yml)
 for one suite or all three short jobs on separate runners. Use [Soak](../.github/workflows/soak.yml)

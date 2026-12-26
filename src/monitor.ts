@@ -26,7 +26,7 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
   let pageMemory: MonitorUpdate['pageMemoryBytes'] = unavailable(
     includeMemory ? (pageMemoryAvailable() ? 'pending' : 'unsupported') : 'disabled',
   );
-  let visibilityEpoch = 0;
+  let memoryEpoch = 0;
   let inFlight = false;
   let nextMemory = 0;
   let timer: ReturnType<typeof setTimeout>;
@@ -60,21 +60,29 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
   }
 
   function sampleMemory() {
-    if (!includeMemory || !pageMemoryAvailable() || inFlight || clock() < nextMemory) return;
-    const epoch = visibilityEpoch;
+    if (!includeMemory) return;
+    if (!pageMemoryAvailable()) {
+      if (inFlight) memoryEpoch++;
+      inFlight = false;
+      pageMemory = unavailable('unsupported');
+      return;
+    }
+    if (pageMemory.status === 'unavailable' && pageMemory.reason === 'unsupported') pageMemory = unavailable('pending');
+    if (inFlight || clock() < nextMemory) return;
+    const epoch = memoryEpoch;
     inFlight = true;
     nextMemory = clock() + 30000;
     void Promise.resolve().then(() => {
-      if (active && epoch === visibilityEpoch) return perf.measureUserAgentSpecificMemory?.();
+      if (active && epoch === memoryEpoch) return perf.measureUserAgentSpecificMemory?.();
     }).then(result => {
-      if (!active || epoch !== visibilityEpoch) return;
+      if (!active || epoch !== memoryEpoch) return;
       pageMemory = result && Number.isSafeInteger(result.bytes) && result.bytes >= 0
         ? { status: 'estimated', value: result.bytes }
         : unavailable('failed');
     }, error => {
-      if (active && epoch === visibilityEpoch) pageMemory = unavailable(failure(error));
+      if (active && epoch === memoryEpoch) pageMemory = unavailable(failure(error));
     }).finally(() => {
-      if (epoch === visibilityEpoch) inFlight = false;
+      if (epoch === memoryEpoch) inFlight = false;
     });
   }
 
@@ -112,7 +120,7 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
   function reset() {
     // Pre-hide estimates can resolve after the page is restored from the history cache.
     if (document?.visibilityState === 'hidden') {
-      visibilityEpoch++;
+      memoryEpoch++;
       inFlight = false;
       if (includeMemory) pageMemory = unavailable(pageMemoryAvailable() ? 'pending' : 'unsupported');
     }

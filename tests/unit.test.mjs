@@ -160,3 +160,79 @@ test('fractional counts and unsafe byte totals are not exposed as valid observat
     assert.equal('value' in observation, false);
   }
 });
+
+test('scaling memory and storage inputs only scales the corresponding estimated bytes', async t => {
+  let factor = 1;
+  override(t, navigator, 'deviceMemory', { get: () => factor / 4 });
+  override(t, navigator, 'storage', { value: {
+    estimate: async () => ({ usage: 75 * factor, quota: 1024 * factor }),
+  } });
+  const base = await profiler.detectDevice();
+  for (factor of [1, 2, 4, 8, 16, 32]) {
+    const profile = await profiler.profileDevice({ maxTemporaryBytes: 0, gpu: false, storage: false });
+    const expected = structuredClone(base);
+    expected.approximateDeviceMemoryBytes = { status: 'estimated', value: factor * 2 ** 28 };
+    expected.storage.origin = { status: 'estimated', value: { usageBytes: 75 * factor, quotaBytes: 1024 * factor } };
+    assert.deepEqual(JSON.parse(JSON.stringify(profile.capabilities)), expected);
+  }
+});
+
+test('denying either storage method preserves the independent capability', async t => {
+  const full = { estimate: async () => ({ usage: 0, quota: 512 }), getDirectory() {} };
+  let storage = full;
+  override(t, navigator, 'storage', { get: () => storage });
+  const baseline = await profiler.detectDevice();
+  for (const key of ['getDirectory', 'estimate']) {
+    storage = Object.defineProperty({ ...full }, key, {
+      get() { throw new DOMException('Denied', 'SecurityError'); },
+    });
+    const expected = structuredClone(baseline);
+    if (key === 'getDirectory') expected.storage.opfsApi = false;
+    else {
+      expected.storage.estimateApi = false;
+      expected.storage.origin = { status: 'unavailable', reason: 'restricted' };
+    }
+    const result = await profiler.profileDevice({ storage: false });
+    assert.deepEqual(result.capabilities, expected, key);
+  }
+});
+
+test('removing and restoring the page-memory API invalidates stale estimates and resumes sampling', async t => {
+  let now = 0;
+  let measure = async () => ({ bytes: 42 });
+  override(t, performance, 'now', { value: () => now });
+  override(t, performance, 'measureUserAgentSpecificMemory', { get: () => measure });
+  const updates = [];
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const stop = profiler.monitorDevice(update => updates.push(update.pageMemoryBytes),
+    { intervalMs: 250, pageMemory: true });
+  t.after(stop);
+  const tick = async () => {
+    now += 250;
+    t.mock.timers.tick(250);
+    await new Promise(resolve => setImmediate(resolve));
+    return updates.at(-1);
+  };
+
+  const pending = { status: 'unavailable', reason: 'pending' };
+  const unsupported = { status: 'unavailable', reason: 'unsupported' };
+  assert.deepEqual(await tick(), pending);
+  assert.deepEqual(await tick(), { status: 'estimated', value: 42 });
+  measure = undefined;
+  assert.deepEqual(await tick(), unsupported);
+
+  // Restore, then revoke access while a second measurement is still unresolved.
+  const late = Promise.withResolvers();
+  measure = () => late.promise;
+  now += 30000;
+  assert.deepEqual(await tick(), pending);
+  measure = undefined;
+  assert.deepEqual(await tick(), unsupported);
+  late.resolve({ bytes: 99 });
+  await new Promise(resolve => setImmediate(resolve));
+  measure = async () => ({ bytes: 0 });
+  assert.deepEqual(await tick(), pending);
+  now += 30000;
+  assert.deepEqual(await tick(), pending);
+  assert.deepEqual(await tick(), { status: 'estimated', value: 0 });
+});
