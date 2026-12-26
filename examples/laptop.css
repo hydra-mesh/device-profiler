@@ -1,0 +1,23 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f0f5f5; color: #143036; font: 1rem/1.5 system-ui,sans-serif }
+main { width: min(45rem,94%); margin: 2rem auto }
+header,div { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap }
+header { justify-content: space-between }
+a,summary { color: #006650 }
+h1 { font-size: clamp(2.2rem,7vw,3rem); margin: 1rem 0 0; letter-spacing: -.05em }
+h2 { margin: 0; font-size: 1.3rem }
+p { color: #405c61; margin: .65rem 0 1rem }
+section { border: 1px solid #d5e0df; background: white; border-radius: 1.2rem; padding: clamp(1rem,4vw,2rem); margin: 1rem 0 }
+fieldset { border: none; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(15rem,100%),1fr)); gap: .85rem }
+.wide { grid-column: 1/-1 }
+select,input:not([type=checkbox]),button { display: block; font: inherit; border: 1px solid #8da7a4; background: white; color: inherit; padding: .65rem; border-radius: .6rem; width: 100%; margin-top: .3rem }
+button { width: auto; font-weight: 650; color: white; background: #006650; border-color: transparent; padding-inline: 1.3rem }
+button:enabled,summary { cursor: pointer }
+#stop { background: #933629 }
+button:disabled { background: #dae3e4; color: #526465 }
+progress, input { accent-color: #00765d }
+progress { width: 100%; margin: 1.2rem 0 .4rem }
+table { width: 100%; font-size: .92rem; border-collapse: collapse }
+td,th { text-align: right; padding: .6rem .1rem; border-bottom: 1px solid #d5e0df }
+td:first-child,th:first-child { text-align: left }
+pre { max-height: 24rem; overflow: auto }

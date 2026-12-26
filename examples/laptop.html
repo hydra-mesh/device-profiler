@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laptoptest · Device Profiler</title>
+  <link rel="stylesheet" href="./laptop.css">
+  <script type="module" src="./laptop.js"></script>
+</head>
+<body>
+<main>
+  <header><a href="./">← Device Profiler</a><small id="build"></small></header>
+  <h1>Laptoptest</h1>
+  <p>Sluit de lader aan, sluit zware apps en laat dit tabblad zichtbaar. We testen CPU, geheugen, WebGPU en lokale opslag. Stop bij overmatige warmte.</p>
+  <section>
+    <h2>Voor je start</h2>
+    <p>Controleer in Chrome via <code>chrome://gpu</code> of in Edge via <code>edge://gpu</code> de regel WebGPU en de actieve GPU. Laat de standaardinstellingen aan.</p>
+    <fieldset id="settings">
+      <label>WebGPU volgens je browser
+        <select id="diagnostic">
+          <option value="unchecked">Niet gecontroleerd</option>
+          <option value="hardware">Hardware accelerated</option>
+          <option value="software">Software only</option>
+          <option value="disabled">Uitgeschakeld of niet beschikbaar</option>
+        </select>
+      </label>
+      <label>Actieve GPU (optioneel)<input id="model" maxlength="100" placeholder="Bijv. Apple M3"></label>
+      <label class="wide"><input type="checkbox" id="browser"> Browser- en systeeminformatie (user-agent) meesturen in het bestand</label>
+      <label class="wide">Testduur<select id="rounds">
+        <option value="3">Snelle controle · 3 rondes</option>
+        <option value="30">Stresstest · 30 uitgebreide rondes</option>
+      </select></label>
+    </fieldset>
+    <p>Eerst één opwarmronde. Elke ronde krijgt maximaal 15 seconden. Als je van tabblad wisselt, stopt de test.</p>
+    <div><button id="start">Start test</button> <button id="stop" disabled>Stop</button></div>
+    <progress id="progress" value="0" max="4" aria-label="Voortgang"></progress>
+    <strong role="status" id="status">Klaar om te starten</strong>
+  </section>
+  <section>
+    <h2>Meetrapport</h2>
+    <p id="adapter">De browser kan software herkennen. Fysieke versnelling moet je apart controleren.</p>
+    <table>
+      <thead><tr><th>Test</th><th>Mediaan</th><th>Bruikbaar</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <p>De mediaan telt alleen volledige rondes met metingen zonder waarschuwingen voor die test. De JSON bevat ook de opwarming, afgebroken rondes, ontbrekende waarden en waarschuwingen.</p>
+    <button id="save" disabled>Download JSON</button>
+    <p>Alles blijft lokaal. Controleer het bestand voor je het deelt. Het bevat je invoer, tijdstippen, apparaatkenmerken en opslaggebruik van deze website.</p>
+    <details><summary>JSON bekijken</summary><pre id="preview"></pre></details>
+  </section>
+</main>
+</body>
+</html>
