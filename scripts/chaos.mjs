@@ -15,8 +15,13 @@ assert(Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff);
 assert(Number.isInteger(calls) && calls >= 3 && calls <= 10000);
 assert(Number.isInteger(tabs) && tabs >= 1 && tabs <= 50);
 const bundle = await readFile('dist/index.js');
-const browser = await chromium.launch({ args: ['--disable-webgpu'] });
-const report = { seed, calls, tabs, chromium: browser.version(), errors: [], passed: false };
+const rendererLimit = Number(process.env.CHAOS_RENDERER_LIMIT ?? 0);
+assert(Number.isInteger(rendererLimit) && rendererLimit >= 0 && rendererLimit <= 50);
+const args = ['--disable-webgpu'];
+if (rendererLimit) args.push('--renderer-process-limit=' + rendererLimit);
+console.log({ rendererLimit, tabs, calls, seed });
+const browser = await chromium.launch({ args });
+const report = { seed, calls, tabs, rendererLimit, chromium: browser.version(), errors: [], passed: false };
 const start = Date.now();
 const timeout = setTimeout(() => browser.close(), 120000);
 

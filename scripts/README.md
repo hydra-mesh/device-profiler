@@ -132,3 +132,11 @@ installs it on an Android 15 x86_64 emulator and forwards loopback via adb.
 It runs the same spike logic with bursts of 1, 100, 500, 1,000 and 10.
 The android-webview log must contain SPIKE_OK and the WebView user agent.
 This covers virtualized Android, not a physical phone or mobile GPU.
+
+Windows runner diagnostic: two default Chromium runs with 20 tabs hit the
+15 s recovery deadline in the CPU stage. The Windows Stress job requests
+a four-renderer process limit while keeping all 20 pages, deadlines, inputs
+and cleanup assertions unchanged. Chromium treats this as a soft limit.
+Run `npm run test:chaos -- --calls 1500 --tabs 20` without CHAOS_RENDERER_LIMIT
+for the original scenario. A controlled run alone cannot establish that
+unrestricted browser configurations recover on every machine.
