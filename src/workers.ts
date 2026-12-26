@@ -64,12 +64,17 @@ export async function memoryProbe(bytes: number, signal: AbortSignal) {
   return measured(await run<MemoryResult>({ kind: 'memory', bytes }, signal));
 }
 
-async function remove(root: FileSystemDirectoryHandle, name: string): Promise<boolean> {
-  // OPFS operations cannot be cancelled. Share the former 4 × 60 ms plus
-  // 120 ms backoff across attempts so a slow deletion is never issued twice.
-  const budget = deadline(360);
+async function remove(root: FileSystemDirectoryHandle, name: string, signal?: AbortSignal): Promise<boolean> {
+  // Native deletion cannot be cancelled. While the profile still has time,
+  // wait for its result. Bound cleanup after cancellation or a late create.
+  const active = signal && !signal.aborted;
+  const limit = new AbortController();
+  const budget = deadline(active ? 1500 : 360, limit.signal);
+  let grace: ReturnType<typeof setTimeout> | undefined;
+  const shorten = () => { grace = setTimeout(() => limit.abort(), 360); };
+  signal?.addEventListener('abort', shorten, { once: true });
   try {
-    for (const delay of [0, 20, 60, 150]) {
+    for (const delay of active ? [0, 50, 250, 650] : [0, 20, 60, 150]) {
       if (delay) {
         await new Promise<void>(resolve => {
           const done = () => {
@@ -93,6 +98,8 @@ async function remove(root: FileSystemDirectoryHandle, name: string): Promise<bo
     }
     return false;
   } finally {
+    signal?.removeEventListener('abort', shorten);
+    clearTimeout(grace);
     budget.close();
   }
 }
@@ -121,7 +128,7 @@ export async function storageProbe(bytes: number, signal: AbortSignal,
     result = await run<WorkerStorageResult>({ kind: 'storage', bytes, file }, signal);
   } finally {
     // Cleanup only owns a successfully opened file. Let probe errors reach attempt().
-    removed = await remove(root, name);
+    removed = await remove(root, name, signal);
     cleanup.status = removed ? 'removed' : 'failed';
   }
   return measured({ ...result, cleanup: removed ? 'removed' as const : 'failed' as const });

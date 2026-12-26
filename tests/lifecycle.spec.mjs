@@ -225,7 +225,7 @@ test('slow OPFS deletion stays single-flight and waits for confirmation', async 
       async removeEntry() {
         attempts++;
         peak = Math.max(peak, ++active);
-        await new Promise(resolve => setTimeout(resolve, 110));
+        await new Promise(resolve => setTimeout(resolve, 500));
         active--;
       },
     }) });

@@ -47,6 +47,22 @@ test('produces validated JSON, cleans up and can run repeatedly', async ({ page 
       constructor(...args) { super(...args); active.add(this); }
       terminate() { active.delete(this); super.terminate(); }
     };
+    const io = [];
+    // Preserve native promise identity and capture both cold starts and delayed closes.
+    for (const [proto, key] of [[globalThis.StorageManager?.prototype, 'estimate'],
+      [globalThis.FileSystemDirectoryHandle?.prototype, 'removeEntry']]) {
+      const native = proto?.[key];
+      if (!native) continue;
+      proto[key] = function (...args) {
+        const start = performance.now();
+        const entry = { key, outcome: 'pending' };
+        io.push(entry);
+        const request = native.apply(this, args);
+        const done = outcome => Object.assign(entry, { outcome, ms: Math.round(performance.now() - start) });
+        request.then(() => done('ok'), error => done(error.name));
+        return request;
+      };
+    }
     const baseline = await detectDevice();
     const first = await profileDevice({ timeBudgetMs: 12000 });
     const second = await profileDevice({ timeBudgetMs: 12000, gpu: false });
@@ -59,9 +75,13 @@ test('produces validated JSON, cleans up and can run repeatedly', async ({ page 
       rootError = error.name;
     }
     return [baseline, JSON.parse(JSON.stringify(first)), second, {
-      files, rootError, workers: active.size, urls: urls.size,
+      io, files, rootError, workers: active.size, urls: urls.size,
     }];
   }, moduleURL);
+  if (process.platform === 'win32' && info.project.name === 'firefox') {
+    console.log('WINDOWS_IO', JSON.stringify({ io: resources.io, files: resources.files.length,
+      origin: capabilities.storage.origin.reason, cleanup: [first.storageCleanup, second.storageCleanup] }));
+  }
   expect(capabilities.secureContext).toBe(true);
   expect(capabilities.wasm.available).toBe(true);
   expect(capabilities.wasm.threads).toBe(false);

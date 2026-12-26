@@ -3,7 +3,7 @@
 ## 0.2.0
 
 - Cooperating tabs serialize benchmark stages with Web Locks where available to reduce contention.
-- Wait for slow OPFS removal without launching duplicate deletions.
+- Allow cold storage detection up to 2.5 seconds and avoid duplicate OPFS deletions.
 
 - Monitor deliveries wait for returned promises. Rejections stop delivery and reach
   onError once. After a hidden interval CPU pressure waits for a new observation.

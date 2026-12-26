@@ -16,7 +16,8 @@ export type {
 
 /** Read browser capabilities without starting a benchmark. */
 export async function detectDevice(): Promise<Capabilities> {
-  const budget = deadline(1200);
+  // Allow cold storage initialization the same budget as a quick profile.
+  const budget = deadline(2500);
   try {
     return (await inspect(budget.signal)).capabilities;
   } finally {
