@@ -67,13 +67,13 @@ function capabilities(c, result) {
     ['memory', result.approximateDeviceMemoryBytes, 'estimated', 2 ** 30],
   ]) {
     if (c.denied === key) assert.equal(observation.reason, 'restricted', key);
-    else if (Number.isFinite(c[key]) && c[key] > 0 && Number.isFinite(c[key] * scale)) {
+    else if (typeof c[key] === 'number' && c[key] > 0 && Number.isSafeInteger(c[key] * scale)) {
       assert.deepEqual(observation, { status, value: c[key] * scale }, key);
     } else assert.deepEqual(observation, { status: 'unavailable', reason: 'unsupported' }, key);
   }
   assert.deepEqual(result.webgpu, { status: 'unavailable', reason: reason[c.adapter ?? 'absent'] }, 'webgpu');
-  const valid = c.denied !== 'storage' && Number.isFinite(c.usage) && c.usage >= 0 &&
-    Number.isFinite(c.quota) && c.quota > 0;
+  const valid = c.denied !== 'storage' && Number.isSafeInteger(c.usage) && c.usage >= 0 &&
+    Number.isSafeInteger(c.quota) && c.quota > 0;
   assert.deepEqual(result.storage.origin, valid
     ? { status: 'estimated', value: { usageBytes: c.usage, quotaBytes: c.quota } }
     : { status: 'unavailable', reason: 'restricted' }, 'quota');

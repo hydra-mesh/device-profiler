@@ -69,7 +69,7 @@ test('produces validated JSON, cleans up and can run repeatedly', async ({ page 
   for (const profile of [first, second]) {
     expect(profile.status).toBe('complete');
     expect(profile.schemaVersion).toBe(1);
-    expect(profile.benchmarkVersion).toBe(1);
+    expect(profile.benchmarkVersion).toBe(2);
     expect(Date.parse(profile.startedAt)).toBeGreaterThan(0);
     expect(profile.durationMs).toBeGreaterThan(0);
     expect(profile.cpu.status).toBe('measured');
@@ -341,10 +341,12 @@ test('worker clocks preserve usable samples and explain missing rates', async ({
       URL.createObjectURL = blob => create(new Blob([clock, blob], { type: blob.type }));
       return JSON.parse(JSON.stringify(await profileDevice({ gpu: false, storage: false, timeBudgetMs: 12000 })));
     }
-    // CPU setup, warmup, then three timed batches lasting 0, 2 and 4 ms.
-    const mixed = await run([0, 0, 0, 5, 5, 5, 5, 7, 7, 11], 5);
+    // CPU setup, warmup plus confirmation, then three timed batches lasting 0, 2 and 4 ms.
+    const mixed = await run([0, 0, 0, 5, 5, 10, 10, 10, 10, 12, 12, 16], 5);
+    // A cold 12 ms batch followed by zero ticks must trigger recalibration.
+    const cold = await run([0, 0, 0, 12, 12, 12, 12, 17, 17, 22, 22, 27, 27, 32, 32, 37], 5);
     const frozen = await run([]);
-    return { mixed, frozen };
+    return { mixed, frozen, cold };
   }, moduleURL);
   const missing = { status: 'unavailable', reason: 'timer-resolution' };
   const { mixed, frozen } = profiles;
@@ -356,6 +358,7 @@ test('worker clocks preserve usable samples and explain missing rates', async ({
   checkSeries(mixed.cpu.value.wasmScalar, 'elements/s');
   if (mixed.capabilities.wasm.simd) checkSeries(mixed.cpu.value.wasmSimd, 'elements/s');
   checkSeries(mixed.memory.value.touch, 'bytes/s');
+  expect(profiles.cold.cpu.value.javascript.value.samples).toEqual(Array(3).fill(4096 * 128 * 1000 / 5));
   expect(frozen.status).toBe('complete');
   expect(frozen.cpu.value.javascript).toEqual(missing);
   expect(frozen.cpu.value.wasmScalar).toEqual(missing);
@@ -372,7 +375,7 @@ test('rates report dropped ticks, sub-millisecond intervals and outliers', async
     // The setup and warmup ticks fix JS at 16 rounds of 4096 elements.
     for (const ticks of [[10, 10, 10, 20, 20, 20], [10, 10.5, 11, 11.5, 12, 12.5],
       [10, 15, 15, 115, 115, 120], [10, 15, 15, 20, 20, 25]]) {
-      const prefix = `const times = ${JSON.stringify([0, 0, 0, 10, ...ticks])};
+      const prefix = `const times = ${JSON.stringify([0, 0, 0, 5, 5, 10, ...ticks])};
         let now = 120; performance.now = () => times.shift() ?? (now += 5);\n`;
       URL.createObjectURL = blob => create(new Blob([prefix, blob], { type: blob.type }));
       const p = await profileDevice({ gpu: false, storage: false, timeBudgetMs: 12000 });

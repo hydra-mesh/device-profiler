@@ -66,7 +66,7 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
       if (active) return perf.measureUserAgentSpecificMemory?.();
     }).then(result => {
       if (!active) return;
-      pageMemory = result && Number.isFinite(result.bytes) && result.bytes >= 0
+      pageMemory = result && Number.isSafeInteger(result.bytes) && result.bytes >= 0
         ? { status: 'estimated', value: result.bytes }
         : unavailable('failed');
     }, error => {

@@ -112,3 +112,24 @@ test('late OPFS creation is removed once after cancellation', async ({ page }) =
   expect(result.before).toBe(0);
   expect(result.removed).toEqual([result.created]);
 });
+
+test('abort during worker result delivery releases the worker and URL once', async ({ page }) => {
+  await page.goto('/tests/');
+  const result = await page.evaluate(async () => {
+    const { profileDevice } = await import('/dist/index.js');
+    const controller = new AbortController();
+    const revoke = URL.revokeObjectURL.bind(URL);
+    let terminated = 0, revoked = 0;
+    URL.revokeObjectURL = url => { revoked++; revoke(url); };
+    globalThis.Worker = class extends Worker {
+      constructor(...args) {
+        super(...args);
+        this.addEventListener('message', () => controller.abort(), { once: true });
+      }
+      terminate() { terminated++; super.terminate(); }
+    };
+    const p = await profileDevice({ signal: controller.signal, gpu: false, storage: false, timeBudgetMs: 12000 });
+    return { status: p.status, cpu: p.cpu.reason, terminated, revoked };
+  });
+  expect(result).toEqual({ status: 'cancelled', cpu: 'cancelled', terminated: 1, revoked: 1 });
+});

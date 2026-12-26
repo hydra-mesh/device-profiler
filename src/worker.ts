@@ -18,24 +18,26 @@ interface SyncFile {
   close(): void;
 }
 
+/** Confirm calibration after a cold batch so startup cost cannot set the timed workload alone. */
 function sampled(
   run: (rounds: number) => void, unitsPerRound: number, unit: SampleSeries['unit'], maxRounds: number,
 ): Observation<SampleSeries> {
   let rounds = Math.min(16, maxRounds);
-  for (;;) {
+  const timeBatch = () => {
     const start = performance.now();
     run(rounds);
-    const elapsed = performance.now() - start;
-    if (elapsed >= 4 || rounds === maxRounds) break;
+    return performance.now() - start;
+  };
+  for (;;) {
+    let elapsed = timeBatch();
+    if (rounds === maxRounds) break;
+    if (elapsed >= 4) elapsed = timeBatch();
+    if (!Number.isFinite(elapsed)) return unavailable('timer-resolution');
+    if (elapsed >= 4) break;
     const growth = Math.min(8, Math.max(2, Math.ceil(6 / Math.max(elapsed, 0.1))));
     rounds = Math.min(maxRounds, rounds * growth);
   }
-  const intervals = [];
-  for (let sample = 0; sample < 3; sample++) {
-    const start = performance.now();
-    run(rounds);
-    intervals.push(performance.now() - start);
-  }
+  const intervals = [timeBatch(), timeBatch(), timeBatch()];
   return series(unit, unitsPerRound * rounds, intervals);
 }
 

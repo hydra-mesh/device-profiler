@@ -12,9 +12,16 @@ function run<T>(job: Job, signal: AbortSignal): Promise<T> {
   const url = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
   return new Promise((resolve, reject) => {
     let worker: Worker | undefined;
+    let closed = false;
+    // A listener can abort during delivery of the very same worker message.
     function close() {
+      if (closed) return;
+      closed = true;
       signal.removeEventListener('abort', abort);
-      worker?.terminate();
+      if (worker) {
+        worker.onmessage = worker.onerror = worker.onmessageerror = null;
+        worker.terminate();
+      }
       URL.revokeObjectURL(url);
     }
     function abort() {

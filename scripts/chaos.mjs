@@ -38,12 +38,14 @@ try {
       return url;
     };
     URL.revokeObjectURL = url => {
-      if (urls.delete(url)) stats.revoked++;
+      urls.delete(url);
+      stats.revoked++;
       revoke(url);
     };
     globalThis.Worker = class extends Worker {
       constructor(...args) {
         super(...args);
+        this.addEventListener('message', () => globalThis.beforeResult?.(), { once: true });
         stats.created++;
         workers.add(this);
         stats.peak = Math.max(stats.peak, workers.size);
@@ -53,7 +55,8 @@ try {
         super.postMessage(...args);
       }
       terminate() {
-        if (workers.delete(this)) stats.terminated++;
+        workers.delete(this);
+        stats.terminated++;
         super.terminate();
       }
     };
@@ -111,6 +114,39 @@ try {
     }
     return { counts, lateProgress: late.length, ...globalThis.resources() };
   }, { calls, seed });
+
+  // Abort during native message delivery, before the profiler receives the result.
+  report.race = await first.evaluate(async () => {
+    const { profileDevice, monitorDevice } = await import('/index.js');
+    const before = resources();
+    const progress = [];
+    let updates = 0;
+    const stop = monitorDevice(() => updates++, { intervalMs: 250 });
+    try {
+      for (const stage of ['cpu', 'memory', 'storage']) {
+        const controller = new AbortController();
+        const result = await profileDevice({
+          gpu: false, signal: controller.signal, timeBudgetMs: 15000,
+          onProgress(name) {
+            progress.push(name);
+            globalThis.beforeResult = name === stage ? () => controller.abort() : undefined;
+          },
+        });
+        if (result.status !== 'cancelled' || result[stage].reason !== 'cancelled' || progress.at(-1) !== stage) {
+          throw Error(JSON.stringify({ stage, progress, result }));
+        }
+      }
+    } finally {
+      globalThis.beforeResult = undefined;
+      stop();
+    }
+    const after = resources();
+    return { progress, updates, created: after.created - before.created,
+      terminated: after.terminated - before.terminated, revoked: after.revoked - before.revoked };
+  });
+  assert.equal(report.race.created, 6);
+  assert.equal(report.race.terminated, report.race.created);
+  assert.equal(report.race.revoked, report.race.created);
 
   const pages = [first, ...await Promise.all(Array.from({ length: tabs - 1 }, async () => {
     const page = await context.newPage();

@@ -73,7 +73,7 @@ export async function profileDevice(options: ProfileOptions = {}): Promise<Devic
       storageProbe(Math.floor(Math.min(maxTemporaryBytes / 2, MiB, 256 * KiB * (mode === 'extended' ? 4 : 1))), signal));
 
     return {
-      schemaVersion: 1, benchmarkVersion: 1, startedAt, durationMs: performance.now() - start,
+      schemaVersion: 1, benchmarkVersion: 2, startedAt, durationMs: performance.now() - start,
       status: signal.aborted ? signal.reason as 'cancelled' | 'deadline' : 'complete',
       mode, timeBudgetMs, maxTemporaryBytes, capabilities, cpu, memory, gpu, storage,
     };

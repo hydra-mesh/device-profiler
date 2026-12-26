@@ -84,7 +84,7 @@ export interface ProfileOptions {
 
 export interface DeviceProfile {
   schemaVersion: 1;
-  benchmarkVersion: 1;
+  benchmarkVersion: 2;
   startedAt: string;
   durationMs: number;
   status: 'complete' | 'cancelled' | 'deadline';

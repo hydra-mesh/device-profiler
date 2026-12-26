@@ -32,12 +32,13 @@
     "build:example": "node scripts/example.mjs",
     "serve:example": "node scripts/serve.mjs site 3000",
     "test": "npm run build && npm run test:unit && npm run test:browser && npm run test:package",
-    "test:unit": "node --test tests/unit.test.mjs",
+    "test:unit": "node --test tests/unit.test.mjs tests/statistics.test.mjs",
     "test:browser": "playwright test",
     "test:package": "node scripts/check-package.mjs",
     "test:fuzz": "node scripts/fuzz.mjs",
     "test:soak": "node scripts/soak.mjs",
-    "test:chaos": "node scripts/chaos.mjs"
+    "test:chaos": "node scripts/chaos.mjs",
+    "test:accuracy": "node scripts/accuracy.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

@@ -119,14 +119,6 @@ Zero estimated usage is valid. An unavailable observation has no value. A missin
 
 Speed observations include raw positive samples, units, median, minimum, and maximum. Missing samples can reflect timer coarsening. Results characterize these specific workloads. Browser APIs do not expose trustworthy system-wide CPU utilization, free RAM, VRAM capacity, or physical disk bandwidth.
 
-## Browser coverage and constraints
-
-The [test plan and repeated cancellation measurements](tests/README.md) cover recovery and physical verification. The [test suite](tests/) exercises Playwright Chromium with WebGPU disabled and with SwiftShader, Firefox, and WebKit. [Implementation notes](docs/IMPLEMENTATION-NOTES.md) describe the verified coverage and setup. SwiftShader is a CPU software renderer. Playwright WebKit coverage is distinct from shipping Safari and does not establish physical GPU coverage.
-
-Use HTTPS or loopback for WebGPU and OPFS. Origin policy, private browsing, or browser settings may limit availability. Worker-based probes require `worker-src blob:` under a restrictive Content Security Policy. WASM execution can require `'wasm-unsafe-eval'`. Other measurements still resolve when an API is restricted. Cleanup normally completes before the profile resolves, with retries for transient OPFS lock release. Browser shutdown can interrupt cleanup.
-
-See the [research report](docs/RESEARCH.md) for alternatives, benchmark comparisons, and reproduction commands.
-
 ### Timing warnings
 
 Inspect `rate.value.warnings` on measured rates. Older profiles may lack this field.
@@ -134,3 +126,15 @@ An `incomplete` series lost one or more intervals, `short-interval` means a posi
 batch took under 1 ms, and `high-spread` means the highest rate exceeded twice the
 lowest. Keep the samples for diagnosis and repeat before using such a rate for
 scheduling. An empty list cannot rule out timer rounding or systematic bias.
+
+Benchmark version 2 confirms the CPU and memory batch size after warmup. Keep
+version 1 and version 2 measurements separate. See the [stress suites](scripts/README.md)
+for replay, statistical checks and long-running tests.
+
+## Browser coverage and constraints
+
+The [test plan and repeated cancellation measurements](tests/README.md) cover recovery and physical verification. The [test suite](tests/) exercises Playwright Chromium with WebGPU disabled and with SwiftShader, Firefox, and WebKit. [Implementation notes](docs/IMPLEMENTATION-NOTES.md) describe the verified coverage and setup. SwiftShader is a CPU software renderer. Playwright WebKit coverage is distinct from shipping Safari and does not establish physical GPU coverage.
+
+Use HTTPS or loopback for WebGPU and OPFS. Origin policy, private browsing, or browser settings may limit availability. Worker-based probes require `worker-src blob:` under a restrictive Content Security Policy. WASM execution can require `'wasm-unsafe-eval'`. Other measurements still resolve when an API is restricted. Cleanup normally completes before the profile resolves, with retries for transient OPFS lock release. Browser shutdown can interrupt cleanup.
+
+See the [research report](docs/RESEARCH.md) for alternatives, benchmark comparisons, and reproduction commands.

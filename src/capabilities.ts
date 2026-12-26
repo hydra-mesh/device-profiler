@@ -31,7 +31,7 @@ export function pageMemoryAvailable(): boolean {
 function numberObservation(read: () => unknown, status: 'reported' | 'estimated', scale = 1): Observation<number> {
   try {
     const value = read();
-    return typeof value === 'number' && Number.isFinite(value * scale) && value > 0
+    return typeof value === 'number' && Number.isSafeInteger(value * scale) && value > 0
       ? { status, value: value * scale }
       : unavailable('unsupported');
   } catch (error) {
@@ -69,7 +69,7 @@ async function inspectStorage(nav: Navigator | undefined, signal: AbortSignal): 
       if (!storage || !estimateApi) return unavailable('unsupported');
       const { usage, quota } = await abortable(storage.estimate(), signal);
       if (typeof usage !== 'number' || typeof quota !== 'number' ||
-          !Number.isFinite(usage) || !Number.isFinite(quota) || usage < 0 || quota <= 0) {
+          !Number.isSafeInteger(usage) || !Number.isSafeInteger(quota) || usage < 0 || quota <= 0) {
         return unavailable('restricted');
       }
       return { status: 'estimated', value: { usageBytes: usage, quotaBytes: quota } };

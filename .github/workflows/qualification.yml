@@ -1,0 +1,47 @@
+name: Stress and measurement checks
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        type: choice
+        options: [all, fuzz, chaos, accuracy]
+        default: all
+        required: true
+      seed:
+        type: number
+        default: 1701
+        required: true
+permissions:
+  contents: read
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(inputs.suite == 'all' && '["fuzz","chaos","accuracy"]' || format('["{0}"]', inputs.suite)) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - if: matrix.suite == 'accuracy'
+        run: npx playwright install --with-deps chromium firefox webkit
+      - if: matrix.suite == 'chaos'
+        run: npx playwright install --with-deps chromium
+      - if: matrix.suite != 'accuracy'
+        env:
+          SEED: ${{ inputs.seed }}
+          SUITE: ${{ matrix.suite }}
+        run: npm run "test:$SUITE" -- --seed "$SEED"
+      - if: matrix.suite == 'accuracy'
+        run: npm run test:accuracy
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.suite }}-${{ github.sha }}
+          path: reports/*.json
+          if-no-files-found: error

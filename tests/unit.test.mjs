@@ -149,3 +149,14 @@ test('a missing page-memory sample replaces the previous estimate', async t => {
   assert.deepEqual(updates[1].pageMemoryBytes, { status: 'estimated', value: 0 });
   assert.deepEqual(updates[2].pageMemoryBytes, { status: 'unavailable', reason: 'failed' });
 });
+
+test('fractional counts and unsafe byte totals are not exposed as valid observations', async t => {
+  override(t, navigator, 'hardwareConcurrency', { value: 0.9 });
+  override(t, navigator, 'deviceMemory', { value: 0.9 });
+  override(t, navigator, 'storage', { value: { estimate: async () => ({ usage: 1.5, quota: Number.MAX_VALUE }) } });
+  const result = await profiler.detectDevice();
+  for (const observation of [result.logicalProcessors, result.approximateDeviceMemoryBytes, result.storage.origin]) {
+    assert.equal(observation.status, 'unavailable');
+    assert.equal('value' in observation, false);
+  }
+});
