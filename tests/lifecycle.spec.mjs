@@ -212,3 +212,25 @@ test('denied web locks fall back to the local queue', async ({ page }) => {
     return (await profileDevice({ storage: false, gpu: false })).cpu.status;
   })).toBe('measured');
 });
+
+test('slow OPFS deletion stays single-flight and waits for confirmation', async ({page}) => {
+  await page.goto('/tests/');
+  const result = await page.evaluate(async () => {
+    const { profileDevice } = await import('/dist/index.js');
+    let attempts = 0;
+    let active = 0;
+    let peak = 0;
+    Object.defineProperty(navigator.storage, 'getDirectory', { value: async () => ({
+      async getFileHandle() { return { uncloneable() {} }; },
+      async removeEntry() {
+        attempts++;
+        peak = Math.max(peak, ++active);
+        await new Promise(resolve => setTimeout(resolve, 110));
+        active--;
+      },
+    }) });
+    const p = await profileDevice({ gpu: false, timeBudgetMs: 12000 });
+    return { attempts, active, peak, cleanup: p.storageCleanup, storage: p.storage.status };
+  });
+  expect(result).toEqual({ attempts: 1, active: 0, peak: 1, cleanup: 'removed', storage: 'unavailable' });
+});

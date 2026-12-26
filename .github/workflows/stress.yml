@@ -41,6 +41,11 @@ jobs:
             cp reports/chaos.json "reports/chaos-$seed.json"
           done
       - run: npm run test:soak -- 200
+      - name: Repeat Firefox file cleanup on Windows
+        if: runner.os == 'Windows'
+        run: |
+          npx playwright install firefox
+          npx playwright test tests/browser.spec.mjs --project firefox --repeat-each 10 -g "produces validated JSON"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

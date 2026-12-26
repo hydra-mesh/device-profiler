@@ -65,20 +65,36 @@ export async function memoryProbe(bytes: number, signal: AbortSignal) {
 }
 
 async function remove(root: FileSystemDirectoryHandle, name: string): Promise<boolean> {
-  // A terminated worker's file lock can take a turn to release.
-  for (const delay of [0, 10, 30, 80]) {
-    if (delay) await new Promise(resolve => setTimeout(resolve, delay));
-    const budget = deadline(60);
-    try {
-      await abortable(root.removeEntry(name), budget.signal);
-      return true;
-    } catch (error) {
-      if ((error as Error)?.name === 'NotFoundError') return true;
-    } finally {
-      budget.close();
+  // OPFS operations cannot be cancelled. Share the former 4 × 60 ms plus
+  // 120 ms backoff across attempts so a slow deletion is never issued twice.
+  const budget = deadline(360);
+  try {
+    for (const delay of [0, 20, 60, 150]) {
+      if (delay) {
+        await new Promise<void>(resolve => {
+          const done = () => {
+            clearTimeout(timer);
+            budget.signal.removeEventListener('abort', done);
+            resolve();
+          };
+          const timer = setTimeout(done, delay);
+          budget.signal.addEventListener('abort', done, { once: true });
+        });
+      }
+      if (budget.signal.aborted) return false;
+      try {
+        await abortable(root.removeEntry(name), budget.signal);
+        return true;
+      } catch (error) {
+        if ((error as Error)?.name === 'NotFoundError') return true;
+        if (budget.signal.aborted) return false;
+        // A terminated worker's file lock can take time to release.
+      }
     }
+    return false;
+  } finally {
+    budget.close();
   }
-  return false;
 }
 
 export async function storageProbe(bytes: number, signal: AbortSignal,
