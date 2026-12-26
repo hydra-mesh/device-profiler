@@ -24,7 +24,16 @@ export async function detectDevice(): Promise<Capabilities> {
   }
 }
 
-let profileTail = Promise.resolve();
+// Separate bundles in one realm must not benchmark against each other.
+const queueKey = Symbol.for('@hydra-mesh/device-profiler/queue/v1');
+const realm = globalThis as typeof globalThis & { [queueKey]?: { tail: Promise<void> } };
+const localQueue = { tail: Promise.resolve() };
+function queue() {
+  if (realm[queueKey]) return realm[queueKey];
+  if (!Object.isExtensible(realm)) return localQueue;
+  Object.defineProperty(realm, queueKey, { value: localQueue });
+  return localQueue;
+}
 
 /** Serialize benchmark stages and retain completed observations on cancellation. */
 export async function profileDevice(options: ProfileOptions = {}): Promise<DeviceProfile> {
@@ -44,7 +53,7 @@ export async function profileDevice(options: ProfileOptions = {}): Promise<Devic
   const budget = deadline(timeBudgetMs, parent);
   const { signal } = budget;
   const progress = (stage: ProfileStage) => {
-    try { onProgress?.(stage); } catch { /* User callbacks must not interrupt cleanup. */ }
+    try { void Promise.resolve(onProgress?.(stage)).catch(() => {}); } catch { /* User callbacks must not interrupt cleanup. */ }
   };
   async function stage<T>(name: ProfileStage, work: () => Promise<Observation<T>>) {
     return attempt(signal, () => {
@@ -58,10 +67,11 @@ export async function profileDevice(options: ProfileOptions = {}): Promise<Devic
   const visibility = () => {
     if (doc?.visibilityState === 'hidden') budget.background();
   };
-  const preceding = profileTail;
+  const shared = queue();
+  const preceding = shared.tail;
   let release!: () => void;
   const held = new Promise<void>(resolve => { release = resolve; });
-  profileTail = preceding.then(() => held);
+  shared.tail = preceding.then(() => held);
   try {
     if (!signal.aborted) progress('detect');
     const { capabilities, adapter } = await inspect(signal);
@@ -77,13 +87,14 @@ export async function profileDevice(options: ProfileOptions = {}): Promise<Devic
       if (!adapter) return unavailable(capabilities.webgpu.status === 'unavailable' ? capabilities.webgpu.reason : 'no-adapter');
       return gpuProbe(adapter, maxTemporaryBytes, signal);
     });
+    const cleanup: { status: NonNullable<DeviceProfile['storageCleanup']> } = { status: 'not-needed' };
     const storage = !enableStorage ? unavailable('disabled') : await stage('storage', () =>
-      storageProbe(Math.floor(Math.min(maxTemporaryBytes / 2, MiB, 256 * KiB * (mode === 'extended' ? 4 : 1))), signal));
+      storageProbe(Math.floor(Math.min(maxTemporaryBytes / 2, MiB, 256 * KiB * (mode === 'extended' ? 4 : 1))), signal, cleanup));
 
     return {
       schemaVersion: 1, benchmarkVersion: 2, startedAt, durationMs: performance.now() - start,
       status: signal.reason === 'cancelled' || signal.reason === 'deadline' ? signal.reason : 'complete',
-      mode, timeBudgetMs, maxTemporaryBytes, capabilities, cpu, memory, gpu, storage,
+      mode, timeBudgetMs, maxTemporaryBytes, capabilities, cpu, memory, gpu, storage, storageCleanup: cleanup.status,
     };
   } finally {
     release();

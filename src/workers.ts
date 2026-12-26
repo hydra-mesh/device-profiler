@@ -1,6 +1,6 @@
 import workerSource from 'profiler-worker-source';
 import { abortable, assertActive, deadline, KiB, measured, unavailable } from './common.js';
-import type { CpuResult, MemoryResult, StorageResult, UnavailableReason } from './types.js';
+import type { DeviceProfile, CpuResult, MemoryResult, StorageResult, UnavailableReason } from './types.js';
 import type { Job, WorkerStorageResult } from './worker.js';
 import { browserNavigator } from './capabilities.js';
 
@@ -81,7 +81,8 @@ async function remove(root: FileSystemDirectoryHandle, name: string): Promise<bo
   return false;
 }
 
-export async function storageProbe(bytes: number, signal: AbortSignal) {
+export async function storageProbe(bytes: number, signal: AbortSignal,
+  cleanup: { status: NonNullable<DeviceProfile['storageCleanup']> }) {
   if (bytes < KiB) return unavailable<StorageResult>('budget-too-small');
   const storage = browserNavigator()?.storage;
   if (typeof storage?.getDirectory !== 'function' || typeof Worker !== 'function') {
@@ -93,7 +94,11 @@ export async function storageProbe(bytes: number, signal: AbortSignal) {
   const name = `device-profiler-${suffix}.tmp`;
   // A pending create can outlive cancellation. Its late completion still owns removal.
   const creation = root.getFileHandle(name, { create: true });
-  const file = await abortable(creation, signal, () => { void remove(root, name); });
+  cleanup.status = 'pending';
+  const file = await abortable(creation, signal, () => { void remove(root, name); }).catch(error => {
+    if (!signal.aborted) cleanup.status = 'not-needed';
+    throw error;
+  });
   let result: WorkerStorageResult;
   let removed: boolean;
   try {
@@ -101,6 +106,7 @@ export async function storageProbe(bytes: number, signal: AbortSignal) {
   } finally {
     // Cleanup only owns a successfully opened file. Let probe errors reach attempt().
     removed = await remove(root, name);
+    cleanup.status = removed ? 'removed' : 'failed';
   }
   return measured({ ...result, cleanup: removed ? 'removed' as const : 'failed' as const });
 }

@@ -113,3 +113,22 @@ cancellations, 484 deadlines and 19 FIFO completions. All 20 tabs recovered.
 Aborting inside the worker message event for CPU, memory and storage initially
 caused nine termination and URL revocation calls for six workers. The repaired
 run recorded six of each and no residual files, workers or URLs.
+
+## Spike and device stress
+
+Run `npm run test:spike` after building. Two module URLs share one active
+Chromium worker while bursts of 1, 100, 1,000, 5,000, 10, 5,000 and 1 queued
+calls are cancelled. Each burst must recover with measured CPU and memory,
+one peak worker and no outstanding worker or blob URL. See reports/spike.json.
+
+Dispatch [Stress](../.github/workflows/stress.yml) on main for Linux, Windows
+and Apple Silicon (Node must report arm64). Each runs 500,000 generated inputs,
+the spike suite, 1,500 queued contenders with 20 recovery tabs and 200 soak
+cycles. Download stress-* artifacts for seeds, timings and resource counts.
+For a longer soak use the separate Soak workflow.
+
+The Android job builds a disposable test-only WebView host with SDK 35,
+installs it on an Android 15 x86_64 emulator and forwards loopback via adb.
+It runs the same spike logic with bursts of 1, 100, 500, 1,000 and 10.
+The android-webview log must contain SPIKE_OK and the WebView user agent.
+This covers virtualized Android, not a physical phone or mobile GPU.

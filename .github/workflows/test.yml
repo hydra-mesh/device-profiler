@@ -2,6 +2,7 @@ name: Test
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -12,8 +13,8 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: 24
           cache: npm
@@ -32,3 +33,74 @@ jobs:
         run: npm run test:browser -- --project chromium-cpu --project firefox --project webkit
       - if: runner.os != 'Linux'
         run: npm run test:package
+      - if: runner.os == 'Linux'
+        run: |
+          npm audit --audit-level=high
+          npx publint --strict
+          npm run test:mutation
+          npm run test:fuzz -- --cases 10000
+          cd reports/distribution
+          sha256sum *.tgz > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: distribution
+          path: reports/distribution
+          if-no-files-found: error
+      - if: runner.os == 'Linux' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: site
+  release:
+    needs: browser
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: distribution
+          path: release
+      - name: Publish the tested tarball once at the verified main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' package.json)
+          tag="v$version"
+          test "$(git log -1 --format=%s)" = "Release $tag"
+          awk -v version="$version" '/^## / { if (capture) exit; capture = ($2 == version); next } capture' CHANGELOG.md > notes.md
+          grep -q '[[:alnum:]]' notes.md
+          (cd release && sha256sum --check SHA256SUMS)
+          package="release/hydra-mesh-device-profiler-$version.tgz"
+          test "$(tar -xOf "$package" package/package.json | jq -r .version)" = "$version"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq 'length')" = 0
+          gh release create "$tag" "$package" release/SHA256SUMS --target "$GITHUB_SHA" --notes-file notes.md --title "Device Profiler $tag"
+  deploy:
+    needs: [browser, release]
+    if: >-
+      !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      needs.browser.result == 'success' && (needs.release.result == 'success' || needs.release.result == 'skipped')
+    concurrency: device-profiler-pages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" >> "$GITHUB_OUTPUT"
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        if: steps.head.outputs.sha == github.sha
+        id: deployment

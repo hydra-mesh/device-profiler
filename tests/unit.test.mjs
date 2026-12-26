@@ -236,3 +236,70 @@ test('removing and restoring the page-memory API invalidates stale estimates and
   assert.deepEqual(await tick(), pending);
   assert.deepEqual(await tick(), { status: 'estimated', value: 0 });
 });
+
+test('async monitor callbacks do not overlap and a rejection stops delivery exactly once', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const task = Promise.withResolvers();
+  let calls = 0;
+  const errors = [];
+  const stop = profiler.monitorDevice(async () => { calls++; await task.promise; }, {
+    intervalMs: 250, onError: async e => { errors.push(e); throw Error('secondary'); },
+  });
+  t.after(stop);
+  t.mock.timers.tick(1000);
+  assert.equal(calls, 1);
+  task.reject('offline');
+  await new Promise(resolve => setImmediate(resolve));
+  t.mock.timers.tick(1000);
+  assert.deepEqual(errors, ['offline']);
+  assert.equal(calls, 1);
+});
+
+test('stop ignores late rejections and rejected progress never interrupts a profile', async () => {
+  const started = Promise.withResolvers();
+  const task = Promise.withResolvers();
+  let errors = 0;
+  const stop = profiler.monitorDevice(() => { started.resolve(); return task.promise; },
+    { intervalMs: 250, onError: () => errors++ });
+  await started.promise;
+  stop();
+  task.reject('late');
+  const profile = await profiler.profileDevice({ storage: false, onProgress: async () => { throw Error('offline'); } });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(errors, 0);
+  assert.equal(profile.storageCleanup, 'not-needed');
+  assert.equal(profile.status, 'complete');
+});
+
+test('resuming waits for fresh pressure and ignores pre-hide observers', async t => {
+  const doc = Object.assign(new EventTarget(), { visibilityState: 'visible' });
+  override(t, globalThis, 'document', { value: doc });
+  const callbacks = [];
+  override(t, globalThis, 'PressureObserver', { value: class {
+    constructor(fn) { callbacks.push(fn); }
+    observe() {}
+    disconnect() {}
+  } });
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const values = [];
+  const stop = profiler.monitorDevice(v => values.push(v.cpuPressure), { intervalMs: 250 });
+  t.after(stop);
+  const tick = async () => {
+    t.mock.timers.tick(250);
+    await new Promise(resolve => setImmediate(resolve));
+  };
+  callbacks[0]([{ state: 'critical' }]);
+  await tick();
+  for (const state of ['hidden', 'visible']) {
+    doc.visibilityState = state;
+    doc.dispatchEvent(new Event('visibilitychange'));
+    callbacks[0]([{ state: 'serious' }]);
+    await tick();
+  }
+  callbacks[1]([{ state: 'fair' }]);
+  await tick();
+  assert.deepEqual(values, [
+    { status: 'reported', value: 'critical' }, { status: 'unavailable', reason: 'background' },
+    { status: 'unavailable', reason: 'pending' }, { status: 'reported', value: 'fair' },
+  ]);
+});

@@ -32,31 +32,36 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
   let timer: ReturnType<typeof setTimeout>;
   const clock = () => perf?.now() ?? Date.now();
 
-  // A faulty observer must not prevent timer and listener cleanup.
-  function disconnect() {
-    try { observer?.disconnect(); } catch { /* Best effort after a native failure. */ }
+  let delivering = false;
+  function disconnect(target = observer) {
+    try { target?.disconnect(); } catch { /* Best effort after a native failure. */ }
   }
 
-  try {
-    const Observer = (globalThis as typeof globalThis & { PressureObserver?: ObserverConstructor }).PressureObserver;
-    if (Observer) {
+  // Give every visible interval its own observer. Discard old callbacks and registrations.
+  function watchPressure() {
+    if (document?.visibilityState === 'hidden') return;
+    try {
+      const Observer = (globalThis as typeof globalThis & { PressureObserver?: ObserverConstructor }).PressureObserver;
+      if (!Observer) { pressure = unavailable('unsupported'); return; }
       pressure = unavailable('pending');
-      observer = new Observer(records => {
+      const current = new Observer(records => {
         const state = records.at(-1)?.state;
-        if (active && (state === 'nominal' || state === 'fair' || state === 'serious' || state === 'critical')) {
+        if (active && observer === current &&
+            (state === 'nominal' || state === 'fair' || state === 'serious' || state === 'critical')) {
           pressure = { status: 'reported', value: state };
         }
       });
-      void Promise.resolve(observer.observe('cpu', { sampleInterval: interval })).then(() => {
-        if (!active) disconnect();
+      observer = current;
+      void Promise.resolve(current.observe('cpu', { sampleInterval: interval })).then(() => {
+        if (!active || current !== observer) disconnect(current);
       }, error => {
-        if (active) pressure = unavailable(failure(error));
-        disconnect();
+        if (active && current === observer) pressure = unavailable(failure(error));
+        disconnect(current);
       });
+    } catch (error) {
+      disconnect();
+      pressure = unavailable(failure(error));
     }
-  } catch (error) {
-    disconnect();
-    pressure = unavailable(failure(error));
   }
 
   function sampleMemory() {
@@ -97,12 +102,13 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
 
   function schedule() {
     const due = clock() + interval;
-    timer = setTimeout(() => {
+    timer = setTimeout(async () => {
       if (!active) return;
       const hidden = document?.visibilityState === 'hidden';
       if (!hidden) sampleMemory();
       try {
-        callback({
+        delivering = true;
+        await callback({
           timestamp: new Date().toISOString(),
           visibility: document ? hidden ? 'hidden' : 'visible' : 'unknown',
           eventLoopDelayMs: hidden ? unavailable('background') : measured(Math.max(0, clock() - due)),
@@ -110,14 +116,20 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
           pageMemoryBytes: hidden ? unavailable('background') : pageMemory,
         });
       } catch (error) {
+        if (!active) return;
         stop();
-        onError?.(error);
+        try { await onError?.(error); } catch { /* No further error channel. */ }
+      } finally {
+        delivering = false;
       }
       if (active) schedule();
     }, interval);
   }
 
   function reset() {
+    disconnect();
+    observer = undefined;
+    watchPressure();
     // Pre-hide estimates can resolve after the page is restored from the history cache.
     if (document?.visibilityState === 'hidden') {
       memoryEpoch++;
@@ -125,9 +137,10 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
       if (includeMemory) pageMemory = unavailable(pageMemoryAvailable() ? 'pending' : 'unsupported');
     }
     clearTimeout(timer);
-    if (active) schedule();
+    if (active && !delivering) schedule();
   }
 
+  watchPressure();
   document?.addEventListener('visibilitychange', reset);
   signal?.addEventListener('abort', stop, { once: true });
   schedule();

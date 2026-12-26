@@ -96,6 +96,8 @@ export interface DeviceProfile {
   memory: Observation<MemoryResult>;
   gpu: Observation<GpuResult>;
   storage: Observation<StorageResult>;
+  /** Snapshot independent of probe success. Older profiles omit this field. */
+  storageCleanup?: 'not-needed' | 'pending' | 'removed' | 'failed';
 }
 
 export interface MonitorOptions {

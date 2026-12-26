@@ -78,10 +78,12 @@ test('failed OPFS creation and failed worker never become measured during cleanu
     const before = removals;
     denyCreation = false;
     const worker = await profileDevice({ gpu: false });
-    return { creation: creation.storage, worker: worker.storage, before, removals };
+    return { creation: creation.storage, worker: worker.storage, before, removals, failed: worker.storageCleanup, denied: creation.storageCleanup };
   });
   expect(result.creation).toEqual({ status: 'unavailable', reason: 'restricted' });
   expect(result.before).toBe(0);
+  expect(result.failed).toBe('failed');
+  expect(result.denied).toBe('not-needed');
   expect(result.worker).toEqual({ status: 'unavailable', reason: 'failed' });
   expect(result.removals).toBeGreaterThan(0);
 });
@@ -106,9 +108,10 @@ test('late OPFS creation is removed once after cancellation', async ({ page }) =
     const before = removed.length;
     finish({});
     await new Promise(resolve => setTimeout(resolve, 0));
-    return { before, created, removed, status: profile.status };
+    return { before, created, removed, status: profile.status, cleanup: profile.storageCleanup };
   });
   expect(result.status).toBe('cancelled');
+  expect(result.cleanup).toBe('pending');
   expect(result.before).toBe(0);
   expect(result.removed).toEqual([result.created]);
 });
@@ -132,4 +135,42 @@ test('abort during worker result delivery releases the worker and URL once', asy
     return { status: p.status, cpu: p.cpu.reason, terminated, revoked };
   });
   expect(result).toEqual({ status: 'cancelled', cpu: 'cancelled', terminated: 1, revoked: 1 });
+});
+
+test('independent bundled copies share the same benchmark queue', async ({ page }) => {
+  await page.goto('/tests/');
+  const result = await page.evaluate(async () => {
+    const copies = await Promise.all([import('/dist/index.js?a'), import('/dist/index.js?b')]);
+    let peak = 0, active = 0;
+    window.Worker = class extends Worker {
+      constructor(...args) { super(...args); peak = Math.max(peak, ++active); }
+      terminate() { active--; super.terminate(); }
+    };
+    const profiles = await Promise.all(copies.map(api =>
+      api.profileDevice({ gpu: false, storage: false, timeBudgetMs: 12000 })));
+    return { peak, active, cpu: profiles.map(p => p.cpu.status) };
+  });
+  expect(result).toEqual({ peak: 1, active: 0, cpu: ['measured', 'measured'] });
+});
+
+test('aborting storage preserves a separate failed cleanup status', async ({ page }) => {
+  await page.goto('/tests/');
+  const result = await page.evaluate(async () => {
+    const { profileDevice } = await import('/dist/index.js');
+    const controller = new AbortController();
+    let attempts = 0;
+    Object.defineProperty(navigator.storage, 'getDirectory', { value: async () => ({
+      async getFileHandle() { return {}; },
+      async removeEntry() { attempts++; throw new DOMException('Denied', 'NotAllowedError'); },
+    }) });
+    window.Worker = class extends Worker {
+      postMessage(job) {
+        if (job.kind === 'storage') controller.abort();
+        else super.postMessage(job);
+      }
+    };
+    const p = await profileDevice({ gpu: false, signal: controller.signal, timeBudgetMs: 12000 });
+    return [p.status, p.storage.reason, p.storageCleanup, attempts];
+  });
+  expect(result).toEqual(['cancelled', 'cancelled', 'failed', 4]);
 });

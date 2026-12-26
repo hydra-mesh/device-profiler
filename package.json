@@ -1,6 +1,6 @@
 {
   "name": "@hydra-mesh/device-profiler",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local, bounded browser device profiling and resource monitoring",
   "type": "module",
   "main": "./dist/index.js",
@@ -17,7 +17,7 @@
     "THIRD-PARTY-NOTICES.md"
   ],
   "sideEffects": false,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hydra-mesh/device-profiler.git"
@@ -41,14 +41,17 @@
     "test:accuracy": "node scripts/accuracy.mjs",
     "test:mutation": "node scripts/mutation.mjs",
     "test:prediction": "node scripts/prediction.mjs",
-    "test:regression": "node scripts/regression.mjs"
+    "test:regression": "node scripts/regression.mjs",
+    "test:spike": "node scripts/spike.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
     "@webgpu/types": "0.1.74",
     "esbuild": "0.28.2",
+    "publint": "0.3.25",
     "typescript": "5.9.3",
     "wabt": "1.0.39",
     "wasm-feature-detect": "1.10.1"
-  }
+  },
+  "author": "Sander van Damme"
 }

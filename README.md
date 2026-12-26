@@ -2,12 +2,15 @@
 
 Device Profiler is a browser-first TypeScript/JavaScript library for local capability detection, bounded performance measurements, and runtime resource observations. It has no production dependencies or required service. It never uploads measurements. Each profile is JSON-serializable.
 
+[Documentation](docs/README.md) · [API](docs/api.md) · [Privacy](docs/privacy.md) · [Releases](docs/releases.md) · [MIT](LICENSE)
+
 ## Install from GitHub
 
-Use Node.js 24 and npm for the Git-based build. Pin a commit for reproducible consumer installs.
+Use Node.js 24 and npm for the Git-based build. The example resolves main once. For production, pin a reviewed SHA or install a [verified tarball](docs/releases.md).
 
 ```sh
-npm install 'git+https://github.com/hydra-mesh/device-profiler.git#main'
+revision=$(git ls-remote https://github.com/hydra-mesh/device-profiler.git refs/heads/main | cut -f1)
+npm install "git+https://github.com/hydra-mesh/device-profiler.git#$revision"
 ```
 
 npm builds the package from the checked-out source during `prepare`. If your package manager blocks dependency build scripts, allow this package's build or build it from a checkout with `npm ci`, run `npm pack`, and install the resulting tarball. The browser only needs the built ES module. The package is intended for use in a browser and can be imported in Node.js or during SSR. Browser-only probes return unavailable in those contexts.
@@ -57,7 +60,7 @@ Open [the local demo](http://127.0.0.1:3000/) in that computer's browser. The Pa
 | Function | Behavior |
 | --- | --- |
 | `await detectDevice()` | Queries available capabilities and origin quota. It issues no benchmark work and creates no GPU device or files. |
-| `await profileDevice(options?)` | Adds bounded measurements to capabilities. Completed stages survive cancellation and timeouts. Profiles called in the same JavaScript realm serialize benchmark work. |
+| `await profileDevice(options?)` | Adds bounded measurements to capabilities. Completed stages survive cancellation and timeouts. Compatible module copies on the same extensible global object serialize benchmark work. |
 | `monitorDevice(callback, options?)` | Delivers periodic observations and returns an idempotent stop function. The first update arrives after one interval. Call stop or abort the supplied signal when monitoring ends. |
 
 ### JavaScript input errors
@@ -75,11 +78,11 @@ A browser refusing an optional capability can still produce a partial profile. I
 | `timeBudgetMs` | 2,500 quick, 4,500 extended | Clamped to 1–15,000 ms. Includes detection and any wait behind another profile. Native work cancellation and best-effort file cleanup may complete after the deadline. |
 | `maxTemporaryBytes` | 4 MiB quick, 16 MiB extended | Clamped to 0–32 MiB. Applies to explicit working allocations per stage. Browser and driver overhead are implementation-dependent. |
 | `gpu`, `storage` | `true` | Set either to `false` to skip that performance probe. Capability detection still checks the corresponding APIs. |
-| `onProgress(stage)` | — | Receives `detect`, `cpu`, `memory`, `gpu`, or `storage` as enabled stages start. |
+| `onProgress(stage)` | — | Fire-and-forget. Handler exceptions and rejected promises are contained. Receives `detect`, `cpu`, `memory`, `gpu`, or `storage` as enabled stages start. |
 
 ### Monitor options
 
-`intervalMs` defaults to 2,000 ms and is clamped to 250–60,000 ms. `signal` stops monitoring. `pageMemory: true` opts into browser page-memory estimates at most once every 30 seconds when available. `onError(error)` receives exceptions thrown by the callback and monitoring stops. Updates include visibility, timer delay, Compute Pressure CPU state, and optional page-memory estimates. Hidden-tab measurements are marked unavailable. When a tab becomes visible again, monitoring ignores late page-memory estimates from before the transition. The 30-second limit still applies.
+`intervalMs` defaults to 2,000 ms and is clamped to 250–60,000 ms. `signal` stops monitoring. `pageMemory: true` opts into browser page-memory estimates at most once every 30 seconds when available. `onError(error)` receives exceptions thrown by the callback and monitoring stops. A returned promise delays the next tick. A rejection stops monitoring and reaches onError unless already stopped. CPU pressure waits for fresh data after resume. Updates include visibility, timer delay, Compute Pressure CPU state, and optional page-memory estimates. Hidden-tab measurements are marked unavailable. When a tab becomes visible again, monitoring ignores late page-memory estimates from before the transition. The 30-second limit still applies.
 
 ```js
 import { monitorDevice } from '@hydra-mesh/device-profiler';
@@ -101,6 +104,7 @@ const stop = monitorDevice(update => {
 | `cpu` | Single-worker integer affine updates in JavaScript, scalar WASM, and WASM SIMD, in elements/s for the same working set. Threads capability is reported separately. |
 | `memory` | A verified write-and-touch test for a 2 MiB quick or up to 32 MiB extended working set, subject to the supplied cap. It measures the tested buffer only. |
 | `gpu` | End-to-end queue copy in bytes/s and FP32 update rate in elements/s. Includes submission and queue completion, with device/pipeline setup timed separately. Adapter fallback metadata or a recognizable software renderer produces `acceleration: 'software'`. Other adapters produce `'unknown'`. |
+| `storageCleanup` | Independent [cleanup snapshot](docs/api.md#recovery-and-migration-from-01), including cancellation and failure. Older profiles omit this field. |
 | `storage` | Batched writes with flush and immediate warm reads of a temporary 256 KiB quick or 1 MiB extended OPFS file, subject to the cap. This measures origin storage behavior, which can include browser and OS caching. |
 
 **Read the individual observation.** A completed CPU stage can have a missing SIMD rate. For example, after the JavaScript quick start:

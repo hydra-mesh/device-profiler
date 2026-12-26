@@ -1,7 +1,7 @@
 import { chromium } from '@playwright/test';
 import { strict as assert } from 'node:assert';
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 /** Load the installed bundle in a fresh browser origin with only the README import mapped. */
@@ -38,7 +38,7 @@ const folder = await mkdtemp(resolve('.generated', 'package-'));
 const npm = (args, cwd = root) => execFileSync(process.execPath, [npmCli, ...args], { cwd, encoding: 'utf8' });
 try {
   const [pack] = JSON.parse(npm(['pack', '--json', '--ignore-scripts', '--pack-destination', folder]));
-  const expected = ['README.md', 'THIRD-PARTY-NOTICES.md', 'dist/index.d.ts', 'dist/index.js', 'dist/types.d.ts', 'package.json'];
+  const expected = ['LICENSE', 'README.md', 'THIRD-PARTY-NOTICES.md', 'dist/index.d.ts', 'dist/index.js', 'dist/types.d.ts', 'package.json'];
   const actual = pack.files.map(entry => entry.path).sort();
   if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error(`Unexpected package contents: ${actual}`);
   const artifact = process.env.DEVICE_PROFILER_GIT_SPEC ?? join(folder, pack.filename);
@@ -64,6 +64,10 @@ monitorDevice(() => {})();
         'NodeNext', '--target', 'ES2022', 'consumer.ts'], { cwd: project, stdio: 'inherit' });
       execFileSync(process.execPath, ['consumer.js'], { cwd: project, stdio: 'inherit' });
     }
+  }
+  if (!process.env.DEVICE_PROFILER_GIT_SPEC) {
+    await mkdir('reports/distribution', { recursive: true });
+    await copyFile(artifact, join('reports/distribution', pack.filename));
   }
   console.log(`Verified ${pack.size} byte package in separate JavaScript and TypeScript projects`);
 } finally {

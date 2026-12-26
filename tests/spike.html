@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Spike test</title>
+<script type="module">
+import { spike } from './spike.mjs';
+spike([1, 100, 500, 1000, 10]).then(result => console.log('SPIKE_OK ' + JSON.stringify(result)),
+  error => console.error('SPIKE_FAILED ' + String(error)));
+</script>
