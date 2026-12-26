@@ -182,8 +182,10 @@ try {
         result.memory.status !== 'measured' || result.storage.value?.cleanup !== 'removed') {
       throw Error(JSON.stringify({ result, stages, resources: globalThis.resources() }));
     }
-    return { fault, stages, ...globalThis.resources() };
+    return { fault, stages, elapsedMs: result.durationMs, ...globalThis.resources() };
   }, (seed + index) % 2 ? 'failed' : 'cancelled')));
+  report.maxRecoveryMs = Math.max(...report.recovery.map(r => r.elapsedMs));
+  console.log('Recovery', { tabs: report.recovery.length, maxMs: report.maxRecoveryMs });
   report.files = await first.evaluate(async () => Array.fromAsync((await navigator.storage.getDirectory()).keys()));
   for (const stats of [report.queue, ...report.recovery]) {
     assert.equal(stats.peak, 1);

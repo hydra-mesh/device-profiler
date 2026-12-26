@@ -174,3 +174,41 @@ test('aborting storage preserves a separate failed cleanup status', async ({ pag
   });
   expect(result).toEqual(['cancelled', 'cancelled', 'failed', 4]);
 });
+
+test('same-origin tabs queue heavy stages and can abort or expire while waiting', async ({ context, page }) => {
+  const other = await context.newPage();
+  await Promise.all([page.goto('/tests/'), other.goto('/tests/')]);
+  await page.evaluate(async () => {
+    const { profileDevice } = await import('/dist/index.js');
+    window.ready = Promise.withResolvers();
+    window.controller = new AbortController();
+    window.Worker = class extends Worker { postMessage() { window.ready.resolve(); } };
+    window.blocker = profileDevice({ signal: controller.signal, timeBudgetMs: 15000 });
+    await ready.promise;
+  });
+  const result = await other.evaluate(async () => {
+    const { profileDevice } = await import('/dist/index.js');
+    const events = [];
+    const onProgress = name => events.push(name);
+    const expired = await profileDevice({ timeBudgetMs: 250, onProgress });
+    const ctrl = new AbortController();
+    const waiting = profileDevice({ signal: ctrl.signal, onProgress });
+    setTimeout(() => ctrl.abort(), 150);
+    return [expired.status, (await waiting).status, events];
+  });
+  expect(result).toEqual(['deadline', 'cancelled', ['detect', 'detect']]);
+  await page.evaluate(async () => { controller.abort(); await blocker; });
+  expect(await other.evaluate(async () => {
+    const { profileDevice } = await import('/dist/index.js');
+    return (await profileDevice({ gpu: false, storage: false })).cpu.status;
+  })).toBe('measured');
+});
+
+test('denied web locks fall back to the local queue', async ({ page }) => {
+  await page.goto('/tests/');
+  expect(await page.evaluate(async () => {
+    Object.defineProperty(navigator, 'locks', { get() { throw new DOMException('Denied', 'SecurityError'); } });
+    const { profileDevice } = await import('/dist/index.js');
+    return (await profileDevice({ storage: false, gpu: false })).cpu.status;
+  })).toBe('measured');
+});

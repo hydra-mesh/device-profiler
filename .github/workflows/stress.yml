@@ -23,11 +23,23 @@ jobs:
         run: npx playwright install --with-deps chromium
       - if: runner.os != 'Linux'
         run: npx playwright install chromium
+      - if: runner.os == 'Windows'
+        run: Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion
+      - if: runner.os == 'macOS'
+        run: system_profiler SPDisplaysDataType | grep -E 'Chipset Model|Metal Support|GPU' || true
+      - if: runner.os == 'Linux'
+        run: lspci | grep -Ei 'vga|display|3d controller' || true
+      - run: node scripts/check-gpu.mjs
       - run: npm run test:fuzz -- --cases 500000 --seed 4529
       - run: npm run test:spike
-      - run: npm run test:chaos -- --calls 1500 --tabs 20
-        env:
-          CHAOS_RENDERER_LIMIT: ${{ runner.os == 'Windows' && '4' || '0' }}
+      - name: Recover twenty tabs with default Chromium renderer settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          for seed in 1701 4529 8117; do
+            npm run test:chaos -- --calls 1500 --tabs 20 --seed "$seed"
+            cp reports/chaos.json "reports/chaos-$seed.json"
+          done
       - run: npm run test:soak -- 200
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()

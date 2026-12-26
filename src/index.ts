@@ -35,6 +35,26 @@ function queue() {
   return localQueue;
 }
 
+// Different tabs have independent JS queues but compete for worker startup,
+// CPU time and storage. Hold the origin lock through cleanup, including abort.
+async function withBenchmarkLock<T>(signal: AbortSignal, work: () => Promise<T>): Promise<T> {
+  let entered = false;
+  try {
+    const locks = globalThis.navigator?.locks;
+    if (locks && !signal.aborted) {
+      return await locks.request('hydra-mesh/device-profiler/benchmark', { signal }, () => {
+        entered = true;
+        return work();
+      });
+    }
+  } catch (error) {
+    // Never replay work after a callback failure. Access can be denied on opaque origins.
+    if (entered) throw error;
+  }
+  // An aborted wait still returns the normal partial profile via stage guards.
+  return work();
+}
+
 /** Serialize benchmark stages and retain completed observations on cancellation. */
 export async function profileDevice(options: ProfileOptions = {}): Promise<DeviceProfile> {
   const parent = readSignal(options);
@@ -85,22 +105,24 @@ export async function profileDevice(options: ProfileOptions = {}): Promise<Devic
     doc?.addEventListener('visibilitychange', visibility);
     doc?.defaultView?.addEventListener('pagehide', budget.background);
     visibility();
-    const cpu = await stage('cpu', () => cpuProbe(maxTemporaryBytes, capabilities.wasm, signal));
-    const bytes = Math.floor(Math.min(maxTemporaryBytes, mode === 'extended' ? 32 * MiB : 2 * MiB) / 64) * 64;
-    const memory = await stage('memory', () => memoryProbe(bytes, signal));
-    const gpu = !enableGpu ? unavailable('disabled') : await stage('gpu', async () => {
-      if (!adapter) return unavailable(capabilities.webgpu.status === 'unavailable' ? capabilities.webgpu.reason : 'no-adapter');
-      return gpuProbe(adapter, maxTemporaryBytes, signal);
-    });
-    const cleanup: { status: NonNullable<DeviceProfile['storageCleanup']> } = { status: 'not-needed' };
-    const storage = !enableStorage ? unavailable('disabled') : await stage('storage', () =>
-      storageProbe(Math.floor(Math.min(maxTemporaryBytes / 2, MiB, 256 * KiB * (mode === 'extended' ? 4 : 1))), signal, cleanup));
+    return await withBenchmarkLock<DeviceProfile>(signal, async () => {
+      const cpu = await stage('cpu', () => cpuProbe(maxTemporaryBytes, capabilities.wasm, signal));
+      const bytes = Math.floor(Math.min(maxTemporaryBytes, mode === 'extended' ? 32 * MiB : 2 * MiB) / 64) * 64;
+      const memory = await stage('memory', () => memoryProbe(bytes, signal));
+      const gpu = !enableGpu ? unavailable('disabled') : await stage('gpu', async () => {
+        if (!adapter) return unavailable(capabilities.webgpu.status === 'unavailable' ? capabilities.webgpu.reason : 'no-adapter');
+        return gpuProbe(adapter, maxTemporaryBytes, signal);
+      });
+      const cleanup: { status: NonNullable<DeviceProfile['storageCleanup']> } = { status: 'not-needed' };
+      const storage = !enableStorage ? unavailable('disabled') : await stage('storage', () =>
+        storageProbe(Math.floor(Math.min(maxTemporaryBytes / 2, MiB, 256 * KiB * (mode === 'extended' ? 4 : 1))), signal, cleanup));
 
-    return {
-      schemaVersion: 1, benchmarkVersion: 2, startedAt, durationMs: performance.now() - start,
-      status: signal.reason === 'cancelled' || signal.reason === 'deadline' ? signal.reason : 'complete',
-      mode, timeBudgetMs, maxTemporaryBytes, capabilities, cpu, memory, gpu, storage, storageCleanup: cleanup.status,
-    };
+      return {
+        schemaVersion: 1, benchmarkVersion: 2, startedAt, durationMs: performance.now() - start,
+        status: signal.reason === 'cancelled' || signal.reason === 'deadline' ? signal.reason : 'complete',
+        mode, timeBudgetMs, maxTemporaryBytes, capabilities, cpu, memory, gpu, storage, storageCleanup: cleanup.status,
+      };
+    });
   } finally {
     release();
     budget.close();

@@ -2,8 +2,9 @@
 
 See the [options and result fields](../README.md#public-api) and [public types](../src/types.ts).
 Import the ES module once in the application shell. Workers from compatible copies
-on the same extensible global object share a queue. Separate frames, tabs and
-older bundles have independent queues. Frozen globals without a shared queue
+on the same extensible global object share a queue. Where Web Locks are permitted, cooperating tabs and frames sharing an origin and storage partition
+serialize benchmark stages through cleanup. Waiting counts against the time budget.
+Older bundles and contexts without lock access can run concurrently. Frozen globals without a shared queue
 fall back to per-module scheduling. Up to two profile detections can overlap. Further calls wait for earlier profiles before requesting adapters or origin estimates. Standalone detectDevice calls remain independent.
 
 Use `detectDevice()` for capability checks without a benchmark. A complete

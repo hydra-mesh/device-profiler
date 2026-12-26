@@ -2,6 +2,8 @@
 
 ## 0.2.0
 
+- Cooperating tabs serialize benchmark stages with Web Locks where available to reduce contention.
+
 - Monitor deliveries wait for returned promises. Rejections stop delivery and reach
   onError once. After a hidden interval CPU pressure waits for a new observation.
 - Independent copies of this version share the benchmark queue on a common extensible global object.
