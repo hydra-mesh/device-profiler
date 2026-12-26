@@ -24,6 +24,8 @@ jobs:
         run: npx playwright install chromium firefox webkit
       - if: runner.os == 'Linux'
         run: npm test
+      - if: runner.os == 'Linux'
+        run: npx playwright test -c playwright.resilience.config.mjs --project history-cache
       - if: runner.os != 'Linux'
         run: npm run test:unit
       - if: runner.os != 'Linux'

@@ -122,3 +122,30 @@ After repair, all 35 resilience checks passed on Linux with 1,000 generated
 profiles per configuration (7,000 total, seed 1701). The four standard projects
 were joined by JIT-disabled Chromium, Firefox with resistFingerprinting and
 Debian Chromium 156.0.8078.79. These are fault tests, not GPU benchmarks.
+
+## Page transitions, native restrictions and early device loss
+
+Run `npx playwright test transitions` in the standard four projects. Run
+`npx playwright test -c playwright.resilience.config.mjs --project history-cache`
+for the two Chromium checks that need a full browser with the back/forward cache
+enabled or the DevTools quota override. These also run in the Linux Test job.
+
+- [Page visibility](https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event)
+  and the [page lifecycle](https://developer.chrome.com/docs/web-platform/page-lifecycle-api)
+  motivate hiding a tab mid-worker. A controlled visibility transition must stop
+  work and prevent stale memory estimates. The separate [history cache](https://web.dev/articles/bfcache)
+  test navigates away and back. It requires a real persisted pageshow event,
+  a resumed monitor, no updates after stop and a successful new profile.
+- The [Compute Pressure tests](https://github.com/web-platform-tests/wpt/tree/master/compute-pressure)
+  cover immediate disconnection and Permissions Policy. We reject a pending
+  registration after stop, then check a new subscription. A real response with
+  `compute-pressure=()` must leave timer observations usable.
+- The [opaque origin tests](https://github.com/web-platform-tests/wpt/blob/master/fs/opaque-origin.https.window.js)
+  exercise storage in an iframe sandbox without same-origin permission. The
+  parent must keep working. A separate Chromium test sets a 1 KiB quota and
+  requires a restricted write, an empty directory and successful recovery after
+  the override is removed. An estimated quota alone cannot guarantee a write.
+- [GPUDevice.lost](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/lost)
+  can already be settled when device creation resolves. A mock checks zero
+  allocations and exactly one destroy in that case. The separate SwiftShader
+  test covers loss after allocation.

@@ -88,6 +88,7 @@ export function deadline(ms: number, parent?: AbortSignal) {
   const timer = setTimeout(() => controller.abort('deadline'), ms);
   return {
     signal: controller.signal,
+    background: () => controller.abort('background'),
     close() {
       clearTimeout(timer);
       parent?.removeEventListener('abort', cancel);

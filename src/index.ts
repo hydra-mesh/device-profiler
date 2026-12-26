@@ -48,12 +48,16 @@ export async function profileDevice(options: ProfileOptions = {}): Promise<Devic
   };
   async function stage<T>(name: ProfileStage, work: () => Promise<Observation<T>>) {
     return attempt(signal, () => {
-      if (globalThis.document?.visibilityState === 'hidden') return Promise.resolve(unavailable('background'));
+      if (doc?.visibilityState === 'hidden') return Promise.resolve(unavailable('background'));
       progress(name);
       return attempt(signal, work);
     });
   }
 
+  const doc = globalThis.document;
+  const visibility = () => {
+    if (doc?.visibilityState === 'hidden') budget.background();
+  };
   const preceding = profileTail;
   let release!: () => void;
   const held = new Promise<void>(resolve => { release = resolve; });
@@ -62,6 +66,10 @@ export async function profileDevice(options: ProfileOptions = {}): Promise<Devic
     if (!signal.aborted) progress('detect');
     const { capabilities, adapter } = await inspect(signal);
     await abortable(preceding, signal).catch(() => {});
+    // A throttled interval invalidates the batch even if the page becomes visible again.
+    doc?.addEventListener('visibilitychange', visibility);
+    doc?.defaultView?.addEventListener('pagehide', budget.background);
+    visibility();
     const cpu = await stage('cpu', () => cpuProbe(maxTemporaryBytes, capabilities.wasm, signal));
     const bytes = Math.floor(Math.min(maxTemporaryBytes, mode === 'extended' ? 32 * MiB : 2 * MiB) / 64) * 64;
     const memory = await stage('memory', () => memoryProbe(bytes, signal));
@@ -74,11 +82,13 @@ export async function profileDevice(options: ProfileOptions = {}): Promise<Devic
 
     return {
       schemaVersion: 1, benchmarkVersion: 2, startedAt, durationMs: performance.now() - start,
-      status: signal.aborted ? signal.reason as 'cancelled' | 'deadline' : 'complete',
+      status: signal.reason === 'cancelled' || signal.reason === 'deadline' ? signal.reason : 'complete',
       mode, timeBudgetMs, maxTemporaryBytes, capabilities, cpu, memory, gpu, storage,
     };
   } finally {
     release();
     budget.close();
+    doc?.removeEventListener('visibilitychange', visibility);
+    doc?.defaultView?.removeEventListener('pagehide', budget.background);
   }
 }

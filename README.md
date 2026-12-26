@@ -79,7 +79,7 @@ A browser refusing an optional capability can still produce a partial profile. I
 
 ### Monitor options
 
-`intervalMs` defaults to 2,000 ms and is clamped to 250–60,000 ms. `signal` stops monitoring. `pageMemory: true` opts into browser page-memory estimates at most once every 30 seconds when available. `onError(error)` receives exceptions thrown by the callback and monitoring stops. Updates include visibility, timer delay, Compute Pressure CPU state, and optional page-memory estimates. Hidden-tab measurements are marked unavailable.
+`intervalMs` defaults to 2,000 ms and is clamped to 250–60,000 ms. `signal` stops monitoring. `pageMemory: true` opts into browser page-memory estimates at most once every 30 seconds when available. `onError(error)` receives exceptions thrown by the callback and monitoring stops. Updates include visibility, timer delay, Compute Pressure CPU state, and optional page-memory estimates. Hidden-tab measurements are marked unavailable. When a tab becomes visible again, monitoring ignores late page-memory estimates from before the transition. The 30-second limit still applies.
 
 ```js
 import { monitorDevice } from '@hydra-mesh/device-profiler';
@@ -130,6 +130,8 @@ scheduling. An empty list cannot rule out timer rounding or systematic bias.
 Benchmark version 2 confirms the CPU and memory batch size after warmup. Keep
 version 1 and version 2 measurements separate. See the [stress suites](scripts/README.md)
 for replay, statistical checks and long-running tests.
+
+If a page becomes hidden during a benchmark, active work stops and uncompleted enabled stages report `background`. A profile can still be `complete` with these unavailable stages. Earlier results survive. Start another profile in the visible tab for fresh rates.
 
 ## Browser coverage and constraints
 

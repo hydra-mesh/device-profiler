@@ -49,7 +49,9 @@ export async function gpuProbe(adapter: GPUAdapter, cap: number, signal: AbortSi
   };
 
   try {
-    assertActive(signal);
+    // requestDevice can resolve with a device whose lost promise has already settled.
+    await Promise.resolve();
+    assertReady();
     const src = buffer(size, GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST);
     const dst = buffer(size, GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST | GPUBufferUsage.STORAGE);
     const readback = buffer(8, GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ);

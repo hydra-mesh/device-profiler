@@ -26,6 +26,7 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
   let pageMemory: MonitorUpdate['pageMemoryBytes'] = unavailable(
     includeMemory ? (pageMemoryAvailable() ? 'pending' : 'unsupported') : 'disabled',
   );
+  let visibilityEpoch = 0;
   let inFlight = false;
   let nextMemory = 0;
   let timer: ReturnType<typeof setTimeout>;
@@ -60,18 +61,21 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
 
   function sampleMemory() {
     if (!includeMemory || !pageMemoryAvailable() || inFlight || clock() < nextMemory) return;
+    const epoch = visibilityEpoch;
     inFlight = true;
     nextMemory = clock() + 30000;
     void Promise.resolve().then(() => {
-      if (active) return perf.measureUserAgentSpecificMemory?.();
+      if (active && epoch === visibilityEpoch) return perf.measureUserAgentSpecificMemory?.();
     }).then(result => {
-      if (!active) return;
+      if (!active || epoch !== visibilityEpoch) return;
       pageMemory = result && Number.isSafeInteger(result.bytes) && result.bytes >= 0
         ? { status: 'estimated', value: result.bytes }
         : unavailable('failed');
     }, error => {
-      if (active) pageMemory = unavailable(failure(error));
-    }).finally(() => { inFlight = false; });
+      if (active && epoch === visibilityEpoch) pageMemory = unavailable(failure(error));
+    }).finally(() => {
+      if (epoch === visibilityEpoch) inFlight = false;
+    });
   }
 
   function stop() {
@@ -106,6 +110,12 @@ export function monitorDevice(callback: (update: MonitorUpdate) => void, options
   }
 
   function reset() {
+    // Pre-hide estimates can resolve after the page is restored from the history cache.
+    if (document?.visibilityState === 'hidden') {
+      visibilityEpoch++;
+      inFlight = false;
+      if (includeMemory) pageMemory = unavailable(pageMemoryAvailable() ? 'pending' : 'unsupported');
+    }
     clearTimeout(timer);
     if (active) schedule();
   }
