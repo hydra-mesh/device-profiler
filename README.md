@@ -120,6 +120,7 @@ Zero estimated usage is valid. An unavailable observation has no value. A missin
 Speed observations include raw positive samples, units, median, minimum, and maximum. Missing samples can reflect timer coarsening. Results characterize these specific workloads. Browser APIs do not expose trustworthy system-wide CPU utilization, free RAM, VRAM capacity, or physical disk bandwidth.
 
 For scheduling, validate against the task you plan to distribute. In a [controlled CPU contention experiment](scripts/PREDICTION.md), doubling the JavaScript rate did not reliably double matrix, hashing or compression throughput.
+See the [adaptive scheduler prototype](scripts/SCHEDULER.md) for a live comparison using three concurrent browser workers.
 
 ### Timing warnings
 
