@@ -21,9 +21,9 @@ adb logcat -c
 adb shell am start -W -n mesh.profiler.test/.Probe
 for attempt in {1..120}; do
   adb logcat -d -s HydraProbe:I AndroidRuntime:E > reports/android.log
-  if grep -q SPIKE_OK reports/android.log; then cat reports/android.log; exit 0; fi
+  if grep -q SPIKE_OK reports/android.log; then grep SPIKE_OK reports/android.log; exit 0; fi
   if grep -qE 'SPIKE_FAILED|FATAL EXCEPTION' reports/android.log; then break; fi
   sleep 1
 done
-cat reports/android.log
+tail -40 reports/android.log
 exit 1

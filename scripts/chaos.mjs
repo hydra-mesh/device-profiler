@@ -167,12 +167,17 @@ try {
     if (interrupted.cpu.reason !== fault || interrupted.memory.reason !== fault) {
       throw Error(JSON.stringify(interrupted));
     }
-    const result = await profileDevice({ timeBudgetMs: 15000 });
+    const stages = [];
+    const start = performance.now();
+    const result = await profileDevice({
+      timeBudgetMs: 15000,
+      onProgress: stage => stages.push([stage, Math.round(performance.now() - start)]),
+    });
     if (result.status !== 'complete' || result.cpu.status !== 'measured' ||
         result.memory.status !== 'measured' || result.storage.value?.cleanup !== 'removed') {
-      throw Error(JSON.stringify(result));
+      throw Error(JSON.stringify({ result, stages, resources: globalThis.resources() }));
     }
-    return { fault, ...globalThis.resources() };
+    return { fault, stages, ...globalThis.resources() };
   }, (seed + index) % 2 ? 'failed' : 'cancelled')));
   report.files = await first.evaluate(async () => Array.fromAsync((await navigator.storage.getDirectory()).keys()));
   for (const stats of [report.queue, ...report.recovery]) {

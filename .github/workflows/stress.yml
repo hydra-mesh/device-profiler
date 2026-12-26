@@ -19,7 +19,10 @@ jobs:
           cache: npm
       - run: node -e "console.log(process.platform,process.arch); if(process.platform==='darwin' && process.arch!=='arm64') process.exit(1)"
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium
+      - if: runner.os != 'Linux'
+        run: npx playwright install chromium
       - run: npm run test:fuzz -- --cases 500000 --seed 4529
       - run: npm run test:spike
       - run: npm run test:chaos -- --calls 1500 --tabs 20

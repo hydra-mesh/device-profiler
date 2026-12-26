@@ -4,7 +4,7 @@ See the [options and result fields](../README.md#public-api) and [public types](
 Import the ES module once in the application shell. Workers from compatible copies
 on the same extensible global object share a queue. Separate frames, tabs and
 older bundles have independent queues. Frozen globals without a shared queue
-fall back to per-module scheduling. Capability detection can overlap.
+fall back to per-module scheduling. Up to two profile detections can overlap. Further calls wait for earlier profiles before requesting adapters or origin estimates. Standalone detectDevice calls remain independent.
 
 Use `detectDevice()` for capability checks without a benchmark. A complete
 profile can contain unavailable stages. Inspect each nested status before reading

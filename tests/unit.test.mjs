@@ -303,3 +303,22 @@ test('resuming waits for fresh pressure and ignores pre-hide observers', async t
     { status: 'unavailable', reason: 'pending' }, { status: 'reported', value: 'fair' },
   ]);
 });
+
+test('cancelled spikes cannot flood native GPU or quota detection', async t => {
+  let adapters = 0, estimates = 0;
+  const gate = Promise.withResolvers();
+  override(t, navigator, 'gpu', { value: { requestAdapter() { adapters++; return gate.promise; } } });
+  override(t, navigator, 'storage', { value: { async estimate() { estimates++; return { usage: 1, quota: 4 }; } } });
+  const controller = new AbortController();
+  const copies = [profiler, await import('../dist/index.js?other')];
+  const pending = Array.from({ length: 250 }, (_, i) =>
+    copies[i % 2].profileDevice({ signal: controller.signal }));
+  controller.abort();
+  const profiles = await Promise.all(pending);
+  assert(profiles.every(p => p.status === 'cancelled'));
+  assert.equal(adapters, 2);
+  assert.equal(estimates, 2);
+  gate.resolve(null);
+  assert.equal((await profiler.profileDevice()).status, 'complete');
+  assert.equal(adapters, 3);
+});

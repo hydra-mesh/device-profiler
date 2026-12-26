@@ -26,8 +26,8 @@ export async function detectDevice(): Promise<Capabilities> {
 
 // Separate bundles in one realm must not benchmark against each other.
 const queueKey = Symbol.for('@hydra-mesh/device-profiler/queue/v1');
-const realm = globalThis as typeof globalThis & { [queueKey]?: { tail: Promise<void> } };
-const localQueue = { tail: Promise.resolve() };
+const localQueue = { tail: Promise.resolve(), detecting: 0 };
+const realm = globalThis as typeof globalThis & { [queueKey]?: typeof localQueue };
 function queue() {
   if (realm[queueKey]) return realm[queueKey];
   if (!Object.isExtensible(realm)) return localQueue;
@@ -74,8 +74,13 @@ export async function profileDevice(options: ProfileOptions = {}): Promise<Devic
   shared.tail = preceding.then(() => held);
   try {
     if (!signal.aborted) progress('detect');
-    const { capabilities, adapter } = await inspect(signal);
-    await abortable(preceding, signal).catch(() => {});
+    // Allow one lookahead while detection stalls. Bursts must not fan out into
+    // thousands of uncancellable native adapter and quota requests.
+    const queued = shared.detecting >= 2;
+    if (queued) await abortable(preceding, signal).catch(() => {});
+    shared.detecting++;
+    const { capabilities, adapter } = await inspect(signal).finally(() => { shared.detecting--; });
+    if (!queued) await abortable(preceding, signal).catch(() => {});
     // A throttled interval invalidates the batch even if the page becomes visible again.
     doc?.addEventListener('visibilitychange', visibility);
     doc?.defaultView?.addEventListener('pagehide', budget.background);
