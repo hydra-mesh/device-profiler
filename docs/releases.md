@@ -16,7 +16,7 @@ the demo after the browser matrix passes. They do not publish to npm or create t
 4. In an empty directory verify the actual release, replacing the version as needed.
 
 ```sh
-version=0.2.0
+version=1.0.0
 gh release download "v$version" --repo hydra-mesh/device-profiler
 sha256sum --check SHA256SUMS
 npm install --ignore-scripts "./hydra-mesh-device-profiler-$version.tgz"

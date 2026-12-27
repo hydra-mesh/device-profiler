@@ -6,10 +6,13 @@ Device Profiler is a browser-first TypeScript/JavaScript library for local capab
 
 ## Install from GitHub
 
-Use Node.js 24 and npm for the Git-based build. The example resolves main once. For production, pin a reviewed SHA or install a [verified tarball](docs/releases.md).
+For production, download the [v1.0.0 release](https://github.com/hydra-mesh/device-profiler/releases/tag/v1.0.0) tarball and SHA256SUMS. Follow the [verification instructions](docs/releases.md) before installation.
+
+For a source build, use Node.js 24 and npm. The example resolves the release tag once.
 
 ```sh
-revision=$(git ls-remote https://github.com/hydra-mesh/device-profiler.git refs/heads/main | cut -f1)
+revision=$(git ls-remote https://github.com/hydra-mesh/device-profiler.git refs/tags/v1.0.0 | cut -f1)
+: "${revision:?Release tag unavailable}"
 npm install "git+https://github.com/hydra-mesh/device-profiler.git#$revision"
 ```
 
