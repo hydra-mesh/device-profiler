@@ -2,6 +2,8 @@
 
 ## 0.2.0
 
+- Benchmark v3 calibrates flushed writes and warm reads independently. Storage rates expose timing quality, batch sizes and intervals. The laptop report includes both metrics and exclusion counts.
+
 - Cooperating tabs serialize benchmark stages with Web Locks where available to reduce contention.
 - Allow cold storage detection up to 2.5 seconds and avoid duplicate OPFS deletions.
 

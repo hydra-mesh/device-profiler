@@ -136,8 +136,23 @@ batch took under 1 ms, and `high-spread` means the highest rate exceeded twice t
 lowest. Keep the samples for diagnosis and repeat before using such a rate for
 scheduling. An empty list cannot rule out timer rounding or systematic bias.
 
-Benchmark version 2 confirms the CPU and memory batch size after warmup. Keep
-version 1 and version 2 measurements separate. See the [stress suites](scripts/README.md)
+Benchmark version 2 confirms the CPU and memory batch size after warmup. Version 3
+calibrates OPFS writes and warm reads separately after file allocation. Compare
+rates within the same benchmark version. A measured storage rate includes
+`quality` (`clean` or `warning`), `passes` per batch and three raw `elapsedMs`
+intervals. A clean series passed the checks above. It can still reflect caching.
+Check the stage and rate statuses first. Older exports lack these fields.
+
+```js
+if (profile.storage.status === 'measured') {
+  const read = profile.storage.value.warmRead;
+  if (read.status === 'measured' && read.value.quality === 'clean') {
+    console.log(read.value.median, read.value.unit);
+  }
+}
+```
+
+See the [stress suites](scripts/README.md)
 for replay, statistical checks and long-running tests.
 
 If a page becomes hidden during a benchmark, active work stops and uncompleted enabled stages report `background`. A profile can still be `complete` with these unavailable stages. Earlier results survive. Start another profile in the visible tab for fresh rates.

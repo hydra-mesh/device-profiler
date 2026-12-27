@@ -89,7 +89,7 @@ test('produces validated JSON, cleans up and can run repeatedly', async ({ page 
   for (const profile of [first, second]) {
     expect(profile.status).toBe('complete');
     expect(profile.schemaVersion).toBe(1);
-    expect(profile.benchmarkVersion).toBe(2);
+    expect(profile.benchmarkVersion).toBe(3);
     expect(Date.parse(profile.startedAt)).toBeGreaterThan(0);
     expect(profile.durationMs).toBeGreaterThan(0);
     expect(profile.cpu.status).toBe('measured');
@@ -104,6 +104,15 @@ test('produces validated JSON, cleans up and can run repeatedly', async ({ page 
       expect(profile.storage.value.cleanup).toBe('removed');
       checkTimedOrCoarsened(profile.storage.value.writeAndFlush, 'bytes/s');
       checkTimedOrCoarsened(profile.storage.value.warmRead, 'bytes/s');
+      const { writeAndFlush, warmRead, fileBytes } = profile.storage.value;
+      for (const [rate, limit] of [[writeAndFlush, 24], [warmRead, 512]]) {
+        if (rate.status !== 'measured') continue;
+        const { quality, passes, warnings, elapsedMs, samples } = rate.value;
+        expect(quality).toBe(warnings.length ? 'warning' : 'clean');
+        expect(Number.isInteger(passes) && passes >= 1 && passes <= limit).toBe(true);
+        expect(elapsedMs).toHaveLength(3);
+        expect(samples).toEqual(elapsedMs.filter(ms => ms > 0).map(ms => fileBytes * passes * 1000 / ms));
+      }
     } else {
       expect(info.project.name).toBe('webkit');
       expect(profile.storage.status).toBe('unavailable');

@@ -1,7 +1,7 @@
 import scalarKernel from './kernel.wat';
 import simdKernel from './kernel-simd.wat';
-import { failure, KiB, series, unavailable } from './common.js';
-import type { CpuResult, MemoryResult, Observation, SampleSeries, StorageResult } from './types.js';
+import { failure, KiB, measured, MiB, series, unavailable } from './common.js';
+import type { CpuResult, MemoryResult, Observation, SampleSeries, StorageResult, StorageSeries } from './types.js';
 
 export type Job =
   | { kind: 'cpu'; cap: number; wasm: boolean; simd: boolean }
@@ -100,39 +100,59 @@ function memory(bytes: number): MemoryResult {
   return { bytes, touch };
 }
 
+// Fix the workload before collecting any samples. A zero-tick pilot
+// increases the batch size but can never trigger unbounded I/O.
+function passes(pilot: number, ms: number, target: number, cap: number) {
+  if (!Number.isFinite(ms) || ms < 0) throw 'timer-resolution';
+  return ms === 0 ? cap : Math.min(cap, Math.max(1, Math.ceil(pilot * target / ms)));
+}
+
+function storageSeries(bytes: number, passes: number, elapsedMs: number[]): Observation<StorageSeries> {
+  if (elapsedMs.some(ms => !Number.isFinite(ms) || ms < 0)) return unavailable('timer-resolution');
+  const rate = series('bytes/s', bytes * passes, elapsedMs);
+  if (rate.status === 'unavailable') return rate;
+  return measured<StorageSeries>({
+    ...rate.value, passes, elapsedMs, quality: rate.value.warnings?.length === 0 ? 'clean' : 'warning',
+  });
+}
+
 async function storage(file: FileSystemFileHandle, bytes: number): Promise<WorkerStorageResult> {
   const handle = file as FileSystemFileHandle & { createSyncAccessHandle?: () => Promise<SyncFile> };
   if (typeof handle.createSyncAccessHandle !== 'function') throw 'unsupported';
   const buffer = new Uint8Array(bytes);
   const access = await handle.createSyncAccessHandle();
   try {
-    const writes = [];
-    const reads = [];
-    const writePasses = 8;
-    const readPasses = 16;
-    for (let sample = 0; sample < 3; sample++) {
-      const expected = 61 + sample;
-      for (let index = 0; index < bytes; index++) buffer[index] = expected ^ (index & 255);
-      let start = performance.now();
-      for (let pass = 0; pass < writePasses; pass++) {
+    function batch(pattern: number, writes: number, reads: number) {
+      for (let index = 0; index < bytes; index++) buffer[index] = pattern ^ (index & 255);
+      const start = performance.now();
+      for (let pass = 0; pass < writes; pass++) {
         if (access.write(buffer, { at: 0 }) !== bytes) throw new Error('Short write');
         access.flush();
       }
-      writes.push(performance.now() - start);
+      const writeMs = performance.now() - start;
       buffer.fill(0);
-      start = performance.now();
-      for (let pass = 0; pass < readPasses; pass++) {
+      const readStart = performance.now();
+      for (let pass = 0; pass < reads; pass++) {
         if (access.read(buffer, { at: 0 }) !== bytes) throw new Error('Short read');
       }
-      reads.push(performance.now() - start);
+      const readMs = performance.now() - readStart;
       for (let index = 0; index < bytes; index++) {
-        if (buffer[index] !== (expected ^ (index & 255))) throw new Error('Storage validation failed');
+        if (buffer[index] !== (pattern ^ (index & 255))) throw new Error('Storage validation failed');
       }
+      return { writeMs, readMs };
     }
+
+    batch(59, 1, 1); // Allocate and flush the file before calibration.
+    // A single scheduling pause must not shrink all three timed batches.
+    const a = batch(60, 2, 8);
+    const b = batch(64, 2, 8);
+    const writes = passes(2, Math.min(a.writeMs, b.writeMs), 20, Math.min(24, Math.floor(16 * MiB / bytes)));
+    const reads = passes(8, Math.min(a.readMs, b.readMs), 20, Math.min(512, Math.floor(256 * MiB / bytes)));
+    const samples = [61, 62, 63].map(pattern => batch(pattern, writes, reads));
     return {
       fileBytes: bytes,
-      writeAndFlush: series('bytes/s', bytes * writePasses, writes),
-      warmRead: series('bytes/s', bytes * readPasses, reads),
+      writeAndFlush: storageSeries(bytes, writes, samples.map(s => s.writeMs)),
+      warmRead: storageSeries(bytes, reads, samples.map(s => s.readMs)),
     };
   } finally {
     access.close();

@@ -31,7 +31,7 @@
         <option value="30">Stresstest · 30 uitgebreide rondes</option>
       </select></label>
     </fieldset>
-    <p>Eerst één opwarmronde. Elke ronde krijgt maximaal 15 seconden. Als je van tabblad wisselt, stopt de test.</p>
+    <p>Eerst één opwarmronde. Elke ronde krijgt maximaal 15 seconden. De stresstest overschrijft een tijdelijk bestand van 1 MiB en schrijft in totaal maximaal 1,61 GiB aan gegevens. Als je van tabblad wisselt, stopt de test.</p>
     <div><button id="start">Start test</button> <button id="stop" disabled>Stop</button></div>
     <progress id="progress" value="0" max="4" aria-label="Voortgang"></progress>
     <strong role="status" id="status">Klaar om te starten</strong>
@@ -43,7 +43,8 @@
       <thead><tr><th>Test</th><th>Mediaan</th><th>Bruikbaar</th></tr></thead>
       <tbody id="results"></tbody>
     </table>
-    <p>De mediaan telt alleen volledige rondes met metingen zonder waarschuwingen voor die test. De JSON bevat ook de opwarming, afgebroken rondes, ontbrekende waarden en waarschuwingen.</p>
+    <p id="diagnostics"></p>
+    <p>De mediaan telt alleen volledige rondes met metingen zonder waarschuwingen voor die test. Een ronde kan meerdere waarschuwingen krijgen. De JSON bevat ook de opwarming, afgebroken rondes, ontbrekende waarden en waarschuwingen.</p>
     <button id="save" disabled>Download JSON</button>
     <p>Alles blijft lokaal. Controleer het bestand voor je het deelt. Het bevat je invoer, tijdstippen, apparaatkenmerken en opslaggebruik van deze website.</p>
     <details><summary>JSON bekijken</summary><pre id="preview"></pre></details>

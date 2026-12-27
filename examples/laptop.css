@@ -21,3 +21,4 @@ table { width: 100%; font-size: .92rem; border-collapse: collapse }
 td,th { text-align: right; padding: .6rem .1rem; border-bottom: 1px solid #d5e0df }
 td:first-child,th:first-child { text-align: left }
 pre { max-height: 24rem; overflow: auto }
+#diagnostics { white-space: pre-line }

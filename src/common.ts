@@ -52,7 +52,7 @@ export function bounded(value: number | undefined, fallback: number, min: number
 
 export function failure(error: unknown): UnavailableReason {
   if (error === 'cancelled' || error === 'deadline' || error === 'device-lost' ||
-      error === 'unsupported' || error === 'background' || error === 'restricted' || error === 'failed') return error;
+      error === 'timer-resolution' || error === 'unsupported' || error === 'background' || error === 'restricted' || error === 'failed') return error;
   const name = (error as { name?: unknown } | null)?.name;
   if (name === 'SecurityError' || name === 'NotAllowedError' || name === 'QuotaExceededError') return 'restricted';
   if (name === 'NotSupportedError') return 'unsupported';

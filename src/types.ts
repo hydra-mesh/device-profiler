@@ -63,11 +63,20 @@ export interface GpuResult {
   fp32: Observation<SampleSeries>;
 }
 
+export interface StorageSeries extends SampleSeries {
+  /** Per timed batch. Calibration and file creation are excluded. */
+  passes: number;
+  /** All three intervals, including missed timer ticks. */
+  elapsedMs: number[];
+  /** Clean means all three samples passed the timing checks. */
+  quality: 'clean' | 'warning';
+}
+
 export interface StorageResult {
   fileBytes: number;
   cleanup: 'removed' | 'failed';
-  writeAndFlush: Observation<SampleSeries>;
-  warmRead: Observation<SampleSeries>;
+  writeAndFlush: Observation<StorageSeries>;
+  warmRead: Observation<StorageSeries>;
 }
 
 export type ProfileStage = 'detect' | 'cpu' | 'memory' | 'gpu' | 'storage';
@@ -84,7 +93,7 @@ export interface ProfileOptions {
 
 export interface DeviceProfile {
   schemaVersion: 1;
-  benchmarkVersion: 2;
+  benchmarkVersion: 3;
   startedAt: string;
   durationMs: number;
   status: 'complete' | 'cancelled' | 'deadline';

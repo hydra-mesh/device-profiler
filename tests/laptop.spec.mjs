@@ -17,6 +17,14 @@ test('laptop report separates user claims, raw observations and clean rates', as
   expect(report.userAgent).toBeUndefined();
   expect(report.warmup.status).toBe('complete');
   expect(report.profiles).toHaveLength(3);
+  await expect(page.locator('#diagnostics')).toContainText('Cache lezen');
+  for (const key of ['warmRead', 'writeAndFlush']) {
+    const summary = report.summary[key];
+    const clean = report.profiles.filter(p => p.storage.value?.[key].value?.quality === 'clean');
+    expect(summary.usable).toBe(clean.length);
+    expect(summary.usable + Object.values(summary.excluded).reduce((a,b) => a+b, 0)).toBe(3);
+    if (!clean.length) expect(summary.median).toBeNull();
+  }
   const clean = report.profiles.map(p => p.cpu.value?.javascript)
     .filter(r => r?.status === 'measured' && !r.value.warnings?.length)
     .map(r => r.value.median).sort((a,b) => a-b);

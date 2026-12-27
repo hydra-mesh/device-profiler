@@ -8,6 +8,7 @@ const metrics = [
   ['Geheugen', 'memory', 'touch', 'MB/s'],
   ['GPU · kopie', 'gpu', 'queueCopy', 'MB/s'],
   ['GPU · FP32', 'gpu', 'fp32', 'M elem/s'],
+  ['Cache lezen', 'storage', 'warmRead', 'MB/s'],
   ['Schrijven', 'storage', 'writeAndFlush', 'MB/s'],
 ];
 let report, controller;
@@ -15,16 +16,21 @@ function render() {
   const profiles = report?.profiles ?? [];
   const rows = metrics.map(([label, stage, key, unit]) => {
     const values = [];
+    const excluded = { incompleteRound: 0, unavailable: 0, warnings: 0 };
+    const reasons = {};
     for (const p of profiles) {
       const rate = p[stage].value?.[key];
-      if (p.status === 'complete' && rate?.status === 'measured' && !rate.value.warnings?.length) {
-        values.push(rate.value.median);
-      }
+      if (p.status !== 'complete') excluded.incompleteRound++;
+      else if (rate?.status !== 'measured') excluded.unavailable++;
+      else if (rate.value.warnings?.length) {
+        excluded.warnings++;
+        for (const reason of rate.value.warnings) reasons[reason] = (reasons[reason] ?? 0) + 1;
+      } else values.push(rate.value.median);
     }
     values.sort((a,b) => a-b);
     const n = values.length;
     const median = n ? (values[Math.floor((n-1)/2)] + values[Math.floor(n/2)]) / 2 : null;
-    if (report) report.summary[key] = { median, usable: n, unit: unit === 'MB/s' ? 'bytes/s' : 'elements/s' };
+    if (report) report.summary[key] = { median, usable: n, excluded, reasons, unit: unit === 'MB/s' ? 'bytes/s' : 'elements/s' };
     const row = document.createElement('tr');
     const display = n ? (median / 1e6).toLocaleString('nl-BE', { maximumSignificantDigits: 3 }) + ' ' + unit : '—';
     for (const value of [label, display, n + '/' + profiles.length]) {
@@ -33,6 +39,13 @@ function render() {
     return row;
   });
   el('results').replaceChildren(...rows);
+  el('diagnostics').textContent = profiles.length ? ['warmRead', 'writeAndFlush'].map(key => {
+    const { excluded, reasons } = report.summary[key];
+    const label = key === 'warmRead' ? 'Cache lezen' : 'Schrijven';
+    return label + ' · ' + excluded.unavailable + ' niet beschikbaar, ' +
+      (reasons['short-interval'] ?? 0) + ' te kort, ' + (reasons['high-spread'] ?? 0) +
+      ' met grote spreiding, ' + (reasons.incomplete ?? 0) + ' met ontbrekende tijdmetingen.';
+  }).join('\n') : '';
   const adapters = new Set(profiles.map(p => {
     const gpu = p.capabilities.webgpu;
     if (gpu.status === 'unavailable') return 'niet beschikbaar (' + gpu.reason + ')';

@@ -11,7 +11,7 @@ export const monitorDevice: (callback: (update: MonitorUpdate) => void, options?
 export type {
   Capabilities, CpuResult, DeviceProfile, GpuAdapter, GpuResult, MemoryResult,
   MonitorOptions, MonitorUpdate, Observation, ProfileOptions, ProfileStage, SampleSeries,
-  StorageResult, UnavailableReason,
+  StorageResult, StorageSeries, UnavailableReason,
 } from './types.js';
 
 /** Read browser capabilities without starting a benchmark. */
@@ -119,7 +119,7 @@ export async function profileDevice(options: ProfileOptions = {}): Promise<Devic
         storageProbe(Math.floor(Math.min(maxTemporaryBytes / 2, MiB, 256 * KiB * (mode === 'extended' ? 4 : 1))), signal, cleanup));
 
       return {
-        schemaVersion: 1, benchmarkVersion: 2, startedAt, durationMs: performance.now() - start,
+        schemaVersion: 1, benchmarkVersion: 3, startedAt, durationMs: performance.now() - start,
         status: signal.reason === 'cancelled' || signal.reason === 'deadline' ? signal.reason : 'complete',
         mode, timeBudgetMs, maxTemporaryBytes, capabilities, cpu, memory, gpu, storage, storageCleanup: cleanup.status,
       };
